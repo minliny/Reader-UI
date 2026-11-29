@@ -1,6 +1,6 @@
 // GENERATED FILE — DO NOT EDIT.
 // Generator: scripts/generate-theme-tokens.mjs
-// Input: theme/registry.json  db347e4638524dbb3b7951e3e774048d6e7fc2792a4b98853707a96350a77e00
+// Input: theme/registry.json  9ba7ead4515545480bfa376d0692c49cb83129036b1a65a17b8f193139cd7cc4
 // Values are packed ARGB (0xAARRGGBB); SwiftUI converts with Color(.sRGB,
 // red:green:blue:opacity:) helpers below, so no UIKit/SwiftUI import is needed.
 import Foundation
@@ -1696,15 +1696,15 @@ public enum ReaderPaperThemes {
             scheme: "day",
             order: 0,
             displayName: "日间",
-            paperStart: 0xFFF7F3EA,
-            paperEnd: 0xFFF7F3EA,
+            paperStart: 0xFFECE5D8,
+            paperEnd: 0xFFECE5D8,
             ink: 0xFF2B241D,
             chromeMeta: 0xFF766C61,
-            statusBackground: 0xFFF7F3EA,
+            statusBackground: 0xFFECE5D8,
             statusForeground: 0xFF2B241D,
-            swatch: 0xFFFAF7F1,
+            swatch: 0xFFECE5D8,
             selection: 0x33594632,
-            paperBack: 0xFFF7F3EA,
+            paperBack: 0xFFECE5D8,
             turnShadow: 0x38000000,
             paperTexture: false,
             sourcePaperLighting: false
@@ -1732,15 +1732,15 @@ public enum ReaderPaperThemes {
             scheme: "night",
             order: 2,
             displayName: "夜间",
-            paperStart: 0xFF21221F,
-            paperEnd: 0xFF21221F,
+            paperStart: 0xFF151816,
+            paperEnd: 0xFF151816,
             ink: 0xFFE4DDD0,
             chromeMeta: 0xFF9D968B,
-            statusBackground: 0xFF21221F,
+            statusBackground: 0xFF151816,
             statusForeground: 0xFFE4DDD0,
-            swatch: 0xFF201F1C,
+            swatch: 0xFF151816,
             selection: 0x33594632,
-            paperBack: 0xFF21221F,
+            paperBack: 0xFF151816,
             turnShadow: 0x22000000,
             paperTexture: false,
             sourcePaperLighting: false
