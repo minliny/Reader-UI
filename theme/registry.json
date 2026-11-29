@@ -8342,6 +8342,126 @@
         "a": 0.45
       },
       "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, stop control border"
+    },
+    "app.surface.sheetBacking": {
+      "day": {
+        "r": 247,
+        "g": 244,
+        "b": 238,
+        "a": 1
+      },
+      "night": {
+        "r": 34,
+        "g": 40,
+        "b": 36,
+        "a": 1
+      },
+      "provenance": "Unified HarmonyOS modal sheet and control panel opaque/backing surface"
+    },
+    "app.border.sheetHighlight": {
+      "day": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.9019607843137255
+      },
+      "night": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.1803921568627451
+      },
+      "provenance": "Unified HarmonyOS modal sheet and control panel inner highlight border"
+    },
+    "app.border.sheetOutline": {
+      "day": {
+        "r": 30,
+        "g": 36,
+        "b": 33,
+        "a": 0.08627450980392157
+      },
+      "night": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.1411764705882353
+      },
+      "provenance": "Unified HarmonyOS modal sheet and control panel outer hairline outline"
+    },
+    "app.border.sheetTopSubtle": {
+      "day": {
+        "r": 30,
+        "g": 36,
+        "b": 33,
+        "a": 0.10196078431372549
+      },
+      "night": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.1411764705882353
+      },
+      "provenance": "Unified HarmonyOS bottom sheet top edge subtle border"
+    },
+    "app.sourceUi.statusContent": {
+      "day": {
+        "r": 36,
+        "g": 117,
+        "b": 81,
+        "a": 1
+      },
+      "night": {
+        "r": 63,
+        "g": 163,
+        "b": 116,
+        "a": 1
+      },
+      "provenance": "Source management verification content health status ink"
+    },
+    "app.sourceUi.statusPartial": {
+      "day": {
+        "r": 124,
+        "g": 156,
+        "b": 53,
+        "a": 1
+      },
+      "night": {
+        "r": 152,
+        "g": 186,
+        "b": 82,
+        "a": 1
+      },
+      "provenance": "Source management verification partial health status ink"
+    },
+    "app.sourceUi.statusEarlyFailure": {
+      "day": {
+        "r": 194,
+        "g": 65,
+        "b": 54,
+        "a": 1
+      },
+      "night": {
+        "r": 224,
+        "g": 101,
+        "b": 91,
+        "a": 1
+      },
+      "provenance": "Source management verification early failure status ink"
+    },
+    "app.sourceUi.statusDeepFailure": {
+      "day": {
+        "r": 201,
+        "g": 122,
+        "b": 34,
+        "a": 1
+      },
+      "night": {
+        "r": 224,
+        "g": 159,
+        "b": 70,
+        "a": 1
+      },
+      "provenance": "Source management verification deep failure status ink"
     }
   },
   "reader": {
@@ -8352,15 +8472,15 @@
       "order": 0,
       "roles": {
         "paperStart": {
-          "r": 247,
-          "g": 243,
-          "b": 234,
+          "r": 236,
+          "g": 229,
+          "b": 216,
           "a": 1
         },
         "paperEnd": {
-          "r": 247,
-          "g": 243,
-          "b": 234,
+          "r": 236,
+          "g": 229,
+          "b": 216,
           "a": 1
         },
         "ink": {
@@ -8376,9 +8496,9 @@
           "a": 1
         },
         "statusBackground": {
-          "r": 247,
-          "g": 243,
-          "b": 234,
+          "r": 236,
+          "g": 229,
+          "b": 216,
           "a": 1
         },
         "statusForeground": {
@@ -8388,9 +8508,9 @@
           "a": 1
         },
         "swatch": {
-          "r": 250,
-          "g": 247,
-          "b": 241,
+          "r": 236,
+          "g": 229,
+          "b": 216,
           "a": 1
         },
         "selection": {
@@ -8400,9 +8520,9 @@
           "a": 0.2
         },
         "paperBack": {
-          "r": 247,
-          "g": 243,
-          "b": 234,
+          "r": 236,
+          "g": 229,
+          "b": 216,
           "a": 1
         },
         "turnShadow": {
@@ -8648,15 +8768,15 @@
       "order": 2,
       "roles": {
         "paperStart": {
-          "r": 33,
-          "g": 34,
-          "b": 31,
+          "r": 21,
+          "g": 24,
+          "b": 22,
           "a": 1
         },
         "paperEnd": {
-          "r": 33,
-          "g": 34,
-          "b": 31,
+          "r": 21,
+          "g": 24,
+          "b": 22,
           "a": 1
         },
         "ink": {
@@ -8672,9 +8792,9 @@
           "a": 1
         },
         "statusBackground": {
-          "r": 33,
-          "g": 34,
-          "b": 31,
+          "r": 21,
+          "g": 24,
+          "b": 22,
           "a": 1
         },
         "statusForeground": {
@@ -8684,9 +8804,9 @@
           "a": 1
         },
         "swatch": {
-          "r": 32,
-          "g": 31,
-          "b": 28,
+          "r": 21,
+          "g": 24,
+          "b": 22,
           "a": 1
         },
         "selection": {
@@ -8696,9 +8816,9 @@
           "a": 0.2
         },
         "paperBack": {
-          "r": 33,
-          "g": 34,
-          "b": 31,
+          "r": 21,
+          "g": 24,
+          "b": 22,
           "a": 1
         },
         "turnShadow": {

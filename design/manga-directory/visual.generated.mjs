@@ -432,8 +432,8 @@ export const MANGA_DIRECTORY_VISUAL                       = {
 export function mangaDirectoryColor(role        , scheme        )         {
   const theme = scheme === 'night' || scheme === 'theme-dark' ? 'night' : 'day';
   switch (role) {
-    case 'paper': return theme === 'night' ? '#FF151715' : '#FFF4EFE6';
-    case 'surface': return theme === 'night' ? '#FF1F2320' : '#FFFBF8F2';
+    case 'paper': return theme === 'night' ? '#FF0F1110' : '#FFECE5D8';
+    case 'surface': return theme === 'night' ? '#FF1B1F1C' : '#FFF9F6F0';
     case 'soft': return theme === 'night' ? '#FF191C19' : '#FFEAE3D6';
     case 'ink': return theme === 'night' ? '#FFECE8E0' : '#FF1D1B18';
     case 'muted': return theme === 'night' ? '#FFA6A196' : '#FF635D55';
@@ -477,10 +477,16 @@ export function mangaDirectoryQuickFlowGaps()         {
   // Three flow children: tools, directory, current footer.
   return MANGA_DIRECTORY_VISUAL.quickGap * 2;
 }
+export function mangaDirectoryTextEm(text        )         {
+  if (text.length === 0) return 0;
+  const chars = Array.from(text);
+  const ascii = text.match(/[ -]/g)?.length ?? 0;
+  return ascii * MANGA_DIRECTORY_VISUAL.numericDigitWidthEm + Math.max(0, chars.length - ascii);
+}
 export function mangaDirectoryPositionStacked(contentWidth        , fontScale        , position        )          {
   if (!Number.isFinite(contentWidth) || contentWidth <= 0) return false;
   const scale = mangaDirectoryScale(fontScale);
-  const pageEm = Array.from(position).reduce((sum        , character        )         => sum + (character.charCodeAt(0) < 128 ? MANGA_DIRECTORY_VISUAL.numericDigitWidthEm : 1), 0);
+  const pageEm = mangaDirectoryTextEm(position);
   const reserved = (MANGA_DIRECTORY_VISUAL.positionMinimumTitleEm * MANGA_DIRECTORY_VISUAL.positionFontSize + pageEm * MANGA_DIRECTORY_VISUAL.positionPageFontSize) * scale + MANGA_DIRECTORY_VISUAL.positionRowGap + MANGA_DIRECTORY_VISUAL.positionPaddingX * 2;
   return contentWidth < reserved;
 }
@@ -492,7 +498,7 @@ export function mangaDirectoryContentTop(fontScale        )         {
 }
 export function mangaDirectoryFooterStacked(contentWidth        , fontScale        , position        )          {
   if (!Number.isFinite(contentWidth) || contentWidth <= 0) return false;
-  const pageEm = Array.from(position).reduce((sum        , character        )         => sum + (character.charCodeAt(0) < 128 ? MANGA_DIRECTORY_VISUAL.numericDigitWidthEm : 1), 0);
+  const pageEm = mangaDirectoryTextEm(position);
   const reserved = (4 + pageEm) * MANGA_DIRECTORY_VISUAL.footerMetaFontSize * mangaDirectoryScale(fontScale) + MANGA_DIRECTORY_VISUAL.footerMinimumTitleEm * MANGA_DIRECTORY_VISUAL.footerTitleFontSize * mangaDirectoryScale(fontScale) + MANGA_DIRECTORY_VISUAL.footerGap * 2 + (MANGA_DIRECTORY_VISUAL.footerPaddingX + MANGA_DIRECTORY_VISUAL.borderWidth) * 2;
   return contentWidth < reserved;
 }
@@ -500,7 +506,7 @@ export function mangaDirectoryFooterHeight(fontScale        , contentWidth      
   const scale = mangaDirectoryScale(fontScale);
   if (!mangaDirectoryFooterStacked(contentWidth, scale, position)) return mangaDirectoryLineBox(MANGA_DIRECTORY_VISUAL.footerHeight, MANGA_DIRECTORY_VISUAL.footerTitleLineHeight, (MANGA_DIRECTORY_VISUAL.footerPaddingY + MANGA_DIRECTORY_VISUAL.borderWidth) * 2, scale);
   const inner = Math.max(1, contentWidth - (MANGA_DIRECTORY_VISUAL.footerPaddingX + MANGA_DIRECTORY_VISUAL.borderWidth) * 2);
-  const pageEm = Array.from(position).reduce((sum        , character        )         => sum + (character.charCodeAt(0) < 128 ? MANGA_DIRECTORY_VISUAL.numericDigitWidthEm : 1), 0);
+  const pageEm = mangaDirectoryTextEm(position);
   const pageLines = position.length === 0 ? 0 : Math.max(1, Math.ceil(pageEm * MANGA_DIRECTORY_VISUAL.footerMetaFontSize * scale / inner));
   return Math.max(MANGA_DIRECTORY_VISUAL.footerHeight, (MANGA_DIRECTORY_VISUAL.footerMetaLineHeight * (1 + pageLines) + MANGA_DIRECTORY_VISUAL.footerTitleLineHeight) * scale + MANGA_DIRECTORY_VISUAL.footerStackGap * (pageLines > 0 ? 2 : 1) + (MANGA_DIRECTORY_VISUAL.footerPaddingY + MANGA_DIRECTORY_VISUAL.borderWidth) * 2);
 }
