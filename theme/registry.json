@@ -709,6 +709,141 @@
       },
       "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-ctrl-shell"
     },
+    "TOK_READ_STRIP": {
+      "day": {
+        "r": 251,
+        "g": 246,
+        "b": 238,
+        "a": 0.78
+      },
+      "night": {
+        "r": 41,
+        "g": 47,
+        "b": 42,
+        "a": 0.86
+      },
+      "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-ctrl-strip"
+    },
+    "TOK_READ_STRIP_LINE": {
+      "day": {
+        "r": 180,
+        "g": 166,
+        "b": 151,
+        "a": 0.24
+      },
+      "night": {
+        "r": 236,
+        "g": 232,
+        "b": 224,
+        "a": 0.12
+      },
+      "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-ctrl-strip-line"
+    },
+    "TOK_READ_CIRCLE": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 0.09
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 0.16
+      },
+      "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-ctrl-circle"
+    },
+    "TOK_READ_PILL": {
+      "day": {
+        "r": 180,
+        "g": 166,
+        "b": 151,
+        "a": 0.14
+      },
+      "night": {
+        "r": 236,
+        "g": 232,
+        "b": 224,
+        "a": 0.1
+      },
+      "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-ctrl-pill"
+    },
+    "TOK_READ_PLAY_START": {
+      "day": {
+        "r": 42,
+        "g": 82,
+        "b": 66,
+        "a": 1
+      },
+      "night": {
+        "r": 143,
+        "g": 194,
+        "b": 167,
+        "a": 1
+      },
+      "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-ctrl-play-start"
+    },
+    "TOK_READ_PLAY_END": {
+      "day": {
+        "r": 23,
+        "g": 46,
+        "b": 37,
+        "a": 1
+      },
+      "night": {
+        "r": 91,
+        "g": 146,
+        "b": 117,
+        "a": 1
+      },
+      "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-ctrl-play-end"
+    },
+    "TOK_READ_CLAY_DOT": {
+      "day": {
+        "r": 184,
+        "g": 107,
+        "b": 43,
+        "a": 0.12
+      },
+      "night": {
+        "r": 217,
+        "g": 148,
+        "b": 82,
+        "a": 0.16
+      },
+      "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-ctrl-clay-dot"
+    },
+    "TOK_READ_CLAY_SQ": {
+      "day": {
+        "r": 184,
+        "g": 107,
+        "b": 43,
+        "a": 1
+      },
+      "night": {
+        "r": 217,
+        "g": 148,
+        "b": 82,
+        "a": 1
+      },
+      "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-ctrl-clay-sq"
+    },
+    "TOK_READ_SLIDER_TRACK": {
+      "day": {
+        "r": 180,
+        "g": 166,
+        "b": 151,
+        "a": 0.28
+      },
+      "night": {
+        "r": 236,
+        "g": 232,
+        "b": 224,
+        "a": 0.18
+      },
+      "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-ctrl-slider-track"
+    },
     "TOK_READ_ELEVATED": {
       "day": {
         "r": 255,
