@@ -1,6 +1,6 @@
 // GENERATED FILE — DO NOT EDIT.
 // Generator: scripts/generate-theme-tokens.mjs
-// Input: theme/registry.json  db347e4638524dbb3b7951e3e774048d6e7fc2792a4b98853707a96350a77e00
+// Input: theme/registry.json  9ba7ead4515545480bfa376d0692c49cb83129036b1a65a17b8f193139cd7cc4
 // Values are packed ARGB (0xAARRGGBB). Compose consumes them as
 // Color(0xAARRGGBB.toInt()); no Compose dependency is required here.
 package com.reader.core.theme
@@ -593,15 +593,15 @@ public object ReaderPaperThemes {
             scheme = "day",
             order = 0,
             displayName = "日间",
-            paperStart = 0xFFF7F3EAL,
-            paperEnd = 0xFFF7F3EAL,
+            paperStart = 0xFFECE5D8L,
+            paperEnd = 0xFFECE5D8L,
             ink = 0xFF2B241DL,
             chromeMeta = 0xFF766C61L,
-            statusBackground = 0xFFF7F3EAL,
+            statusBackground = 0xFFECE5D8L,
             statusForeground = 0xFF2B241DL,
-            swatch = 0xFFFAF7F1L,
+            swatch = 0xFFECE5D8L,
             selection = 0x33594632L,
-            paperBack = 0xFFF7F3EAL,
+            paperBack = 0xFFECE5D8L,
             turnShadow = 0x38000000L,
             paperTexture = false,
             sourcePaperLighting = false,
@@ -629,15 +629,15 @@ public object ReaderPaperThemes {
             scheme = "night",
             order = 2,
             displayName = "夜间",
-            paperStart = 0xFF21221FL,
-            paperEnd = 0xFF21221FL,
+            paperStart = 0xFF151816L,
+            paperEnd = 0xFF151816L,
             ink = 0xFFE4DDD0L,
             chromeMeta = 0xFF9D968BL,
-            statusBackground = 0xFF21221FL,
+            statusBackground = 0xFF151816L,
             statusForeground = 0xFFE4DDD0L,
-            swatch = 0xFF201F1CL,
+            swatch = 0xFF151816L,
             selection = 0x33594632L,
-            paperBack = 0xFF21221FL,
+            paperBack = 0xFF151816L,
             turnShadow = 0x22000000L,
             paperTexture = false,
             sourcePaperLighting = false,
