@@ -248,15 +248,15 @@
     },
     "TOK_SURFACE_FIELD": {
       "day": {
-        "r": 234,
-        "g": 227,
-        "b": 214,
+        "r": 227,
+        "g": 218,
+        "b": 203,
         "a": 1
       },
       "night": {
-        "r": 25,
-        "g": 28,
-        "b": 25,
+        "r": 27,
+        "g": 31,
+        "b": 28,
         "a": 1
       },
       "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-sunken",
@@ -312,15 +312,15 @@
     },
     "TOK_FIELD_SURFACE": {
       "day": {
-        "r": 234,
-        "g": 227,
-        "b": 214,
+        "r": 227,
+        "g": 218,
+        "b": 203,
         "a": 1
       },
       "night": {
-        "r": 25,
-        "g": 28,
-        "b": 25,
+        "r": 27,
+        "g": 31,
+        "b": 28,
         "a": 1
       },
       "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-sunken"
@@ -362,13 +362,13 @@
         "r": 92,
         "g": 79,
         "b": 63,
-        "a": 0.16
+        "a": 0.28
       },
       "night": {
         "r": 236,
         "g": 232,
         "b": 224,
-        "a": 0.16
+        "a": 0.24
       },
       "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-line-strong"
     },
@@ -407,13 +407,13 @@
         "r": 92,
         "g": 79,
         "b": 63,
-        "a": 0.16
+        "a": 0.28
       },
       "night": {
         "r": 236,
         "g": 232,
         "b": 224,
-        "a": 0.16
+        "a": 0.24
       },
       "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-line-strong"
     },
@@ -422,13 +422,13 @@
         "r": 92,
         "g": 79,
         "b": 63,
-        "a": 0.16
+        "a": 0.28
       },
       "night": {
         "r": 236,
         "g": 232,
         "b": 224,
-        "a": 0.16
+        "a": 0.24
       },
       "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-line-strong",
       "sourceRole": "TOK_BORDER"
@@ -454,13 +454,13 @@
         "r": 92,
         "g": 79,
         "b": 63,
-        "a": 0.16
+        "a": 0.28
       },
       "night": {
         "r": 236,
         "g": 232,
         "b": 224,
-        "a": 0.16
+        "a": 0.24
       },
       "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-line-strong",
       "sourceRole": "TOK_BORDER"
@@ -4639,15 +4639,15 @@
     },
     "TOK_DOWNLOAD_SOFT": {
       "day": {
-        "r": 234,
-        "g": 227,
-        "b": 214,
+        "r": 227,
+        "g": 218,
+        "b": 203,
         "a": 1
       },
       "night": {
-        "r": 25,
-        "g": 28,
-        "b": 25,
+        "r": 27,
+        "g": 31,
+        "b": 28,
         "a": 1
       },
       "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-sunken",
@@ -5150,13 +5150,13 @@
         "r": 92,
         "g": 79,
         "b": 63,
-        "a": 0.16
+        "a": 0.28
       },
       "night": {
         "r": 236,
         "g": 232,
         "b": 224,
-        "a": 0.16
+        "a": 0.24
       },
       "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-line-strong",
       "sourceRole": "TOK_BORDER"
@@ -5488,13 +5488,13 @@
         "r": 92,
         "g": 79,
         "b": 63,
-        "a": 0.16
+        "a": 0.28
       },
       "night": {
         "r": 236,
         "g": 232,
         "b": 224,
-        "a": 0.16
+        "a": 0.24
       },
       "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-line-strong",
       "sourceRole": "TOK_BORDER"
@@ -5597,13 +5597,13 @@
         "r": 92,
         "g": 79,
         "b": 63,
-        "a": 0.16
+        "a": 0.28
       },
       "night": {
         "r": 236,
         "g": 232,
         "b": 224,
-        "a": 0.16
+        "a": 0.24
       },
       "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-line-strong",
       "sourceRole": "TOK_BORDER"
@@ -5930,15 +5930,15 @@
     },
     "app.search.fieldSolid": {
       "day": {
-        "r": 234,
-        "g": 227,
-        "b": 214,
+        "r": 227,
+        "g": 218,
+        "b": 203,
         "a": 1
       },
       "night": {
-        "r": 25,
-        "g": 28,
-        "b": 25,
+        "r": 27,
+        "g": 31,
+        "b": 28,
         "a": 1
       },
       "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-sunken",
@@ -5946,15 +5946,15 @@
     },
     "app.search.fieldElevated": {
       "day": {
-        "r": 234,
-        "g": 227,
-        "b": 214,
+        "r": 227,
+        "g": 218,
+        "b": 203,
         "a": 1
       },
       "night": {
-        "r": 25,
-        "g": 28,
-        "b": 25,
+        "r": 27,
+        "g": 31,
+        "b": 28,
         "a": 1
       },
       "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-sunken",
@@ -5965,13 +5965,13 @@
         "r": 92,
         "g": 79,
         "b": 63,
-        "a": 0.16
+        "a": 0.28
       },
       "night": {
         "r": 236,
         "g": 232,
         "b": 224,
-        "a": 0.16
+        "a": 0.24
       },
       "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-line-strong",
       "sourceRole": "TOK_BORDER"
@@ -6055,15 +6055,15 @@
     },
     "app.select.panelField": {
       "day": {
-        "r": 234,
-        "g": 227,
-        "b": 214,
+        "r": 227,
+        "g": 218,
+        "b": 203,
         "a": 1
       },
       "night": {
-        "r": 25,
-        "g": 28,
-        "b": 25,
+        "r": 27,
+        "g": 31,
+        "b": 28,
         "a": 1
       },
       "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-sunken",
@@ -7887,13 +7887,13 @@
         "r": 92,
         "g": 79,
         "b": 63,
-        "a": 0.16
+        "a": 0.28
       },
       "night": {
         "r": 236,
         "g": 232,
         "b": 224,
-        "a": 0.16
+        "a": 0.24
       },
       "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-line-strong",
       "sourceRole": "TOK_BORDER"
@@ -8055,15 +8055,15 @@
     },
     "app.sourceUi.field": {
       "day": {
-        "r": 234,
-        "g": 227,
-        "b": 214,
+        "r": 227,
+        "g": 218,
+        "b": 203,
         "a": 1
       },
       "night": {
-        "r": 25,
-        "g": 28,
-        "b": 25,
+        "r": 27,
+        "g": 31,
+        "b": 28,
         "a": 1
       },
       "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-sunken",

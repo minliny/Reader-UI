@@ -1,11 +1,11 @@
 // GENERATED FILE — DO NOT EDIT.
 // Generator: scripts/generate-theme-tokens.mjs
-// Input: theme/registry.json  9ba7ead4515545480bfa376d0692c49cb83129036b1a65a17b8f193139cd7cc4
+// Input: theme/registry.json  b24a6efa32aabde44752f97cfa4df79be0b360a179944a9270d8a5b5c05bf0e1
 // Values are packed ARGB (0xAARRGGBB); SwiftUI converts with Color(.sRGB,
 // red:green:blue:opacity:) helpers below, so no UIKit/SwiftUI import is needed.
 import Foundation
 
-/// Every app color role in theme/registry.json (542), day + night.
+/// Every app color role in theme/registry.json (550), day + night.
 public enum ReaderAppRole: String, CaseIterable, Sendable {
     case tokAccent = "TOK_ACCENT"
     case tokActionDivider = "TOK_ACTION_DIVIDER"
@@ -139,6 +139,9 @@ public enum ReaderAppRole: String, CaseIterable, Sendable {
     case appBorderReaderConfig = "app.border.readerConfig"
     case appBorderReaderConfigSoft = "app.border.readerConfigSoft"
     case appBorderSearchField = "app.border.searchField"
+    case appBorderSheetHighlight = "app.border.sheetHighlight"
+    case appBorderSheetOutline = "app.border.sheetOutline"
+    case appBorderSheetTopSubtle = "app.border.sheetTopSubtle"
     case appBorderSourceGroup = "app.border.sourceGroup"
     case appBorderStatusCard = "app.border.statusCard"
     case appBorderStepper = "app.border.stepper"
@@ -486,6 +489,10 @@ public enum ReaderAppRole: String, CaseIterable, Sendable {
     case appSourceUiOverwrite = "app.sourceUi.overwrite"
     case appSourceUiPrimary = "app.sourceUi.primary"
     case appSourceUiSelected = "app.sourceUi.selected"
+    case appSourceUiStatusContent = "app.sourceUi.statusContent"
+    case appSourceUiStatusDeepFailure = "app.sourceUi.statusDeepFailure"
+    case appSourceUiStatusEarlyFailure = "app.sourceUi.statusEarlyFailure"
+    case appSourceUiStatusPartial = "app.sourceUi.statusPartial"
     case appSourceUiSurface = "app.sourceUi.surface"
     case appSourceUiToggleBorder = "app.sourceUi.toggleBorder"
     case appSourceUiToggleOff = "app.sourceUi.toggleOff"
@@ -514,6 +521,7 @@ public enum ReaderAppRole: String, CaseIterable, Sendable {
     case appSurfaceReaderInput = "app.surface.readerInput"
     case appSurfaceSelectGradientEnd = "app.surface.selectGradientEnd"
     case appSurfaceSelectWarm = "app.surface.selectWarm"
+    case appSurfaceSheetBacking = "app.surface.sheetBacking"
     case appSurfaceSyncRow = "app.surface.syncRow"
     case appSurfaceTransparent = "app.surface.transparent"
     case appSurfaceTtsTabs = "app.surface.ttsTabs"
@@ -576,8 +584,8 @@ public extension ReaderAppRole {
     var day: UInt32 {
         switch self {
         case .tokAccent: return 0xFFB86B2B
-        case .tokActionDivider: return 0x295C4F3F
-        case .tokBorder: return 0x295C4F3F
+        case .tokActionDivider: return 0x475C4F3F
+        case .tokBorder: return 0x475C4F3F
         case .tokBottomBg: return 0xFFFBF2EB
         case .tokCardBg: return 0xFFF9F6F0
         case .tokCardBgHi: return 0xFFF9F6F0
@@ -593,15 +601,15 @@ public extension ReaderAppRole {
         case .tokDownloadPaper: return 0xFFECE5D8
         case .tokDownloadScrim: return 0x61151715
         case .tokDownloadShadow: return 0x0A2D241A
-        case .tokDownloadSoft: return 0xFFEAE3D6
+        case .tokDownloadSoft: return 0xFFE3DACB
         case .tokDownloadSoftGreen: return 0x171F3D31
         case .tokDownloadSurface: return 0xFFF9F6F0
-        case .tokFieldSurface: return 0xFFEAE3D6
+        case .tokFieldSurface: return 0xFFE3DACB
         case .tokGreen: return 0xFF1F3D31
         case .tokInk: return 0xFF1D1B18
         case .tokLine: return 0x1A5C4F3F
-        case .tokLineHard: return 0x295C4F3F
-        case .tokLineStrong: return 0x295C4F3F
+        case .tokLineHard: return 0x475C4F3F
+        case .tokLineStrong: return 0x475C4F3F
         case .tokMessageBorder: return 0xFFE7E4DB
         case .tokMessageDanger: return 0xFFC94835
         case .tokMessageFeedback: return 0xF5294C3E
@@ -654,7 +662,7 @@ public extension ReaderAppRole {
         case .tokSsWindowBorder: return 0x3DB4A697
         case .tokSurface: return 0xFFECE5D8
         case .tokSurfaceElevated: return 0xFFFFFDF9
-        case .tokSurfaceField: return 0xFFEAE3D6
+        case .tokSurfaceField: return 0xFFE3DACB
         case .tokSurfacePanel: return 0xFFFFFFFF
         case .tokSurfacePanelSoft: return 0xFFF5EFE6
         case .tokSurfaceSolid: return 0xFFFFFDF9
@@ -699,14 +707,17 @@ public extension ReaderAppRole {
         case .appBookmarkExcerptAccent: return 0xFFB86B2B
         case .appBookshelfSheetSurface: return 0xFFFFFDF9
         case .appBorderContentCard: return 0xFFDCD2C0
-        case .appBorderControl: return 0x295C4F3F
+        case .appBorderControl: return 0x475C4F3F
         case .appBorderFilter: return 0x7AB4A697
-        case .appBorderMenu: return 0x295C4F3F
+        case .appBorderMenu: return 0x475C4F3F
         case .appBorderMenuDivider: return 0x1A5C4F3F
         case .appBorderModalHighlight: return 0xD9FFFFFF
         case .appBorderReaderConfig: return 0x57B4A697
         case .appBorderReaderConfigSoft: return 0x3DB4A697
-        case .appBorderSearchField: return 0x295C4F3F
+        case .appBorderSearchField: return 0x475C4F3F
+        case .appBorderSheetHighlight: return 0xE6FFFFFF
+        case .appBorderSheetOutline: return 0x161E2421
+        case .appBorderSheetTopSubtle: return 0x1A1E2421
         case .appBorderSourceGroup: return 0x85B4A697
         case .appBorderStatusCard: return 0xFFDCD2C0
         case .appBorderStepper: return 0x3DB4A697
@@ -989,12 +1000,12 @@ public extension ReaderAppRole {
         case .appScrimWarmModal: return 0x61151715
         case .appSearchDiscoveredSource: return 0xFF5C745D
         case .appSearchFailedStatus: return 0xFFB83B32
-        case .appSearchFieldElevated: return 0xFFEAE3D6
-        case .appSearchFieldSolid: return 0xFFEAE3D6
+        case .appSearchFieldElevated: return 0xFFE3DACB
+        case .appSearchFieldSolid: return 0xFFE3DACB
         case .appSearchFieldTint: return 0x121D1B18
         case .appSearchListRule: return 0x1A5C4F3F
         case .appSearchOnCoverMeta: return 0x99FFFAF4
-        case .appSearchPanelBorder: return 0x295C4F3F
+        case .appSearchPanelBorder: return 0x475C4F3F
         case .appSearchPanelShadow: return 0x14261E14
         case .appSearchPanelSurface: return 0xFFF9F6F0
         case .appSearchPartialStatus: return 0xFFB87424
@@ -1010,7 +1021,7 @@ public extension ReaderAppRole {
         case .appSegmentSelected: return 0xFFFFFDF9
         case .appSegmentSurface: return 0xFFE2D9C9
         case .appSelectMenuSurface: return 0xFFFFFDF9
-        case .appSelectPanelField: return 0xFFEAE3D6
+        case .appSelectPanelField: return 0xFFE3DACB
         case .appSelectPanelSolid: return 0xFFFFFDF9
         case .appSelectSelectedSurface: return 0xA3EEE6DB
         case .appSelectSheetHandle: return 0x381F1B17
@@ -1040,12 +1051,12 @@ public extension ReaderAppRole {
         case .appSourceSwitchLatencyError: return 0xFFB83B32
         case .appSourceSwitchSelectedRow: return 0x171F3D31
         case .appSourceSwitchSlow: return 0xFFB87424
-        case .appSourceUiBorder: return 0x295C4F3F
+        case .appSourceUiBorder: return 0x475C4F3F
         case .appSourceUiDanger: return 0xFFB83B32
         case .appSourceUiDangerSurface: return 0x1AB83B32
         case .appSourceUiDivider: return 0x1A5C4F3F
         case .appSourceUiFaint: return 0xFF8D8579
-        case .appSourceUiField: return 0xFFEAE3D6
+        case .appSourceUiField: return 0xFFE3DACB
         case .appSourceUiFooterShadow: return 0x19463B27
         case .appSourceUiHeaderShadow: return 0x10463B27
         case .appSourceUiMuted: return 0xFF635D55
@@ -1054,6 +1065,10 @@ public extension ReaderAppRole {
         case .appSourceUiOverwrite: return 0xFFF2E9DF
         case .appSourceUiPrimary: return 0xFF1F3D31
         case .appSourceUiSelected: return 0x171F3D31
+        case .appSourceUiStatusContent: return 0xFF247551
+        case .appSourceUiStatusDeepFailure: return 0xFFC97A22
+        case .appSourceUiStatusEarlyFailure: return 0xFFC24136
+        case .appSourceUiStatusPartial: return 0xFF7C9C35
         case .appSourceUiSurface: return 0xFFFFFCF8
         case .appSourceUiToggleBorder: return 0xFFC5BDB0
         case .appSourceUiToggleOff: return 0x385C4F3F
@@ -1082,6 +1097,7 @@ public extension ReaderAppRole {
         case .appSurfaceReaderInput: return 0xB3F2EADE
         case .appSurfaceSelectGradientEnd: return 0xC7FBF6EE
         case .appSurfaceSelectWarm: return 0xC7FBF6EE
+        case .appSurfaceSheetBacking: return 0xFFF7F4EE
         case .appSurfaceSyncRow: return 0xB3FFFCF8
         case .appSurfaceTransparent: return 0x00000000
         case .appSurfaceTtsTabs: return 0x8FEEE6DB
@@ -1124,8 +1140,8 @@ public extension ReaderAppRole {
     var night: UInt32 {
         switch self {
         case .tokAccent: return 0xFFD99452
-        case .tokActionDivider: return 0x29ECE8E0
-        case .tokBorder: return 0x29ECE8E0
+        case .tokActionDivider: return 0x3DECE8E0
+        case .tokBorder: return 0x3DECE8E0
         case .tokBottomBg: return 0xFF221F1C
         case .tokCardBg: return 0xFF1B1F1C
         case .tokCardBgHi: return 0xFF1B1F1C
@@ -1141,15 +1157,15 @@ public extension ReaderAppRole {
         case .tokDownloadPaper: return 0xFF0F1110
         case .tokDownloadScrim: return 0x94000000
         case .tokDownloadShadow: return 0x3D000000
-        case .tokDownloadSoft: return 0xFF191C19
+        case .tokDownloadSoft: return 0xFF1B1F1C
         case .tokDownloadSoftGreen: return 0x247BB094
         case .tokDownloadSurface: return 0xFF1B1F1C
-        case .tokFieldSurface: return 0xFF191C19
+        case .tokFieldSurface: return 0xFF1B1F1C
         case .tokGreen: return 0xFF7BB094
         case .tokInk: return 0xFFECE8E0
         case .tokLine: return 0x17ECE8E0
-        case .tokLineHard: return 0x29ECE8E0
-        case .tokLineStrong: return 0x29ECE8E0
+        case .tokLineHard: return 0x3DECE8E0
+        case .tokLineStrong: return 0x3DECE8E0
         case .tokMessageBorder: return 0xFF495044
         case .tokMessageDanger: return 0xFFFFB1A2
         case .tokMessageFeedback: return 0xFF334C40
@@ -1202,7 +1218,7 @@ public extension ReaderAppRole {
         case .tokSsWindowBorder: return 0x1FECE8E0
         case .tokSurface: return 0xFF0F1110
         case .tokSurfaceElevated: return 0xFF272C28
-        case .tokSurfaceField: return 0xFF191C19
+        case .tokSurfaceField: return 0xFF1B1F1C
         case .tokSurfacePanel: return 0xFF2C322E
         case .tokSurfacePanelSoft: return 0xFF1C201D
         case .tokSurfaceSolid: return 0xFF272C28
@@ -1247,14 +1263,17 @@ public extension ReaderAppRole {
         case .appBookmarkExcerptAccent: return 0xFFD99452
         case .appBookshelfSheetSurface: return 0xFF272C28
         case .appBorderContentCard: return 0x4DE2D1B9
-        case .appBorderControl: return 0x29ECE8E0
+        case .appBorderControl: return 0x3DECE8E0
         case .appBorderFilter: return 0x7AE2D1B9
-        case .appBorderMenu: return 0x29ECE8E0
+        case .appBorderMenu: return 0x3DECE8E0
         case .appBorderMenuDivider: return 0x17ECE8E0
         case .appBorderModalHighlight: return 0x1AFFFFFF
         case .appBorderReaderConfig: return 0x29ECE8E0
         case .appBorderReaderConfigSoft: return 0x1FECE8E0
-        case .appBorderSearchField: return 0x29ECE8E0
+        case .appBorderSearchField: return 0x3DECE8E0
+        case .appBorderSheetHighlight: return 0x2EFFFFFF
+        case .appBorderSheetOutline: return 0x24FFFFFF
+        case .appBorderSheetTopSubtle: return 0x24FFFFFF
         case .appBorderSourceGroup: return 0x85E2D1B9
         case .appBorderStatusCard: return 0xFFE2D1B9
         case .appBorderStepper: return 0x1FECE8E0
@@ -1537,12 +1556,12 @@ public extension ReaderAppRole {
         case .appScrimWarmModal: return 0x94000000
         case .appSearchDiscoveredSource: return 0xFFD2BD96
         case .appSearchFailedStatus: return 0xFFE0645A
-        case .appSearchFieldElevated: return 0xFF191C19
-        case .appSearchFieldSolid: return 0xFF191C19
+        case .appSearchFieldElevated: return 0xFF1B1F1C
+        case .appSearchFieldSolid: return 0xFF1B1F1C
         case .appSearchFieldTint: return 0x12ECE8E0
         case .appSearchListRule: return 0x17ECE8E0
         case .appSearchOnCoverMeta: return 0x99FFFAF4
-        case .appSearchPanelBorder: return 0x29ECE8E0
+        case .appSearchPanelBorder: return 0x3DECE8E0
         case .appSearchPanelShadow: return 0x61000000
         case .appSearchPanelSurface: return 0xFF1B1F1C
         case .appSearchPartialStatus: return 0xFFE0A458
@@ -1558,7 +1577,7 @@ public extension ReaderAppRole {
         case .appSegmentSelected: return 0xFF282E29
         case .appSegmentSurface: return 0xFF0B0D0B
         case .appSelectMenuSurface: return 0xFF272C28
-        case .appSelectPanelField: return 0xFF191C19
+        case .appSelectPanelField: return 0xFF1B1F1C
         case .appSelectPanelSolid: return 0xFF272C28
         case .appSelectSelectedSurface: return 0xFF4B433B
         case .appSelectSheetHandle: return 0x38EADFCE
@@ -1588,12 +1607,12 @@ public extension ReaderAppRole {
         case .appSourceSwitchLatencyError: return 0xFFE0645A
         case .appSourceSwitchSelectedRow: return 0x247BB094
         case .appSourceSwitchSlow: return 0xFFE0A458
-        case .appSourceUiBorder: return 0x29ECE8E0
+        case .appSourceUiBorder: return 0x3DECE8E0
         case .appSourceUiDanger: return 0xFFE0645A
         case .appSourceUiDangerSurface: return 0x24E0645A
         case .appSourceUiDivider: return 0x17ECE8E0
         case .appSourceUiFaint: return 0xFFA29A8E
-        case .appSourceUiField: return 0xFF191C19
+        case .appSourceUiField: return 0xFF1B1F1C
         case .appSourceUiFooterShadow: return 0x33000000
         case .appSourceUiHeaderShadow: return 0x24000000
         case .appSourceUiMuted: return 0xFFA6A196
@@ -1602,6 +1621,10 @@ public extension ReaderAppRole {
         case .appSourceUiOverwrite: return 0xFF3E3025
         case .appSourceUiPrimary: return 0xFF7BB094
         case .appSourceUiSelected: return 0x247BB094
+        case .appSourceUiStatusContent: return 0xFF3FA374
+        case .appSourceUiStatusDeepFailure: return 0xFFE09F46
+        case .appSourceUiStatusEarlyFailure: return 0xFFE0655B
+        case .appSourceUiStatusPartial: return 0xFF98BA52
         case .appSourceUiSurface: return 0xFF36322E
         case .appSourceUiToggleBorder: return 0xFF766B5E
         case .appSourceUiToggleOff: return 0x38ECE8E0
@@ -1630,6 +1653,7 @@ public extension ReaderAppRole {
         case .appSurfaceReaderInput: return 0xB8343B35
         case .appSurfaceSelectGradientEnd: return 0xDB292F2A
         case .appSurfaceSelectWarm: return 0xDB292F2A
+        case .appSurfaceSheetBacking: return 0xFF222824
         case .appSurfaceSyncRow: return 0xB32A2622
         case .appSurfaceTransparent: return 0x00000000
         case .appSurfaceTtsTabs: return 0xFF1C201D
