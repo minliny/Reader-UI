@@ -3574,7 +3574,7 @@
         { chIdx: 0, pct: 3.1, title: '第一章 陨落的天才', excerpt: '斗之力，三段！望着测验魔石碑上闪亮的大字…' },
       ],
       novelBookmarkAnim: 'none', // none | add | remove | reduced
-      novelTopMenuOpen: false,// Restrained Top Bar ··· Menu (书籍信息 / 刷新本章 / 下载全部章节)
+      novelTopMenuOpen: false,// Unified More Bottom Sheet (书籍信息 / 编辑书籍分组 / 刷新本章 / 下载本章 / 下载全部章节 / 下载管理 / 移出书架)
       novelToast: '',
       novelFont: '宋体',
       novelFontSize: 18,
@@ -4811,25 +4811,40 @@
         true
       );
 
-      const detailDropCls = state.overlayAnim === 'reduced'
+      const isLocalDetail = book.src === '本地';
+      const detailSheetAnimCls = state.overlayAnim === 'reduced'
         ? 'anim-page-reduced'
-        : (state.overlayAnim === 'dropdown' ? 'anim-dropdown-tr' : '');
+        : (state.overlayAnim === 'sheet' ? 'anim-sheet-up' : '');
+      const detailMoreItems = [
+        { ico: 'swap', lbl: '更换书源', act: "state.detailMoreOpen=false;openSourceSwitch('detail')", enabled: !isLocalDetail, sub: isLocalDetail ? '本地书籍不支持换源' : '', chevron: true },
+        { ico: 'download', lbl: '缓存与下载', act: "state.detailMoreOpen=false;setScreen('downloads')", enabled: true, sub: '', chevron: true },
+        { ico: 'folder', lbl: '编辑书籍分组', act: "state.detailMoreOpen=false;openModal('groupEdit','detail')", enabled: inShelf, sub: inShelf ? '' : '加入书架后可分组', chevron: true },
+        ...(!isManga ? [
+          { ico: 'moreH', lbl: '分享书籍信息', act: "state.detailMoreOpen=false;showAppToast('已调起系统分享')", enabled: true, sub: '', chevron: false },
+          { ico: 'checkCircle', lbl: '复制书籍信息', act: "state.detailMoreOpen=false;showAppToast('已复制书籍信息')", enabled: true, sub: '', chevron: false },
+          ...(isLocalDetail ? [
+            { ico: 'upload', lbl: '分享原文件', act: "state.detailMoreOpen=false;showAppToast('已调起原文件分享')", enabled: true, sub: '', chevron: false },
+            { ico: 'storage', lbl: '保存原书', act: "state.detailMoreOpen=false;showAppToast('已保存原书')", enabled: true, sub: '', chevron: false },
+          ] : []),
+        ] : []),
+      ];
       const detailMorePopover = state.detailMoreOpen ? `
-        <div onclick="toggleDetailMore(false)" class="absolute inset-0 z-30" style="background:rgba(21,23,21,0.12);">
-          <div class="px-3.5 pt-[66px] pointer-events-none">
-            <div class="${state.device==='tablet'?'max-w-[580px] mx-auto':''} flex justify-end">
-              <div onclick="event.stopPropagation()" class="pointer-events-auto relative w-[184px] rounded-[16px] border py-1.5 ${detailDropCls}" style="background:var(--rd-elevated);border-color:var(--rd-line);box-shadow:var(--rd-e3-shadow);">
-                <div class="w-3 h-3 rotate-45 border-l border-t absolute -top-1.5 right-[16px]" style="background:var(--rd-elevated);border-color:var(--rd-line);"></div>
-                ${[
-                  ['swap', '更换书源', "state.detailMoreOpen=false;openSourceSwitch('detail')"],
-                  ['download', '缓存与下载', "state.detailMoreOpen=false;setScreen('downloads')"],
-                  ['folder', '编辑书籍分组', "state.detailMoreOpen=false;openModal('groupEdit','detail')"],
-                ].map(([ico, lbl, act], idx) => `
-                  <button type="button" onclick="${act}" class="w-full h-11 px-3.5 flex items-center gap-2.5 text-[13.5px] font-medium text-left rd-pressable" style="${idx>0?'border-top:1px solid var(--rd-line);':''}color:var(--rd-ink);">
-                    <span style="color:var(--rd-primary);">${icon(ico, 16)}</span><span>${lbl}</span>
-                  </button>
-                `).join('')}
-              </div>
+        <div onclick="toggleDetailMore(false)" class="absolute inset-0 z-30 flex items-end justify-center" style="background:var(--rd-scrim);">
+          <div onclick="event.stopPropagation()" class="${state.device==='tablet'?'w-[420px]':'w-full'} rounded-t-[24px] p-4 pb-6 border-t ${detailSheetAnimCls}" style="background:var(--rd-elevated);border-color:var(--rd-line);box-shadow:var(--rd-e3-shadow);">
+            <div class="w-9 h-1 rounded-full mx-auto mb-3" style="background:var(--rd-line-strong);"></div>
+            <div class="flex items-center justify-between mb-3">
+              <div class="text-[18px] font-semibold" style="color:var(--rd-ink);">更多</div>
+              <button type="button" onclick="toggleDetailMore(false)" class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 rd-pressable" style="background:var(--rd-sunken);color:var(--rd-muted);">${icon('close', 16)}</button>
+            </div>
+            <div class="divide-y" style="border-color:var(--rd-line);">
+              ${detailMoreItems.map((item) => `
+                <button type="button" ${item.enabled ? '' : 'disabled'} onclick="${item.enabled ? item.act : ''}" class="w-full min-h-[52px] py-2 flex items-center gap-3 text-left ${item.enabled ? 'rd-pressable' : 'opacity-45 cursor-not-allowed'}" style="border-color:var(--rd-line);">
+                  <div class="w-9 h-9 rounded-[14px] flex items-center justify-center shrink-0" style="background:var(--rd-primary);color:var(--rd-on-primary);">${icon(item.ico, 18)}</div>
+                  <div class="flex-1 min-w-0 text-[15px] font-medium truncate" style="color:var(--rd-ink);">${item.lbl}</div>
+                  ${item.sub ? `<div class="text-[12px] shrink-0" style="color:var(--rd-muted);">${item.sub}</div>` : ''}
+                  ${item.chevron ? `<span style="color:var(--rd-subtle);">${icon('chevronRight', 14)}</span>` : ''}
+                </button>
+              `).join('')}
             </div>
           </div>
         </div>
@@ -5570,27 +5585,40 @@
       }
 
       // -----------------------------------------------------------------------
-      // PART B: RESTRAINED TOP BAR MORE MENU POPOVER & 7 CERAMIC 78% DRAWERS
+      // PART B: UNIFIED TOP BAR MORE BOTTOM SHEET & 7 CERAMIC 78% DRAWERS
       // -----------------------------------------------------------------------
+      const activeNovelBook = getActiveBook('novel');
+      const novelInShelf = (state.shelfBooks || []).some(b => b.id === activeNovelBook.id);
+      const isNovelLocal = activeNovelBook.src === '本地';
       const topMenuAnimCls = state.overlayAnim === 'reduced'
         ? 'anim-page-reduced'
-        : (state.overlayAnim === 'dropdown' ? 'anim-dropdown-tr' : '');
+        : (state.overlayAnim === 'sheet' ? 'anim-sheet-up' : '');
+      const topMenuItems = [
+        { ico: 'info', lb: '书籍信息', expr: "state.novelTopMenuOpen=false;setScreen('detail')", enabled: true, sub: '', danger: false, chevron: true },
+        { ico: 'folder', lb: '编辑书籍分组', expr: "state.novelTopMenuOpen=false;openModal('groupEdit','novel')", enabled: novelInShelf, sub: novelInShelf ? '' : '加入书架后可分组', danger: false, chevron: true },
+        { ico: 'refresh', lb: '刷新本章', expr: "refreshNovelChapter()", enabled: !isNovelLocal, sub: isNovelLocal ? '本地书籍无需刷新' : '', danger: false, chevron: false },
+        { ico: 'download', lb: '下载本章', expr: "state.novelTopMenuOpen=false;showNovelToast('已加入本章缓存队列')", enabled: !isNovelLocal, sub: isNovelLocal ? '本地书籍无需下载' : '', danger: false, chevron: false },
+        { ico: 'storage', lb: '下载全部章节', expr: "state.novelTopMenuOpen=false;showNovelToast('已加入全书缓存队列')", enabled: !isNovelLocal, sub: isNovelLocal ? '本地书籍无需下载' : '', danger: false, chevron: false },
+        { ico: 'moreH', lb: '下载管理', expr: "state.novelTopMenuOpen=false;setScreen('downloads')", enabled: true, sub: '', danger: false, chevron: true },
+        { ico: novelInShelf ? 'trash' : 'upload', lb: novelInShelf ? '移出书架' : '加入书架', expr: "state.novelTopMenuOpen=false;setScreen('detail')", enabled: true, sub: '', danger: novelInShelf, chevron: novelInShelf },
+      ];
       const topMenuOverlay = topMenuOpen ? `
-        <div onclick="toggleNovelTopMenu(false)" class="absolute inset-0" style="z-index:28;background:rgba(21,23,21,0.12);">
-          <div class="px-3.5 pt-[66px] pointer-events-none">
-            <div class="${state.device==='tablet'?'max-w-[580px] mx-auto':''} flex justify-end">
-              <div onclick="event.stopPropagation()" class="pointer-events-auto relative w-[176px] rounded-[16px] border py-1.5 ${topMenuAnimCls}" style="z-index:30;background:var(--rd-ctrl-card-solid);border-color:var(--rd-ctrl-line);box-shadow:var(--rd-e3-shadow);">
-                <div class="w-3 h-3 rotate-45 border-l border-t absolute -top-[6.5px] right-[16px]" style="background:var(--rd-ctrl-card-solid);border-color:var(--rd-ctrl-line);"></div>
-                ${[
-                  ['info', '书籍信息', "state.novelTopMenuOpen=false;setScreen('detail')"],
-                  ['refresh', '刷新本章', "refreshNovelChapter()"],
-                  ['download', '下载全部章节', "state.novelTopMenuOpen=false;setScreen('downloads')"],
-                ].map(([ic, lb, expr], idx) => `
-                  <button type="button" onclick="${expr}" class="w-full h-11 px-3.5 flex items-center gap-2.5 text-[13.5px] font-medium text-left rd-pressable" style="${idx>0?'border-top:1px solid var(--rd-ctrl-line);':''}color:var(--rd-ctrl-ink);">
-                    <span style="color:var(--rd-ctrl-primary);">${icon(ic, 16, 'var(--rd-ctrl-primary)')}</span><span>${lb}</span>
-                  </button>
-                `).join('')}
-              </div>
+        <div onclick="toggleNovelTopMenu(false)" class="absolute inset-0 flex items-end justify-center" style="z-index:28;background:var(--rd-scrim);">
+          <div onclick="event.stopPropagation()" class="${state.device==='tablet'?'w-[420px]':'w-full'} rounded-t-[24px] p-4 pb-6 border-t ${topMenuAnimCls}" style="z-index:30;background:var(--rd-ctrl-card-solid);border-color:var(--rd-ctrl-line);box-shadow:var(--rd-e3-shadow);">
+            <div class="w-9 h-1 rounded-full mx-auto mb-3" style="background:var(--rd-ctrl-line);"></div>
+            <div class="flex items-center justify-between mb-3">
+              <div class="text-[18px] font-semibold" style="color:var(--rd-ctrl-ink);">更多</div>
+              <button type="button" onclick="toggleNovelTopMenu(false)" class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 rd-pressable" style="background:var(--rd-sunken);color:var(--rd-muted);">${icon('close', 16)}</button>
+            </div>
+            <div class="divide-y" style="border-color:var(--rd-ctrl-line);">
+              ${topMenuItems.map((it) => `
+                <button type="button" ${it.enabled ? '' : 'disabled'} onclick="${it.enabled ? it.expr : ''}" class="w-full min-h-[52px] py-2 flex items-center gap-3 text-left ${it.enabled ? 'rd-pressable' : 'opacity-45 cursor-not-allowed'}" style="border-color:var(--rd-ctrl-line);">
+                  <div class="w-9 h-9 rounded-[14px] flex items-center justify-center shrink-0" style="background:${it.danger ? 'var(--rd-danger)' : 'var(--rd-ctrl-primary)'};color:var(--rd-on-primary);">${icon(it.ico, 18, 'currentColor')}</div>
+                  <div class="flex-1 min-w-0 text-[15px] font-medium truncate" style="color:${it.danger ? 'var(--rd-danger)' : 'var(--rd-ctrl-ink)'};">${it.lb}</div>
+                  ${it.sub ? `<div class="text-[12px] shrink-0" style="color:var(--rd-muted);">${it.sub}</div>` : ''}
+                  ${it.chevron ? `<span style="color:var(--rd-subtle);">${icon('chevronRight', 14)}</span>` : ''}
+                </button>
+              `).join('')}
             </div>
           </div>
         </div>
@@ -8504,7 +8532,7 @@
     window.toggleDetailMore = (force) => {
       const next = force === undefined ? !state.detailMoreOpen : Boolean(force);
       if (next === state.detailMoreOpen) return;
-      if (next) state.overlayAnim = pickMotionTransition('dropdown');
+      if (next) state.overlayAnim = pickMotionTransition('sheet');
       state.detailMoreOpen = next;
       render();
     };
@@ -8590,7 +8618,7 @@
       if (next) {
         state.novelCtrlMode = 'open';
         state.novelSheet = 'none';
-        state.overlayAnim = pickMotionTransition('dropdown');
+        state.overlayAnim = pickMotionTransition('sheet');
       }
       state.novelTopMenuOpen = next;
       render();
