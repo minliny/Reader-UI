@@ -25,10 +25,10 @@
 
 | 分组 | 语义用途 | 设计角色（`implementation-plan.md`） | `ReaderAppRole` 权威键 | 日间（Day · 宣纸） | 夜间（Night · 松墨） |
 | --- | --- | --- | --- | --- | --- |
-| **表面与画布** | 页面纸底 | `--rd-canvas` | `TOK_PAPER` / `TOK_SURFACE` / `app.window.background` | `#FFF4EFE6` | `#FF151715` |
-| | 卡片表面 | `--rd-surface` | `TOK_CARD_BG` / `TOK_CARD_BG_HI` | `#FFFBF8F2` | `#FF1F2320` |
+| **表面与画布** | 页面纸底 | `--rd-canvas` | `TOK_PAPER` / `TOK_SURFACE` / `app.window.background` | `#FFECE5D8` | `#FF0F1110` |
+| | 卡片表面 | `--rd-surface` | `TOK_CARD_BG` / `TOK_CARD_BG_HI` | `#FFF9F6F0` | `#FF1B1F1C` |
 | | 浮层弹窗 / 菜单实体 | `--rd-elevated` | `TOK_SURFACE_ELEVATED` | `#FFFFFDF9` | `#FF272C28` |
-| | 输入框 / 分段槽 / 次级底 | `--rd-sunken` | `TOK_FIELD_SURFACE` / `TOK_SURFACE_FIELD` | `#FFEAE3D6` | `#FF191C19` |
+| | 输入框 / 分段槽 / 次级底 | `--rd-sunken` | `TOK_FIELD_SURFACE` / `TOK_SURFACE_FIELD` | `#FFE3DACB` | `#FF1B1F1C` |
 | | 常规半透玻璃层 | `--rd-glass` | `app.surface.glass` | `#E0FDFAF4` (0.88) | `#E0222723` (0.88) |
 | | 重模糊底盘（抽屉等） | `--rd-glass-heavy` | `app.surface.glassHeavy` | `#F0FBF8F2` (0.94) | `#F01F2320` (0.94) |
 | | 阅读控制岛外壳（96% 半透） | `--rd-ctrl-shell` | `TOK_READ_SURFACE` | `#F5FFFAF4` (0.96) | `#F5212622` (0.96) |
@@ -67,7 +67,7 @@
 2. **禁止沿用的已淘汰色值与语义**：
    - 禁止亮橙按压叠加（旧 `TOK_ACCENT` `#F48B13` at 12%），统一使用中性墨色叠加 `app.interaction.press`（日 8% / 夜 10%）。
    - 禁止旧蓝青品牌色（`#2F6373` / `#2379A4`）回流到控制岛、朗读胶囊或导航高亮。
-   - 禁止使用旧纸底（Figma 2026-09 `#fff8f4ff` 与 2026-10 `#FFF8F4EC`），当前纸底唯一值为 `#FFF4EFE6` / `#FF151715`。
+   - 禁止使用旧纸底（Figma 2026-09 `#fff8f4ff` 与 2026-10 `#FFF8F4EC`），当前纸底唯一值为 `#FFECE5D8` / `#FF0F1110`。
    - 禁止业务页缓存静态日间色常量而不响应 `scheme` 切换。
 
 ---
