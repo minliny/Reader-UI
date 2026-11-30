@@ -1,11 +1,11 @@
 // GENERATED FILE — DO NOT EDIT.
 // Generator: scripts/generate-theme-tokens.mjs
-// Input: theme/registry.json  b24a6efa32aabde44752f97cfa4df79be0b360a179944a9270d8a5b5c05bf0e1
+// Input: theme/registry.json  466660576f5b656a89ab26b99ed91ae54146b4fce195e920c57cc6ae27c6cc05
 // Values are packed ARGB (0xAARRGGBB); SwiftUI converts with Color(.sRGB,
 // red:green:blue:opacity:) helpers below, so no UIKit/SwiftUI import is needed.
 import Foundation
 
-/// Every app color role in theme/registry.json (550), day + night.
+/// Every app color role in theme/registry.json (559), day + night.
 public enum ReaderAppRole: String, CaseIterable, Sendable {
     case tokAccent = "TOK_ACCENT"
     case tokActionDivider = "TOK_ACTION_DIVIDER"
@@ -62,13 +62,22 @@ public enum ReaderAppRole: String, CaseIterable, Sendable {
     case tokPrimaryText = "TOK_PRIMARY_TEXT"
     case tokReadActiveSoft = "TOK_READ_ACTIVE_SOFT"
     case tokReadCardEmphasis = "TOK_READ_CARD_EMPHASIS"
+    case tokReadCircle = "TOK_READ_CIRCLE"
+    case tokReadClayDot = "TOK_READ_CLAY_DOT"
+    case tokReadClaySq = "TOK_READ_CLAY_SQ"
     case tokReadDisabledBg = "TOK_READ_DISABLED_BG"
     case tokReadElevated = "TOK_READ_ELEVATED"
     case tokReadHandle = "TOK_READ_HANDLE"
     case tokReadIcon = "TOK_READ_ICON"
     case tokReadInk = "TOK_READ_INK"
     case tokReadMuted = "TOK_READ_MUTED"
+    case tokReadPill = "TOK_READ_PILL"
+    case tokReadPlayEnd = "TOK_READ_PLAY_END"
+    case tokReadPlayStart = "TOK_READ_PLAY_START"
     case tokReadPrimary = "TOK_READ_PRIMARY"
+    case tokReadSliderTrack = "TOK_READ_SLIDER_TRACK"
+    case tokReadStrip = "TOK_READ_STRIP"
+    case tokReadStripLine = "TOK_READ_STRIP_LINE"
     case tokReadSurface = "TOK_READ_SURFACE"
     case tokReadUnread = "TOK_READ_UNREAD"
     case tokRowDivider = "TOK_ROW_DIVIDER"
@@ -638,13 +647,22 @@ public extension ReaderAppRole {
         case .tokPrimaryText: return 0xFF1F3D31
         case .tokReadActiveSoft: return 0xFFEBEBE6
         case .tokReadCardEmphasis: return 0xFFEDF4F0
+        case .tokReadCircle: return 0x171F3D31
+        case .tokReadClayDot: return 0x1FB86B2B
+        case .tokReadClaySq: return 0xFFB86B2B
         case .tokReadDisabledBg: return 0xFFF5EFE6
         case .tokReadElevated: return 0xFFFFFCF8
         case .tokReadHandle: return 0xFFB9AD9F
         case .tokReadIcon: return 0xFF332C25
         case .tokReadInk: return 0xFF332C25
         case .tokReadMuted: return 0xFF5B5046
+        case .tokReadPill: return 0x24B4A697
+        case .tokReadPlayEnd: return 0xFF172E25
+        case .tokReadPlayStart: return 0xFF2A5242
         case .tokReadPrimary: return 0xFF1F3D31
+        case .tokReadSliderTrack: return 0x47B4A697
+        case .tokReadStrip: return 0xC7FBF6EE
+        case .tokReadStripLine: return 0x3DB4A697
         case .tokReadSurface: return 0xFFFFFAF4
         case .tokReadUnread: return 0xFF9A8E80
         case .tokRowDivider: return 0x1A5C4F3F
@@ -1194,13 +1212,22 @@ public extension ReaderAppRole {
         case .tokPrimaryText: return 0xFF7BB094
         case .tokReadActiveSoft: return 0xFF344239
         case .tokReadCardEmphasis: return 0xFF24302A
+        case .tokReadCircle: return 0x297BB094
+        case .tokReadClayDot: return 0x29D99452
+        case .tokReadClaySq: return 0xFFD99452
         case .tokReadDisabledBg: return 0xFF1C201D
         case .tokReadElevated: return 0xFF272D28
         case .tokReadHandle: return 0x47ECE8E0
         case .tokReadIcon: return 0xFFECE8E0
         case .tokReadInk: return 0xFFECE8E0
         case .tokReadMuted: return 0xFFA6A196
+        case .tokReadPill: return 0x1AECE8E0
+        case .tokReadPlayEnd: return 0xFF5B9275
+        case .tokReadPlayStart: return 0xFF8FC2A7
         case .tokReadPrimary: return 0xFF7BB094
+        case .tokReadSliderTrack: return 0x2EECE8E0
+        case .tokReadStrip: return 0xDB292F2A
+        case .tokReadStripLine: return 0x1FECE8E0
         case .tokReadSurface: return 0xFF212622
         case .tokReadUnread: return 0xFF747067
         case .tokRowDivider: return 0x17ECE8E0

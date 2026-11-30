@@ -1,5 +1,5 @@
 // Generated from Reader-UI/theme/registry.json. Do not edit.
-// SHA256 8d7f762c4c11967782ffd477283400afb2e2e6972c0cdefe9c8b67d7e705bcfe
+// SHA256 466660576f5b656a89ab26b99ed91ae54146b4fce195e920c57cc6ae27c6cc05
 export type ReaderThemeScheme = 'day' | 'night';
 export type ReaderAppThemeMode = ReaderThemeScheme | 'system';
 export type ReaderThemeId = "day" | "warm" | "night" | "warmNight" | "paper" | "green" | "paperNight" | "greenNight";
