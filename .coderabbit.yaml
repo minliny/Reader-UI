@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: "zh-CN"
+early_access: false
+
+reviews:
+  profile: "chill"
+  poem: false
+  collapse_walkthrough: true
+  high_level_summary: true
+  auto_review:
+    enabled: true
+    drafts: false
+  path_filters:
+    - "!theme/generated/**"
+    - "!fonts/**"
+    - "!**/*.svg"
+    - "!design/**/*.html"
+    - "!plugins/**/dist/**"
+    - "!package-lock.json"
+  path_instructions:
+    - path: "scripts/**"
+      instructions: |
+        重点核查生成脚本确定性、sync-ui-assets.mjs --check 一致性、错误处理与可移植性；禁止在 manifest/度量/图标配置中重新引入 harmonyCommit/m1HarmonyCommit 反向锁。
+    - path: "reader_ebook_runtime/*.js"
+      instructions: |
+        重点核查 DOM 裁剪逻辑、CSP 安全边界、会话/代际校验与错误处理；禁止重新引入跨仓反向提交号锁定。
+    - path: "theme/*.json"
+      instructions: |
+        重点核查 schemaVersion、日夜角色完整性与 RGBA 色值边界；修改后需同步更新生成产物与 manifest。
+    - path: "contracts/**"
+      instructions: |
+        重点核查契约字段定义、枚举与数量声明的一致性。
