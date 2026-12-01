@@ -1,6 +1,6 @@
 // GENERATED FILE — DO NOT EDIT.
 // Generator: scripts/generate-theme-tokens.mjs
-// Input: theme/registry.json  466660576f5b656a89ab26b99ed91ae54146b4fce195e920c57cc6ae27c6cc05
+// Input: theme/registry.json  db1bfa03d16ef11f487cd1821df8eb52b0a1c0ce21c8e2de80d0a05b3e91e7ed
 // Values are packed ARGB (0xAARRGGBB); SwiftUI converts with Color(.sRGB,
 // red:green:blue:opacity:) helpers below, so no UIKit/SwiftUI import is needed.
 import Foundation
@@ -592,7 +592,7 @@ public extension ReaderAppRole {
     /// Day-scheme packed ARGB.
     var day: UInt32 {
         switch self {
-        case .tokAccent: return 0xFFB86B2B
+        case .tokAccent: return 0xFF96521B
         case .tokActionDivider: return 0x475C4F3F
         case .tokBorder: return 0x475C4F3F
         case .tokBottomBg: return 0xFFFBF2EB
@@ -621,9 +621,9 @@ public extension ReaderAppRole {
         case .tokLineStrong: return 0x475C4F3F
         case .tokMessageBorder: return 0xFFE7E4DB
         case .tokMessageDanger: return 0xFFC94835
-        case .tokMessageFeedback: return 0xF5294C3E
+        case .tokMessageFeedback: return 0xFF1F3D31
         case .tokMessageFeedbackBorder: return 0x29294C3E
-        case .tokMessageFeedbackInk: return 0xFFF9F6EF
+        case .tokMessageFeedbackInk: return 0xFFFAF7F0
         case .tokMessageFeedbackMark: return 0xFFE7F1EA
         case .tokMessageFeedbackMarkInk: return 0xFF294C3E
         case .tokMessageInk: return 0xFF252A24
@@ -649,7 +649,7 @@ public extension ReaderAppRole {
         case .tokReadCardEmphasis: return 0xFFEDF4F0
         case .tokReadCircle: return 0x171F3D31
         case .tokReadClayDot: return 0x1FB86B2B
-        case .tokReadClaySq: return 0xFFB86B2B
+        case .tokReadClaySq: return 0xFF96521B
         case .tokReadDisabledBg: return 0xFFF5EFE6
         case .tokReadElevated: return 0xFFFFFCF8
         case .tokReadHandle: return 0xFFB9AD9F
@@ -722,7 +722,7 @@ public extension ReaderAppRole {
         case .appAppearanceSelectSelected: return 0xB8EEE6DB
         case .appAppearanceSelectSurface: return 0xFFFFFDF9
         case .appBookmarkEmptyAction: return 0xFFFAF7F0
-        case .appBookmarkExcerptAccent: return 0xFFB86B2B
+        case .appBookmarkExcerptAccent: return 0xFF96521B
         case .appBookshelfSheetSurface: return 0xFFFFFDF9
         case .appBorderContentCard: return 0xFFDCD2C0
         case .appBorderControl: return 0x475C4F3F
@@ -885,7 +885,7 @@ public extension ReaderAppRole {
         case .appIconReaderDirectoryInputSearch5B5046: return 0xFF5B5046
         case .appIconReaderDirectoryListActiveFffaf4: return 0xFFFAF7F0
         case .appIconReaderDirectoryMarkerBookmark5B5046: return 0xFF5B5046
-        case .appIconReaderDirectoryMarkerBookmarkActive2F6373: return 0xFFB86B2B
+        case .appIconReaderDirectoryMarkerBookmarkActive2F6373: return 0xFF96521B
         case .appIconReaderDirectoryMarkerCheck2F6373: return 0xFF1F3D31
         case .appIconReaderDirectoryMarkerDownload5B5046: return 0xFF5B5046
         case .appIconReaderDirectoryMore332C25: return 0xFF332C25
@@ -1026,7 +1026,7 @@ public extension ReaderAppRole {
         case .appSearchPanelBorder: return 0x475C4F3F
         case .appSearchPanelShadow: return 0x14261E14
         case .appSearchPanelSurface: return 0xFFF9F6F0
-        case .appSearchPartialStatus: return 0xFFB87424
+        case .appSearchPartialStatus: return 0xFF945912
         case .appSearchPassiveText: return 0xFF635D55
         case .appSearchPlaceholder: return 0xFF635D55
         case .appSearchPlaceholderTranslucent: return 0x801F1B17
@@ -1068,7 +1068,7 @@ public extension ReaderAppRole {
         case .appSourceSwitchGood: return 0xFF2E6F52
         case .appSourceSwitchLatencyError: return 0xFFB83B32
         case .appSourceSwitchSelectedRow: return 0x171F3D31
-        case .appSourceSwitchSlow: return 0xFFB87424
+        case .appSourceSwitchSlow: return 0xFF945912
         case .appSourceUiBorder: return 0x475C4F3F
         case .appSourceUiDanger: return 0xFFB83B32
         case .appSourceUiDangerSurface: return 0x1AB83B32
@@ -1093,7 +1093,7 @@ public extension ReaderAppRole {
         case .appStatusAvailableDot: return 0xFF2E6F52
         case .appStatusCheckError: return 0xFFB83B32
         case .appStatusCheckErrorSoft: return 0x1AB83B32
-        case .appStatusCheckWarning: return 0xFFB87424
+        case .appStatusCheckWarning: return 0xFF945912
         case .appStatusFailureSurface: return 0x1AB83B32
         case .appStatusGood: return 0xFF2E6F52
         case .appStatusGoodSoft: return 0x1C2E6F52
@@ -1102,7 +1102,7 @@ public extension ReaderAppRole {
         case .appStatusMutedSoft: return 0x1F8C8276
         case .appStatusSealSoft: return 0x1FB86B2B
         case .appStatusSuccessSurface: return 0x1C2E6F52
-        case .appStatusWarning: return 0xFFB87424
+        case .appStatusWarning: return 0xFF945912
         case .appStatusWarningSoft: return 0x1FB87424
         case .appSurfaceChapterSection: return 0xEBFFFCF8
         case .appSurfaceDangerCard: return 0xE0FFFFFF
@@ -1123,14 +1123,14 @@ public extension ReaderAppRole {
         case .appSyncBadgeSurface: return 0xFFEEE7DB
         case .appSyncGhostBorder: return 0x38236179
         case .appSyncGhostSurface: return 0x14236179
-        case .appTextEmptyHint: return 0xFF928B80
+        case .appTextEmptyHint: return 0xFF6D665C
         case .appTextFeedMeta: return 0xFF6F655D
         case .appTextFeedTab: return 0xFF564D44
         case .appTextFilter: return 0xFF1D1B18
         case .appTextHeading: return 0xFF1D1B18
         case .appTextOnAccent: return 0xFFFAF7F0
         case .appTextSecondary: return 0xFF635D55
-        case .appTextSubtle: return 0xFF928B80
+        case .appTextSubtle: return 0xFF6D665C
         case .appTextSummary: return 0xFF635D55
         case .appTextSyncBadge: return 0xFF243D30
         case .appTextSyncHeading: return 0xFF1A1612
@@ -1175,10 +1175,10 @@ public extension ReaderAppRole {
         case .tokDownloadPaper: return 0xFF0F1110
         case .tokDownloadScrim: return 0x94000000
         case .tokDownloadShadow: return 0x3D000000
-        case .tokDownloadSoft: return 0xFF1B1F1C
+        case .tokDownloadSoft: return 0xFF131614
         case .tokDownloadSoftGreen: return 0x247BB094
         case .tokDownloadSurface: return 0xFF1B1F1C
-        case .tokFieldSurface: return 0xFF1B1F1C
+        case .tokFieldSurface: return 0xFF131614
         case .tokGreen: return 0xFF7BB094
         case .tokInk: return 0xFFECE8E0
         case .tokLine: return 0x17ECE8E0
@@ -1186,11 +1186,11 @@ public extension ReaderAppRole {
         case .tokLineStrong: return 0x3DECE8E0
         case .tokMessageBorder: return 0xFF495044
         case .tokMessageDanger: return 0xFFFFB1A2
-        case .tokMessageFeedback: return 0xFF334C40
+        case .tokMessageFeedback: return 0xFF7BB094
         case .tokMessageFeedbackBorder: return 0xFF567563
-        case .tokMessageFeedbackInk: return 0xFFF5F3EA
-        case .tokMessageFeedbackMark: return 0xFFC8DFCD
-        case .tokMessageFeedbackMarkInk: return 0xFF294C3E
+        case .tokMessageFeedbackInk: return 0xFF111B16
+        case .tokMessageFeedbackMark: return 0xFF111B16
+        case .tokMessageFeedbackMarkInk: return 0xFF7BB094
         case .tokMessageInk: return 0xFFECEEE7
         case .tokMessageMuted: return 0xFFBBC0B3
         case .tokMessageNotice: return 0xFFD4E2D1
@@ -1245,7 +1245,7 @@ public extension ReaderAppRole {
         case .tokSsWindowBorder: return 0x1FECE8E0
         case .tokSurface: return 0xFF0F1110
         case .tokSurfaceElevated: return 0xFF272C28
-        case .tokSurfaceField: return 0xFF1B1F1C
+        case .tokSurfaceField: return 0xFF131614
         case .tokSurfacePanel: return 0xFF2C322E
         case .tokSurfacePanelSoft: return 0xFF1C201D
         case .tokSurfaceSolid: return 0xFF272C28
@@ -1276,7 +1276,7 @@ public extension ReaderAppRole {
         case .appActionDestructiveSoft: return 0x24E0645A
         case .appActionFill: return 0xFF7BB094
         case .appActionNativeDestructive: return 0xFFE0645A
-        case .appActionOnDanger: return 0xFFFFFDF9
+        case .appActionOnDanger: return 0xFF1A0E0D
         case .appActionStop: return 0xFFE0645A
         case .appAppearanceLayoutBorder: return 0x1FECE8E0
         case .appAppearanceLayoutCaption: return 0xFF747067
@@ -1583,8 +1583,8 @@ public extension ReaderAppRole {
         case .appScrimWarmModal: return 0x94000000
         case .appSearchDiscoveredSource: return 0xFFD2BD96
         case .appSearchFailedStatus: return 0xFFE0645A
-        case .appSearchFieldElevated: return 0xFF1B1F1C
-        case .appSearchFieldSolid: return 0xFF1B1F1C
+        case .appSearchFieldElevated: return 0xFF131614
+        case .appSearchFieldSolid: return 0xFF131614
         case .appSearchFieldTint: return 0x12ECE8E0
         case .appSearchListRule: return 0x17ECE8E0
         case .appSearchOnCoverMeta: return 0x99FFFAF4
@@ -1604,7 +1604,7 @@ public extension ReaderAppRole {
         case .appSegmentSelected: return 0xFF282E29
         case .appSegmentSurface: return 0xFF0B0D0B
         case .appSelectMenuSurface: return 0xFF272C28
-        case .appSelectPanelField: return 0xFF1B1F1C
+        case .appSelectPanelField: return 0xFF131614
         case .appSelectPanelSolid: return 0xFF272C28
         case .appSelectSelectedSurface: return 0xFF4B433B
         case .appSelectSheetHandle: return 0x38EADFCE
@@ -1639,7 +1639,7 @@ public extension ReaderAppRole {
         case .appSourceUiDangerSurface: return 0x24E0645A
         case .appSourceUiDivider: return 0x17ECE8E0
         case .appSourceUiFaint: return 0xFFA29A8E
-        case .appSourceUiField: return 0xFF1B1F1C
+        case .appSourceUiField: return 0xFF131614
         case .appSourceUiFooterShadow: return 0x33000000
         case .appSourceUiHeaderShadow: return 0x24000000
         case .appSourceUiMuted: return 0xFFA6A196
@@ -1688,14 +1688,14 @@ public extension ReaderAppRole {
         case .appSyncBadgeSurface: return 0xFF2C2824
         case .appSyncGhostBorder: return 0x38D2BD96
         case .appSyncGhostSurface: return 0x14D2BD96
-        case .appTextEmptyHint: return 0xFF747067
+        case .appTextEmptyHint: return 0xFF979288
         case .appTextFeedMeta: return 0xFFBAAD9C
         case .appTextFeedTab: return 0xFFBAAD9C
         case .appTextFilter: return 0xFFECE8E0
         case .appTextHeading: return 0xFFECE8E0
         case .appTextOnAccent: return 0xFF111B16
         case .appTextSecondary: return 0xFFA6A196
-        case .appTextSubtle: return 0xFF747067
+        case .appTextSubtle: return 0xFF979288
         case .appTextSummary: return 0xFFA6A196
         case .appTextSyncBadge: return 0xFFD2BD96
         case .appTextSyncHeading: return 0xFFEADFCE
@@ -1750,7 +1750,7 @@ public enum ReaderPaperThemes {
             paperStart: 0xFFECE5D8,
             paperEnd: 0xFFECE5D8,
             ink: 0xFF2B241D,
-            chromeMeta: 0xFF766C61,
+            chromeMeta: 0xFF6B6257,
             statusBackground: 0xFFECE5D8,
             statusForeground: 0xFF2B241D,
             swatch: 0xFFECE5D8,
@@ -1768,7 +1768,7 @@ public enum ReaderPaperThemes {
             paperStart: 0xFFF2E8D3,
             paperEnd: 0xFFF2E8D3,
             ink: 0xFF2C241D,
-            chromeMeta: 0xFF766C61,
+            chromeMeta: 0xFF6D6358,
             statusBackground: 0xFFF2E8D3,
             statusForeground: 0xFF2C241D,
             swatch: 0xFFF5E7CE,
@@ -1783,15 +1783,15 @@ public enum ReaderPaperThemes {
             scheme: "night",
             order: 2,
             displayName: "夜间",
-            paperStart: 0xFF151816,
-            paperEnd: 0xFF151816,
+            paperStart: 0xFF0F1110,
+            paperEnd: 0xFF0F1110,
             ink: 0xFFE4DDD0,
             chromeMeta: 0xFF9D968B,
-            statusBackground: 0xFF151816,
+            statusBackground: 0xFF0F1110,
             statusForeground: 0xFFE4DDD0,
-            swatch: 0xFF151816,
+            swatch: 0xFF0F1110,
             selection: 0x33594632,
-            paperBack: 0xFF151816,
+            paperBack: 0xFF0F1110,
             turnShadow: 0x22000000,
             paperTexture: false,
             sourcePaperLighting: false
@@ -1822,7 +1822,7 @@ public enum ReaderPaperThemes {
             paperStart: 0xFFEDE2CB,
             paperEnd: 0xFFEDE2CB,
             ink: 0xFF2B241D,
-            chromeMeta: 0xFF766C61,
+            chromeMeta: 0xFF6B6155,
             statusBackground: 0xFFEDE2CB,
             statusForeground: 0xFF2B241D,
             swatch: 0xFFEAE0CA,
@@ -1840,7 +1840,7 @@ public enum ReaderPaperThemes {
             paperStart: 0xFFE3EBDD,
             paperEnd: 0xFFE3EBDD,
             ink: 0xFF263423,
-            chromeMeta: 0xFF63755F,
+            chromeMeta: 0xFF586954,
             statusBackground: 0xFFE3EBDD,
             statusForeground: 0xFF263423,
             swatch: 0xFFDCE7D6,

@@ -78,9 +78,9 @@
     },
     "TOK_ACCENT": {
       "day": {
-        "r": 184,
-        "g": 107,
-        "b": 43,
+        "r": 150,
+        "g": 82,
+        "b": 27,
         "a": 1
       },
       "night": {
@@ -254,9 +254,9 @@
         "a": 1
       },
       "night": {
-        "r": 27,
-        "g": 31,
-        "b": 28,
+        "r": 19,
+        "g": 22,
+        "b": 20,
         "a": 1
       },
       "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-sunken",
@@ -318,9 +318,9 @@
         "a": 1
       },
       "night": {
-        "r": 27,
-        "g": 31,
-        "b": 28,
+        "r": 19,
+        "g": 22,
+        "b": 20,
         "a": 1
       },
       "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-sunken"
@@ -816,9 +816,9 @@
     },
     "TOK_READ_CLAY_SQ": {
       "day": {
-        "r": 184,
-        "g": 107,
-        "b": 43,
+        "r": 150,
+        "g": 82,
+        "b": 27,
         "a": 1
       },
       "night": {
@@ -2081,9 +2081,9 @@
     },
     "app.icon.reader_directory_marker_bookmark_active.2F6373": {
       "day": {
-        "r": 184,
-        "g": 107,
-        "b": 43,
+        "r": 150,
+        "g": 82,
+        "b": 27,
         "a": 1
       },
       "night": {
@@ -4645,9 +4645,9 @@
         "a": 1
       },
       "night": {
-        "r": 27,
-        "g": 31,
-        "b": 28,
+        "r": 19,
+        "g": 22,
+        "b": 20,
         "a": 1
       },
       "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-sunken",
@@ -5194,9 +5194,9 @@
     },
     "app.search.partialStatus": {
       "day": {
-        "r": 184,
-        "g": 116,
-        "b": 36,
+        "r": 148,
+        "g": 89,
+        "b": 18,
         "a": 1
       },
       "night": {
@@ -5242,30 +5242,30 @@
     },
     "TOK_MESSAGE_FEEDBACK": {
       "day": {
-        "r": 41,
-        "g": 76,
-        "b": 62,
-        "a": 0.96
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
       },
       "night": {
-        "r": 51,
-        "g": 76,
-        "b": 64,
+        "r": 123,
+        "g": 176,
+        "b": 148,
         "a": 1
       },
       "provenance": "Approved original message Toast 2026-10-17; dedicated night adaptation and semantic mark, 2026-10-23"
     },
     "TOK_MESSAGE_FEEDBACK_INK": {
       "day": {
-        "r": 249,
-        "g": 246,
-        "b": 239,
+        "r": 250,
+        "g": 247,
+        "b": 240,
         "a": 1
       },
       "night": {
-        "r": 245,
-        "g": 243,
-        "b": 234,
+        "r": 17,
+        "g": 27,
+        "b": 22,
         "a": 1
       },
       "provenance": "Approved original message Toast 2026-10-17; dedicated night adaptation and semantic mark, 2026-10-23"
@@ -5293,9 +5293,9 @@
         "a": 1
       },
       "night": {
-        "r": 200,
-        "g": 223,
-        "b": 205,
+        "r": 17,
+        "g": 27,
+        "b": 22,
         "a": 1
       },
       "provenance": "Approved original message Toast 2026-10-17; dedicated night adaptation and semantic mark, 2026-10-23"
@@ -5308,9 +5308,9 @@
         "a": 1
       },
       "night": {
-        "r": 41,
-        "g": 76,
-        "b": 62,
+        "r": 123,
+        "g": 176,
+        "b": 148,
         "a": 1
       },
       "provenance": "Approved original message Toast 2026-10-17; dedicated night adaptation and semantic mark, 2026-10-23"
@@ -5936,9 +5936,9 @@
         "a": 1
       },
       "night": {
-        "r": 27,
-        "g": 31,
-        "b": 28,
+        "r": 19,
+        "g": 22,
+        "b": 20,
         "a": 1
       },
       "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-sunken",
@@ -5952,9 +5952,9 @@
         "a": 1
       },
       "night": {
-        "r": 27,
-        "g": 31,
-        "b": 28,
+        "r": 19,
+        "g": 22,
+        "b": 20,
         "a": 1
       },
       "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-sunken",
@@ -6061,9 +6061,9 @@
         "a": 1
       },
       "night": {
-        "r": 27,
-        "g": 31,
-        "b": 28,
+        "r": 19,
+        "g": 22,
+        "b": 20,
         "a": 1
       },
       "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-sunken",
@@ -6164,15 +6164,15 @@
     },
     "app.text.emptyHint": {
       "day": {
-        "r": 146,
-        "g": 139,
-        "b": 128,
+        "r": 109,
+        "g": 102,
+        "b": 92,
         "a": 1
       },
       "night": {
-        "r": 116,
-        "g": 112,
-        "b": 103,
+        "r": 151,
+        "g": 146,
+        "b": 136,
         "a": 1
       },
       "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-subtle",
@@ -6892,9 +6892,9 @@
     },
     "app.status.warning": {
       "day": {
-        "r": 184,
-        "g": 116,
-        "b": 36,
+        "r": 148,
+        "g": 89,
+        "b": 18,
         "a": 1
       },
       "night": {
@@ -7093,9 +7093,9 @@
     },
     "app.sourceSwitch.slow": {
       "day": {
-        "r": 184,
-        "g": 116,
-        "b": 36,
+        "r": 148,
+        "g": 89,
+        "b": 18,
         "a": 1
       },
       "night": {
@@ -7141,9 +7141,9 @@
     },
     "app.status.checkWarning": {
       "day": {
-        "r": 184,
-        "g": 116,
-        "b": 36,
+        "r": 148,
+        "g": 89,
+        "b": 18,
         "a": 1
       },
       "night": {
@@ -7671,9 +7671,9 @@
     },
     "app.bookmark.excerptAccent": {
       "day": {
-        "r": 184,
-        "g": 107,
-        "b": 43,
+        "r": 150,
+        "g": 82,
+        "b": 27,
         "a": 1
       },
       "night": {
@@ -8061,9 +8061,9 @@
         "a": 1
       },
       "night": {
-        "r": 27,
-        "g": 31,
-        "b": 28,
+        "r": 19,
+        "g": 22,
+        "b": 20,
         "a": 1
       },
       "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-sunken",
@@ -8237,15 +8237,15 @@
     },
     "app.text.subtle": {
       "day": {
-        "r": 146,
-        "g": 139,
-        "b": 128,
+        "r": 109,
+        "g": 102,
+        "b": 92,
         "a": 1
       },
       "night": {
-        "r": 116,
-        "g": 112,
-        "b": 103,
+        "r": 151,
+        "g": 146,
+        "b": 136,
         "a": 1
       },
       "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-subtle"
@@ -8288,9 +8288,9 @@
         "a": 1
       },
       "night": {
-        "r": 255,
-        "g": 253,
-        "b": 249,
+        "r": 26,
+        "g": 14,
+        "b": 13,
         "a": 1
       },
       "provenance": "2026-11-24 frozen HarmonyOS UI redesign, Paper & Pine 2.0, --rd-on-danger"
@@ -8625,9 +8625,9 @@
           "a": 1
         },
         "chromeMeta": {
-          "r": 118,
-          "g": 108,
-          "b": 97,
+          "r": 107,
+          "g": 98,
+          "b": 87,
           "a": 1
         },
         "statusBackground": {
@@ -8699,9 +8699,9 @@
           "a": 1
         },
         "chromeMeta": {
-          "r": 118,
-          "g": 108,
-          "b": 97,
+          "r": 109,
+          "g": 99,
+          "b": 88,
           "a": 1
         },
         "statusBackground": {
@@ -8773,9 +8773,9 @@
           "a": 1
         },
         "chromeMeta": {
-          "r": 118,
-          "g": 108,
-          "b": 97,
+          "r": 107,
+          "g": 97,
+          "b": 85,
           "a": 1
         },
         "statusBackground": {
@@ -8847,9 +8847,9 @@
           "a": 1
         },
         "chromeMeta": {
-          "r": 99,
-          "g": 117,
-          "b": 95,
+          "r": 88,
+          "g": 105,
+          "b": 84,
           "a": 1
         },
         "statusBackground": {
@@ -8903,15 +8903,15 @@
       "order": 2,
       "roles": {
         "paperStart": {
-          "r": 21,
-          "g": 24,
-          "b": 22,
+          "r": 15,
+          "g": 17,
+          "b": 16,
           "a": 1
         },
         "paperEnd": {
-          "r": 21,
-          "g": 24,
-          "b": 22,
+          "r": 15,
+          "g": 17,
+          "b": 16,
           "a": 1
         },
         "ink": {
@@ -8927,9 +8927,9 @@
           "a": 1
         },
         "statusBackground": {
-          "r": 21,
-          "g": 24,
-          "b": 22,
+          "r": 15,
+          "g": 17,
+          "b": 16,
           "a": 1
         },
         "statusForeground": {
@@ -8939,9 +8939,9 @@
           "a": 1
         },
         "swatch": {
-          "r": 21,
-          "g": 24,
-          "b": 22,
+          "r": 15,
+          "g": 17,
+          "b": 16,
           "a": 1
         },
         "selection": {
@@ -8951,9 +8951,9 @@
           "a": 0.2
         },
         "paperBack": {
-          "r": 21,
-          "g": 24,
-          "b": 22,
+          "r": 15,
+          "g": 17,
+          "b": 16,
           "a": 1
         },
         "turnShadow": {
