@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "designInputs": {
-    "theme/registry.json": "466660576f5b656a89ab26b99ed91ae54146b4fce195e920c57cc6ae27c6cc05",
-    "theme/design-metrics.json": "99e5a6fc88a44a2a8989eb01b1125f826710d195d779d2d009a0cf631c4399cf",
+    "theme/registry.json": "db1bfa03d16ef11f487cd1821df8eb52b0a1c0ce21c8e2de80d0a05b3e91e7ed",
+    "theme/design-metrics.json": "c3d3832f3d7ce01dc365aaa796d85f11cfcdd8965a2477df11f75cfe606c5720",
     "theme/icon-registry.json": "e542063e1fe31534e0447d726604b6daa512285f39704d0ad108ebca7decc841",
-    "design/source-switch/source-switch.visual.json": "15fcb934931e2715e7aa71f978ad4aed3787af578504b4d71b20da9323f8e3d7",
+    "design/source-switch/source-switch.visual.json": "559b2691d9aa808c4423f2eedc3d21514f12703f799575106d7b92a18405c4a7",
     "theme/icons/reader_control_header_chevron.svg": "176f7ea3416d297cf7437ff30b40877e7dc54aeb0fe492153930cb29e2aa1caa",
     "theme/icons/settings_gen_navigation.svg": "ef696bb6844746dd733207c0e436be713ad1eda666681a137dc141ede0440f5d",
     "theme/icons/source_v9_wave.svg": "8bbb986a14152df870b29e30aab9522dc22e6f8656c8bf0516b69f20748bcaa2",
@@ -39,11 +39,11 @@
     "reader_ebook_runtime/fixtures/generate-m1-window.py": "dad21aeb7fab6e4c83caaecbb3513a696084646319710b978a16fbe4eb631d78"
   },
   "generatedDesign": {
-    "theme/generated/android/ReaderThemeTokens.kt": "3e615ce58a7e5632b5308017c0ebeab40420865ebb918ebcbaaa946f534a2551",
-    "theme/generated/ios/ReaderThemeTokens.swift": "3026ced26b53456e626d70600c933e28c0678277872f6ec694a8fb3214603448",
-    "theme/generated/android/ReaderDesignMetrics.kt": "a804c7f3c3289443c202812d83fbfb177b3b31342df46b73d0aa30df0791057e",
+    "theme/generated/android/ReaderThemeTokens.kt": "08a63a53b5b15c2798e0168fb5beb0de445f0d0371c2d36695a12db537a9f9d8",
+    "theme/generated/ios/ReaderThemeTokens.swift": "cbce2bffdbf03bf55d8ec8d493282fb8f4caed016a9b93ac1e0a92859b3b9297",
+    "theme/generated/android/ReaderDesignMetrics.kt": "2ede65255d661333f5acafefe319c74efc8c32d936f2969e7e8db86018d7dd80",
     "theme/generated/android/ReaderIconRegistry.kt": "770a7e62c695a57922303e3fcab76d8cb283cf6a9f20efeb19fce4da358178c8",
-    "theme/generated/ios/ReaderDesignMetrics.swift": "126bef6aa860bc48bb9709d72e254e54e0ba3484c811edf1f03de3819fa7f089",
+    "theme/generated/ios/ReaderDesignMetrics.swift": "6cca49ea5a4c0185081bca1541a990fdd9e19ccc0e51cc8a326a8c9662b347d5",
     "theme/generated/ios/ReaderIconRegistry.swift": "aa270fe0ce22c43b1613c13f91e71dc5161417cbc0e0c543ef74cade58f28362"
   },
   "productionResources": {
