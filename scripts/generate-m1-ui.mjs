@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = fileURLToPath(new URL('../', import.meta.url));
+const defaultRoot = fileURLToPath(new URL('../', import.meta.url));
 const generator = 'scripts/generate-m1-ui.mjs';
 const metricInput = 'theme/design-metrics.json';
 const iconInput = 'theme/icon-registry.json';
@@ -14,6 +14,38 @@ const runtimeDirectory = 'reader_ebook_runtime';
 const runtimeFiles = ['shell.html', 'reader-ebook-dom.js', 'reader-ebook-runtime.js'];
 const fixtureFiles = ['fixtures/m1-window.epub'];
 const namePattern = /^[a-z][A-Za-z0-9]*$/;
+
+function parseCliArgs(argv) {
+  let mode = null;
+  let root = defaultRoot;
+  for (let index = 0; index < argv.length; index += 1) {
+    const arg = argv[index];
+    if (arg === '--write' || arg === '--check') {
+      if (mode) {
+        console.error(`Usage: node ${generator} --write|--check [--root <Reader-UI root>]`);
+        process.exit(2);
+      }
+      mode = arg;
+    } else if (arg === '--root') {
+      const value = argv[++index];
+      if (!value) {
+        console.error(`Usage: node ${generator} --write|--check [--root <Reader-UI root>]`);
+        process.exit(2);
+      }
+      root = resolve(value);
+    } else {
+      console.error(`Usage: node ${generator} --write|--check [--root <Reader-UI root>]`);
+      process.exit(2);
+    }
+  }
+  if (!mode) {
+    console.error(`Usage: node ${generator} --write|--check [--root <Reader-UI root>]`);
+    process.exit(2);
+  }
+  return { mode, root };
+}
+
+const { mode, root } = parseCliArgs(process.argv.slice(2));
 const text = path => readFileSync(resolve(root, path), 'utf8');
 const digest = path => createHash('sha256').update(readFileSync(resolve(root, path))).digest('hex');
 
@@ -159,20 +191,9 @@ function fileHashes(paths) {
   return Object.fromEntries(paths.map(path => [path, digest(path)]));
 }
 
-const mode = process.argv.slice(2);
-if (mode.length !== 1 || !['--check', '--write'].includes(mode[0])) {
-  console.error(`Usage: node ${generator} --write|--check`);
-  process.exit(2);
-}
-
 const theme = load(themeInput);
 const metrics = load(metricInput);
 const iconRegistry = load(iconInput);
-for (const key of ['harmonyCommit', 'm1HarmonyCommit']) {
-  if (!/^[0-9a-f]{40}$/.test(metrics.references[key]) || iconRegistry[key] !== metrics.references[key]) {
-    throw Error(`Mismatched HarmonyOS design pins: ${key}`);
-  }
-}
 validatePress(metrics, theme);
 const designMetrics = resolveMetrics(metrics);
 const allIcons = icons(iconRegistry, theme);
@@ -187,10 +208,8 @@ for (const [platform, extension] of [['android', 'kt'], ['ios', 'swift']]) {
 const iconFiles = allIcons.flatMap(([, entry]) => entry.asset ? [`theme/icons/${entry.asset}`] : []);
 const manifest = {
   schemaVersion: 1,
-  harmonyCommit: metrics.references.harmonyCommit,
-  m1HarmonyCommit: metrics.references.m1HarmonyCommit,
   designInputs: fileHashes([themeInput, metricInput, iconInput, sourceSwitchInput, ...iconFiles]),
-  toolInputs: fileHashes([generator, 'scripts/generate-theme-tokens.mjs', `${runtimeDirectory}/fixtures/generate-m1-window.py`]),
+  toolInputs: fileHashes([generator, 'scripts/generate-theme-tokens.mjs', 'scripts/sync-ui-assets.mjs', `${runtimeDirectory}/fixtures/generate-m1-window.py`]),
   generatedDesign: {
     ...fileHashes(['theme/generated/android/ReaderThemeTokens.kt', 'theme/generated/ios/ReaderThemeTokens.swift']),
     ...Object.fromEntries([...outputs].map(([path, value]) => [
@@ -204,8 +223,10 @@ outputs.set(`${runtimeDirectory}/manifest.json`, JSON.stringify(manifest, null, 
 
 let matches = true;
 for (const [path, expected] of outputs) {
-  if (mode[0] === '--write') {
-    writeFileSync(resolve(root, path), expected, 'utf8');
+  if (mode === '--write') {
+    const target = resolve(root, path);
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, expected, 'utf8');
   } else {
     let actual = null;
     try {

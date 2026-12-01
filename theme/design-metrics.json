@@ -1,8 +1,7 @@
 {
   "schemaVersion": 1,
   "references": {
-    "harmonyCommit": "0f3b468dcf95c3869b7f28f47cf5019a7c26b8ef",
-    "m1HarmonyCommit": "4acfefc1a71f62572f653cc9a5e79162a2d347f9",
+    "historicalHarmonyReference": "Historical HarmonyOS design extraction snapshots (informational provenance only, not a live dependency pin): 0f3b468dcf95c3869b7f28f47cf5019a7c26b8ef (M2/M3), 4acfefc1a71f62572f653cc9a5e79162a2d347f9 (M1)",
     "geometry": "ui/foundation/ReaderTokens.ets, ui/foundation/ReaderLayoutTokens.ts, ui/foundation/ReaderWidthClass.ts, features/bookshelf/ui/BookshelfGridSpec.ets",
     "typography": "ui/foundation/ReaderTypography.ets, features/bookshelf/ui/ShelfBookListDetails.ets, features/reading/application/ReaderAppearanceState.ts",
     "motion": "ui/foundation/ProductMotionTiming.ts",

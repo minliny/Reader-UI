@@ -1,6 +1,6 @@
 // GENERATED FILE — DO NOT EDIT.
 // Generator: scripts/generate-m1-ui.mjs
-// Input: theme/design-metrics.json  f6593b77aecc04dcca9bb7e28e4bd02ddca61ee963d2619a210fcd01f98cdc3b
+// Input: theme/design-metrics.json  99e5a6fc88a44a2a8989eb01b1125f826710d195d779d2d009a0cf631c4399cf
 package com.reader.core.theme
 
 public enum class ReaderTypographyFamily { UI, LITERARY }

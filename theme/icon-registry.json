@@ -1,7 +1,5 @@
 {
   "schemaVersion": 1,
-  "harmonyCommit": "0f3b468dcf95c3869b7f28f47cf5019a7c26b8ef",
-  "m1HarmonyCommit": "4acfefc1a71f62572f653cc9a5e79162a2d347f9",
   "m2AssetSources": {
     "source_v9_wave.svg": "docs/ui-design/svg-provenance/source-management-v9/source_v9_wave.svg",
     "source_v9_cloud.svg": "docs/ui-design/svg-provenance/source-management-v9/source_v9_cloud.svg",

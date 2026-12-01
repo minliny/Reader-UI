@@ -76,8 +76,7 @@ jobs:
       - name: Selected cross-platform M1 UI generated assets
         if: ${{ inputs.checks == 'm1-ui' || inputs.checks == 'full' }}
         run: |
-          node scripts/generate-theme-tokens.mjs --check
-          node scripts/generate-m1-ui.mjs --check
+          node scripts/sync-ui-assets.mjs --check
           node --check reader_ebook_runtime/reader-ebook-dom.js
           node --check reader_ebook_runtime/reader-ebook-runtime.js
           node --test reader_ebook_runtime/tests/*.test.mjs

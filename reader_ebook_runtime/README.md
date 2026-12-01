@@ -32,8 +32,7 @@ The outgoing event contains `version`, `session`, `documentId`, `layoutGeneratio
 
 [fixtures/m1-window.epub](fixtures/m1-window.epub) contains two logical chapters in `EPUB/text/trail.xhtml`. Chapter index 1 contains `EPUB/images/path.png` and the text `𠀀与Café`. The archive is shared by test hosts and is excluded from production resources. The generator preserves the exact archived bytes and is checked independently.
 
-- `node scripts/generate-theme-tokens.mjs --check` checks the frozen color tokens.
-- `node scripts/generate-m1-ui.mjs --check` checks Kotlin and Swift metrics, icon mappings and resource hashes. Use `--write` after editing an authoritative input.
+- `node scripts/sync-ui-assets.mjs --check` checks the frozen color tokens, Kotlin and Swift metrics, icon mappings, and resource hashes in `manifest.json`. Use `--write` after editing any authoritative input.
 - `node --test reader_ebook_runtime/tests/*.test.mjs` checks scalar counting and invalid window rejection.
 - `python3 reader_ebook_runtime/fixtures/generate-m1-window.py --check` checks the archived EPUB against its source generator.
 - `python3 reader_ebook_runtime/tests/check_runtime.py` tests both chapter windows, selection, image, whitespace anchors, reflow and stale callbacks in host Chromium. Its default is an independent projection fixture. Pass `--core-projection <capture.json>` to use an exact EPUB paired with the real C ABI presentation and chapter content replies. Platform journeys exercise their own WebViews.

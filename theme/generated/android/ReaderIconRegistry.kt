@@ -1,6 +1,6 @@
 // GENERATED FILE — DO NOT EDIT.
 // Generator: scripts/generate-m1-ui.mjs
-// Input: theme/icon-registry.json  09bfc5ea8e27a07a636da6b689eb933f83e48e9e480b1f3812e4cbd9cffd0d53
+// Input: theme/icon-registry.json  e542063e1fe31534e0447d726604b6daa512285f39704d0ad108ebca7decc841
 package com.reader.core.theme
 
 public data class ReaderIconMapping(
