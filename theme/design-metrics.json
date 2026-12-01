@@ -1,8 +1,7 @@
 {
   "schemaVersion": 1,
   "references": {
-    "harmonyCommit": "0f3b468dcf95c3869b7f28f47cf5019a7c26b8ef",
-    "m1HarmonyCommit": "4acfefc1a71f62572f653cc9a5e79162a2d347f9",
+    "historicalHarmonyReference": "Historical HarmonyOS design extraction snapshots (informational provenance only, not a live dependency pin): 0f3b468dcf95c3869b7f28f47cf5019a7c26b8ef (M2/M3), 4acfefc1a71f62572f653cc9a5e79162a2d347f9 (M1)",
     "geometry": "ui/foundation/ReaderTokens.ets, ui/foundation/ReaderLayoutTokens.ts, ui/foundation/ReaderWidthClass.ts, features/bookshelf/ui/BookshelfGridSpec.ets",
     "typography": "ui/foundation/ReaderTypography.ets, features/bookshelf/ui/ShelfBookListDetails.ets, features/reading/application/ReaderAppearanceState.ts",
     "motion": "ui/foundation/ProductMotionTiming.ts",
@@ -38,7 +37,7 @@
     "controlInlineSpacing": 10,
     "rowBlockSpacing": 4,
     "pressDayOpacity": 0.08,
-    "pressNightOpacity": 0.10,
+    "pressNightOpacity": 0.1,
     "navigationPushMillis": 260,
     "navigationPopMillis": 240,
     "reducedMotionFadeMillis": 120,
@@ -66,13 +65,13 @@
     "sourceRowIconSize": 34,
     "sourceStatusChipGap": 5,
     "sourceRowLoginStatusWidth": 58,
-    "sourceRowLoginStatusHeight": 26,
+    "sourceRowLoginStatusHeight": 28,
     "sourceFormFieldHeight": 40,
     "sourceImportStepDiameter": 20,
     "sourceImportPasteHeight": 168,
-    "sourceCheckActionSize": 28,
+    "sourceCheckActionSize": 32,
     "sourceCheckStageBadgeWidth": 29,
-    "sourceCheckStageBadgeHeight": 24,
+    "sourceCheckStageBadgeHeight": 26,
     "sourceCheckStatusDotSize": 8,
     "sourceTransferBadgeRadius": 5,
     "sourceTransferBadgeInlinePadding": 6,
@@ -84,7 +83,7 @@
     "downloadCoverWidth": 54,
     "downloadCoverHeight": 80,
     "downloadCoverRadius": 5,
-    "downloadStatusHeight": 28,
+    "downloadStatusHeight": 30,
     "downloadChapterRowHeight": 53,
     "mangaToolbarMinHeight": 52,
     "mangaToolbarTopInset": 10,
@@ -144,67 +143,377 @@
     "ttsConfigPickerCornerRadius": "metrics.cardRadius"
   },
   "typography": {
-    "appTitle": { "fontSize": 24, "lineHeight": 32, "weight": 700, "family": "ui" },
-    "pageTitle": { "fontSize": 17, "lineHeight": 24, "weight": 700, "family": "ui" },
-    "sectionHeading": { "fontSize": 13, "lineHeight": 18, "weight": 500, "family": "ui" },
-    "rowLabel": { "fontSize": 15, "lineHeight": 21, "weight": 500, "family": "ui" },
-    "rowDetail": { "fontSize": 12, "lineHeight": 18, "weight": 400, "family": "ui" },
-    "mainTabLabel": { "fontSize": 11, "lineHeight": 18, "weight": 700, "family": "ui" },
-    "shelfTitle": { "fontSize": 15, "lineHeight": 20, "weight": 700, "family": "ui" },
-    "shelfAuthor": { "fontSize": 12, "lineHeight": 16, "weight": 400, "family": "ui" },
-    "shelfChapter": { "fontSize": 12, "lineHeight": 16, "weight": 400, "family": "ui" },
-    "shelfProgress": { "fontSize": 11, "lineHeight": 14, "weight": 400, "family": "ui" },
-    "readerBody": { "fontSize": 18, "lineHeight": 35.28, "weight": 400, "family": "literary" },
-    "readerControlBookTitle": { "fontSize": 16, "lineHeight": 19.2, "weight": 700, "family": "ui" },
-    "readerControlChapterTitle": { "fontSize": 13, "lineHeight": 16.25, "weight": 700, "family": "ui" },
-    "readerControlChapterSource": { "fontSize": 12, "lineHeight": 14.4, "weight": 400, "family": "ui" },
-    "searchFieldText": { "fontSize": 14, "lineHeight": 21, "weight": 400, "family": "ui" },
-    "sourceFilterFieldText": { "fontSize": 13, "lineHeight": 18, "weight": 400, "family": "ui" },
-    "onlineBookResultTitle": { "fontSize": 16, "lineHeight": 24, "weight": 700, "family": "ui" },
-    "searchResultAuthor": { "fontSize": 10.5, "lineHeight": 16.3, "weight": 400, "family": "ui" },
-    "searchResultChapter": { "fontSize": 10, "lineHeight": 16, "weight": 400, "family": "ui" },
-    "searchResultIntro": { "fontSize": 11, "lineHeight": 18.7, "weight": 400, "family": "ui" },
-    "searchResultTag": { "fontSize": 9.5, "lineHeight": 15.2, "weight": 400, "family": "ui" },
-    "onlineDetailTitle": { "fontSize": 20, "lineHeight": 26, "weight": 700, "family": "ui" },
-    "onlineDetailWideTitle": { "fontSize": 18, "lineHeight": 23, "weight": 700, "family": "ui" },
-    "onlineReadingMetadata": { "fontSize": 13, "lineHeight": 20, "weight": 400, "family": "ui" },
-    "compactMetadata": { "fontSize": 11, "lineHeight": 18, "weight": 400, "family": "ui" },
-    "onlineDetailSummary": { "fontSize": 13, "lineHeight": 24, "weight": 400, "family": "ui" },
-    "onlineDetailAction": { "fontSize": 13, "lineHeight": 14.3, "weight": 700, "family": "ui" },
-    "sourceRowTitle": { "fontSize": 14, "lineHeight": 22, "weight": 500, "family": "ui" },
-    "sourceStatusText": { "fontSize": 11, "lineHeight": 16, "weight": 400, "family": "ui" },
-    "sourceTransferBadgeText": { "fontSize": 10, "lineHeight": 16, "weight": 500, "family": "ui" },
-    "sourceSwitchHeading": { "fontSize": 24, "lineHeight": 32.4, "weight": 700, "family": "ui" },
-    "sourceSwitchBookTitle": { "fontSize": 18, "lineHeight": 25.2, "weight": 700, "family": "ui" },
-    "sourceSwitchCandidateName": { "fontSize": 14, "lineHeight": 20, "weight": 500, "family": "ui" },
-    "sourceLoginTitle": { "fontSize": 14.5, "lineHeight": 21.75, "weight": 700, "family": "ui" },
-    "sourceLoginAddress": { "fontSize": 10.5, "lineHeight": 15.75, "weight": 400, "family": "ui" },
-    "sourceLoginControlLabel": { "fontSize": 12, "lineHeight": 18, "weight": 500, "family": "ui" },
-    "downloadControl": { "fontSize": 12, "lineHeight": 21, "weight": 400, "family": "ui" },
-    "downloadMetadata": { "fontSize": 11, "lineHeight": 21, "weight": 400, "family": "ui" },
-    "downloadSectionLabel": { "fontSize": 13, "lineHeight": 21, "weight": 400, "family": "ui" },
-    "downloadSheetTitle": { "fontSize": 18, "lineHeight": 26, "weight": 700, "family": "ui" },
-    "downloadChapterTitle": { "fontSize": 12, "lineHeight": 21, "weight": 500, "family": "ui" },
-    "mangaToolbarTitle": { "fontSize": 17, "lineHeight": 25.5, "weight": 700, "family": "ui" },
-    "mangaToolbarChapter": { "fontSize": 11, "lineHeight": 16.5, "weight": 400, "family": "ui" },
-    "mangaPageIndicator": { "fontSize": 10, "lineHeight": 15, "weight": 400, "family": "ui" },
-    "mangaControlSection": { "fontSize": 13, "lineHeight": 21, "weight": 700, "family": "ui" },
-    "mangaChapterEndLabel": { "fontSize": 13, "lineHeight": 20, "weight": 500, "family": "ui" },
-    "ttsCapsuleLabel": { "fontSize": 10, "lineHeight": 12.5, "weight": 700, "family": "ui" },
-    "ttsPlaybackQuickLabel": { "fontSize": 13, "lineHeight": 16, "weight": 700, "family": "ui" },
-    "ttsPlaybackVoice": { "fontSize": 11, "lineHeight": 16, "weight": 500, "family": "ui" },
-    "ttsPlaybackStopLabel": { "fontSize": 11, "lineHeight": 11, "weight": 500, "family": "ui" },
-    "ttsPlaybackStatus": { "fontSize": 10, "lineHeight": 12, "weight": 400, "family": "ui" },
-    "ttsPlaybackPreset": { "fontSize": 12, "lineHeight": 12, "weight": 500, "family": "ui" },
-    "ttsConfigPickerTitle": { "fontSize": 12, "lineHeight": 18, "weight": 700, "family": "ui" },
-    "ttsConfigManagerTitle": { "fontSize": 15, "lineHeight": 22.5, "weight": 700, "family": "ui" },
-    "ttsConfigChoiceLabel": { "fontSize": 12, "lineHeight": 17, "weight": 500, "family": "ui" },
-    "ttsConfigChoiceSelectedLabel": { "fontSize": 12, "lineHeight": 17, "weight": 700, "family": "ui" },
-    "ttsConfigVoiceLabel": { "fontSize": 13, "lineHeight": 17, "weight": 500, "family": "ui" },
-    "ttsConfigVoiceSelectedLabel": { "fontSize": 13, "lineHeight": 17, "weight": 700, "family": "ui" },
-    "ttsConfigVoiceMetadata": { "fontSize": 10, "lineHeight": 14, "weight": 400, "family": "ui" },
-    "ttsConfigFieldLabel": { "fontSize": 11, "lineHeight": 16.5, "weight": 500, "family": "ui" },
-    "ttsConfigFieldInput": { "fontSize": 13, "lineHeight": 19.5, "weight": 400, "family": "ui" },
-    "ttsConfigSaveLabel": { "fontSize": 13, "lineHeight": 19.5, "weight": 700, "family": "ui" }
+    "appTitle": {
+      "fontSize": 24,
+      "lineHeight": 32,
+      "weight": 700,
+      "family": "ui"
+    },
+    "pageTitle": {
+      "fontSize": 17,
+      "lineHeight": 24,
+      "weight": 700,
+      "family": "ui"
+    },
+    "sectionHeading": {
+      "fontSize": 13,
+      "lineHeight": 18,
+      "weight": 500,
+      "family": "ui"
+    },
+    "rowLabel": {
+      "fontSize": 15,
+      "lineHeight": 21,
+      "weight": 500,
+      "family": "ui"
+    },
+    "rowDetail": {
+      "fontSize": 12,
+      "lineHeight": 18,
+      "weight": 400,
+      "family": "ui"
+    },
+    "mainTabLabel": {
+      "fontSize": 11,
+      "lineHeight": 18,
+      "weight": 700,
+      "family": "ui"
+    },
+    "shelfTitle": {
+      "fontSize": 15,
+      "lineHeight": 20,
+      "weight": 700,
+      "family": "ui"
+    },
+    "shelfAuthor": {
+      "fontSize": 12,
+      "lineHeight": 16,
+      "weight": 400,
+      "family": "ui"
+    },
+    "shelfChapter": {
+      "fontSize": 12,
+      "lineHeight": 16,
+      "weight": 400,
+      "family": "ui"
+    },
+    "shelfProgress": {
+      "fontSize": 11,
+      "lineHeight": 14,
+      "weight": 400,
+      "family": "ui"
+    },
+    "readerBody": {
+      "fontSize": 18,
+      "lineHeight": 35.28,
+      "weight": 400,
+      "family": "literary"
+    },
+    "readerControlBookTitle": {
+      "fontSize": 16,
+      "lineHeight": 22,
+      "weight": 700,
+      "family": "ui"
+    },
+    "readerControlChapterTitle": {
+      "fontSize": 14,
+      "lineHeight": 20,
+      "weight": 700,
+      "family": "ui"
+    },
+    "readerControlChapterSource": {
+      "fontSize": 12,
+      "lineHeight": 18,
+      "weight": 400,
+      "family": "ui"
+    },
+    "searchFieldText": {
+      "fontSize": 14,
+      "lineHeight": 21,
+      "weight": 400,
+      "family": "ui"
+    },
+    "sourceFilterFieldText": {
+      "fontSize": 13,
+      "lineHeight": 18,
+      "weight": 400,
+      "family": "ui"
+    },
+    "onlineBookResultTitle": {
+      "fontSize": 16,
+      "lineHeight": 24,
+      "weight": 700,
+      "family": "ui"
+    },
+    "searchResultAuthor": {
+      "fontSize": 12,
+      "lineHeight": 18,
+      "weight": 400,
+      "family": "ui"
+    },
+    "searchResultChapter": {
+      "fontSize": 12,
+      "lineHeight": 18,
+      "weight": 400,
+      "family": "ui"
+    },
+    "searchResultIntro": {
+      "fontSize": 13,
+      "lineHeight": 19,
+      "weight": 400,
+      "family": "ui"
+    },
+    "searchResultTag": {
+      "fontSize": 11,
+      "lineHeight": 15,
+      "weight": 400,
+      "family": "ui"
+    },
+    "onlineDetailTitle": {
+      "fontSize": 20,
+      "lineHeight": 26,
+      "weight": 700,
+      "family": "ui"
+    },
+    "onlineDetailWideTitle": {
+      "fontSize": 18,
+      "lineHeight": 23,
+      "weight": 700,
+      "family": "ui"
+    },
+    "onlineReadingMetadata": {
+      "fontSize": 13,
+      "lineHeight": 20,
+      "weight": 400,
+      "family": "ui"
+    },
+    "compactMetadata": {
+      "fontSize": 11,
+      "lineHeight": 18,
+      "weight": 400,
+      "family": "ui"
+    },
+    "onlineDetailSummary": {
+      "fontSize": 13,
+      "lineHeight": 24,
+      "weight": 400,
+      "family": "ui"
+    },
+    "onlineDetailAction": {
+      "fontSize": 13,
+      "lineHeight": 18,
+      "weight": 700,
+      "family": "ui"
+    },
+    "sourceRowTitle": {
+      "fontSize": 14,
+      "lineHeight": 22,
+      "weight": 500,
+      "family": "ui"
+    },
+    "sourceStatusText": {
+      "fontSize": 12,
+      "lineHeight": 18,
+      "weight": 400,
+      "family": "ui"
+    },
+    "sourceTransferBadgeText": {
+      "fontSize": 11,
+      "lineHeight": 15,
+      "weight": 500,
+      "family": "ui"
+    },
+    "sourceSwitchHeading": {
+      "fontSize": 24,
+      "lineHeight": 32.4,
+      "weight": 700,
+      "family": "ui"
+    },
+    "sourceSwitchBookTitle": {
+      "fontSize": 18,
+      "lineHeight": 25.2,
+      "weight": 700,
+      "family": "ui"
+    },
+    "sourceSwitchCandidateName": {
+      "fontSize": 14,
+      "lineHeight": 20,
+      "weight": 500,
+      "family": "ui"
+    },
+    "sourceLoginTitle": {
+      "fontSize": 14.5,
+      "lineHeight": 21.75,
+      "weight": 700,
+      "family": "ui"
+    },
+    "sourceLoginAddress": {
+      "fontSize": 12,
+      "lineHeight": 18,
+      "weight": 400,
+      "family": "ui"
+    },
+    "sourceLoginControlLabel": {
+      "fontSize": 12,
+      "lineHeight": 18,
+      "weight": 500,
+      "family": "ui"
+    },
+    "downloadControl": {
+      "fontSize": 12,
+      "lineHeight": 21,
+      "weight": 400,
+      "family": "ui"
+    },
+    "downloadMetadata": {
+      "fontSize": 12,
+      "lineHeight": 18,
+      "weight": 400,
+      "family": "ui"
+    },
+    "downloadSectionLabel": {
+      "fontSize": 13,
+      "lineHeight": 21,
+      "weight": 400,
+      "family": "ui"
+    },
+    "downloadSheetTitle": {
+      "fontSize": 18,
+      "lineHeight": 26,
+      "weight": 700,
+      "family": "ui"
+    },
+    "downloadChapterTitle": {
+      "fontSize": 12,
+      "lineHeight": 21,
+      "weight": 500,
+      "family": "ui"
+    },
+    "mangaToolbarTitle": {
+      "fontSize": 17,
+      "lineHeight": 25.5,
+      "weight": 700,
+      "family": "ui"
+    },
+    "mangaToolbarChapter": {
+      "fontSize": 12,
+      "lineHeight": 18,
+      "weight": 400,
+      "family": "ui"
+    },
+    "mangaPageIndicator": {
+      "fontSize": 11,
+      "lineHeight": 15,
+      "weight": 400,
+      "family": "ui"
+    },
+    "mangaControlSection": {
+      "fontSize": 13,
+      "lineHeight": 21,
+      "weight": 700,
+      "family": "ui"
+    },
+    "mangaChapterEndLabel": {
+      "fontSize": 13,
+      "lineHeight": 20,
+      "weight": 500,
+      "family": "ui"
+    },
+    "ttsCapsuleLabel": {
+      "fontSize": 11,
+      "lineHeight": 15,
+      "weight": 700,
+      "family": "ui"
+    },
+    "ttsPlaybackQuickLabel": {
+      "fontSize": 13,
+      "lineHeight": 16,
+      "weight": 700,
+      "family": "ui"
+    },
+    "ttsPlaybackVoice": {
+      "fontSize": 12,
+      "lineHeight": 18,
+      "weight": 500,
+      "family": "ui"
+    },
+    "ttsPlaybackStopLabel": {
+      "fontSize": 12,
+      "lineHeight": 16,
+      "weight": 500,
+      "family": "ui"
+    },
+    "ttsPlaybackStatus": {
+      "fontSize": 11,
+      "lineHeight": 15,
+      "weight": 400,
+      "family": "ui"
+    },
+    "ttsPlaybackPreset": {
+      "fontSize": 12,
+      "lineHeight": 16,
+      "weight": 500,
+      "family": "ui"
+    },
+    "ttsConfigPickerTitle": {
+      "fontSize": 12,
+      "lineHeight": 18,
+      "weight": 700,
+      "family": "ui"
+    },
+    "ttsConfigManagerTitle": {
+      "fontSize": 15,
+      "lineHeight": 22.5,
+      "weight": 700,
+      "family": "ui"
+    },
+    "ttsConfigChoiceLabel": {
+      "fontSize": 12,
+      "lineHeight": 17,
+      "weight": 500,
+      "family": "ui"
+    },
+    "ttsConfigChoiceSelectedLabel": {
+      "fontSize": 12,
+      "lineHeight": 17,
+      "weight": 700,
+      "family": "ui"
+    },
+    "ttsConfigVoiceLabel": {
+      "fontSize": 13,
+      "lineHeight": 17,
+      "weight": 500,
+      "family": "ui"
+    },
+    "ttsConfigVoiceSelectedLabel": {
+      "fontSize": 13,
+      "lineHeight": 17,
+      "weight": 700,
+      "family": "ui"
+    },
+    "ttsConfigVoiceMetadata": {
+      "fontSize": 11,
+      "lineHeight": 15,
+      "weight": 400,
+      "family": "ui"
+    },
+    "ttsConfigFieldLabel": {
+      "fontSize": 12,
+      "lineHeight": 18,
+      "weight": 500,
+      "family": "ui"
+    },
+    "ttsConfigFieldInput": {
+      "fontSize": 13,
+      "lineHeight": 19.5,
+      "weight": 400,
+      "family": "ui"
+    },
+    "ttsConfigSaveLabel": {
+      "fontSize": 13,
+      "lineHeight": 19.5,
+      "weight": 700,
+      "family": "ui"
+    }
   }
 }

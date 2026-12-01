@@ -1,12 +1,10 @@
 {
   "schemaVersion": 1,
-  "harmonyCommit": "0f3b468dcf95c3869b7f28f47cf5019a7c26b8ef",
-  "m1HarmonyCommit": "4acfefc1a71f62572f653cc9a5e79162a2d347f9",
   "designInputs": {
     "theme/registry.json": "db1bfa03d16ef11f487cd1821df8eb52b0a1c0ce21c8e2de80d0a05b3e91e7ed",
-    "theme/design-metrics.json": "f6593b77aecc04dcca9bb7e28e4bd02ddca61ee963d2619a210fcd01f98cdc3b",
-    "theme/icon-registry.json": "09bfc5ea8e27a07a636da6b689eb933f83e48e9e480b1f3812e4cbd9cffd0d53",
-    "design/source-switch/source-switch.visual.json": "15fcb934931e2715e7aa71f978ad4aed3787af578504b4d71b20da9323f8e3d7",
+    "theme/design-metrics.json": "c3d3832f3d7ce01dc365aaa796d85f11cfcdd8965a2477df11f75cfe606c5720",
+    "theme/icon-registry.json": "e542063e1fe31534e0447d726604b6daa512285f39704d0ad108ebca7decc841",
+    "design/source-switch/source-switch.visual.json": "559b2691d9aa808c4423f2eedc3d21514f12703f799575106d7b92a18405c4a7",
     "theme/icons/reader_control_header_chevron.svg": "176f7ea3416d297cf7437ff30b40877e7dc54aeb0fe492153930cb29e2aa1caa",
     "theme/icons/settings_gen_navigation.svg": "ef696bb6844746dd733207c0e436be713ad1eda666681a137dc141ede0440f5d",
     "theme/icons/source_v9_wave.svg": "8bbb986a14152df870b29e30aab9522dc22e6f8656c8bf0516b69f20748bcaa2",
@@ -35,17 +33,18 @@
     "theme/icons/tts_online_engine.svg": "38fba472d24377cd6566cd6f493b2c44a5c08df43a9e849b52e789389fb253e6"
   },
   "toolInputs": {
-    "scripts/generate-m1-ui.mjs": "036ed5d7e75f57db709e86b4bd67356a74d8aa37e40d6d786f357c4a645cba86",
+    "scripts/generate-m1-ui.mjs": "cc1ba18695501f7ccef56ba3ba1561d26b40853699e824d1bff07cd56bd18c99",
     "scripts/generate-theme-tokens.mjs": "d1d45e180ea1392d9e2b9420d81abe5711ed91f69e8a8e79fbd81ec183a01ed5",
+    "scripts/sync-ui-assets.mjs": "b9a8e12b66165acb5b00efec23657be04a557746c5f314b68906d971992abe1b",
     "reader_ebook_runtime/fixtures/generate-m1-window.py": "dad21aeb7fab6e4c83caaecbb3513a696084646319710b978a16fbe4eb631d78"
   },
   "generatedDesign": {
     "theme/generated/android/ReaderThemeTokens.kt": "08a63a53b5b15c2798e0168fb5beb0de445f0d0371c2d36695a12db537a9f9d8",
     "theme/generated/ios/ReaderThemeTokens.swift": "cbce2bffdbf03bf55d8ec8d493282fb8f4caed016a9b93ac1e0a92859b3b9297",
-    "theme/generated/android/ReaderDesignMetrics.kt": "80bdffe4c56e98105989192fb7b4aaba199f60c47bf814b191dc1242cc14181b",
-    "theme/generated/android/ReaderIconRegistry.kt": "f9f8c1d7b1b88720ceb0f44a23c8ba42fefefef3fb5822647e1623372c2bf849",
-    "theme/generated/ios/ReaderDesignMetrics.swift": "75e5779127957c5a6b221fa89923eb68b131d2250924010111aabde3cb199e36",
-    "theme/generated/ios/ReaderIconRegistry.swift": "102c2a0bb201c673ecf6c23f5533221ddb2e2c68300ee257d745ca2bbe576321"
+    "theme/generated/android/ReaderDesignMetrics.kt": "2ede65255d661333f5acafefe319c74efc8c32d936f2969e7e8db86018d7dd80",
+    "theme/generated/android/ReaderIconRegistry.kt": "770a7e62c695a57922303e3fcab76d8cb283cf6a9f20efeb19fce4da358178c8",
+    "theme/generated/ios/ReaderDesignMetrics.swift": "6cca49ea5a4c0185081bca1541a990fdd9e19ccc0e51cc8a326a8c9662b347d5",
+    "theme/generated/ios/ReaderIconRegistry.swift": "aa270fe0ce22c43b1613c13f91e71dc5161417cbc0e0c543ef74cade58f28362"
   },
   "productionResources": {
     "reader_ebook_runtime/shell.html": "e687a3c70480d8e2685c4625ad73d376dc9a3a9eed55d1aec8231eff22f64b14",

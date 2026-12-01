@@ -3,7 +3,9 @@
   "private": true,
   "scripts": {
     "build:plugins": "node scripts/build-plugins.mjs",
-    "check:plugins": "node scripts/build-plugins.mjs --check"
+    "check:plugins": "node scripts/build-plugins.mjs --check",
+    "sync:ui": "node scripts/sync-ui-assets.mjs --write",
+    "check:ui": "node scripts/sync-ui-assets.mjs --check"
   },
   "devDependencies": {
     "postcss": "8.5.29",
