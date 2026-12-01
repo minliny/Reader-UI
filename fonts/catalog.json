@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "canonicalSource": "fonts",
+  "fonts": [
+    {
+      "file": "InterVariable.ttf",
+      "bytes": 879708,
+      "sha256": "4989b125924991b90d05b2d16e0e388c48f7d5bb8b30539bbf9c755278d0ccaf",
+      "license": "Inter-OFL.txt",
+      "targets": {
+        "harmony": {
+          "path": "entry/src/main/resources/rawfile/InterVariable.ttf",
+          "mode": "verify-only"
+        },
+        "ios": {
+          "path": "Resources/Fonts/InterVariable.ttf",
+          "mode": "synced"
+        }
+      }
+    },
+    {
+      "file": "LXGWWenKaiGBLite-Regular.ttf",
+      "bytes": 14116284,
+      "sha256": "1675c708cce181871d9a8adc987f35a0cabc6ff980685cd99f05d2655ea08c4c",
+      "license": "LXGWWenKaiGBLite-OFL.txt",
+      "targets": {
+        "harmony": {
+          "path": "fonts-pack/LXGWWenKaiGBLite-Regular.ttf",
+          "mode": "synced"
+        },
+        "ios": {
+          "path": "Resources/Fonts/LXGWWenKaiGBLite-Regular.ttf",
+          "mode": "synced"
+        }
+      }
+    },
+    {
+      "file": "LXGWWenKaiLite-Regular.ttf",
+      "bytes": 13872424,
+      "sha256": "140c99ba4e28e817cec49bf82a0c5fcdc4fe633fb9dfda16d0ee8d59a8545f15",
+      "license": "LXGWWenKaiLite-OFL.txt",
+      "targets": {
+        "harmony": {
+          "path": "fonts-pack/LXGWWenKaiLite-Regular.ttf",
+          "mode": "synced"
+        },
+        "ios": {
+          "path": "Resources/Fonts/LXGWWenKaiLite-Regular.ttf",
+          "mode": "synced"
+        }
+      }
+    },
+    {
+      "file": "NotoSansSC-VF.otf",
+      "bytes": 15054748,
+      "sha256": "d13ed01ec8aa45d6178999b648e96fb92150683e9f8e2a581f2acf208dcbe44b",
+      "license": "OFL.txt",
+      "targets": {
+        "harmony": {
+          "path": "fonts-pack/NotoSansSC-VF.otf",
+          "mode": "synced"
+        },
+        "android": {
+          "path": "app/src/main/res/font/reader_sans.otf",
+          "mode": "synced"
+        },
+        "ios": {
+          "path": "Resources/Fonts/NotoSansSC-VF.otf",
+          "mode": "synced"
+        }
+      }
+    },
+    {
+      "file": "NotoSerifSC-Bold.ttf",
+      "bytes": 14853692,
+      "sha256": "3fb07709c24ed05993636d0b137917ea0bae5cf976f157d5e258fd068399a894",
+      "license": "OFL.txt",
+      "targets": {
+        "harmony": {
+          "path": "fonts-pack/NotoSerifSC-Bold.ttf",
+          "mode": "synced"
+        },
+        "android": {
+          "path": "app/src/main/res/font/reader_serif_bold.ttf",
+          "mode": "synced"
+        },
+        "ios": {
+          "path": "Resources/Fonts/NotoSerifSC-Bold.ttf",
+          "mode": "synced"
+        }
+      }
+    },
+    {
+      "file": "NotoSerifSC-Regular.ttf",
+      "bytes": 14854712,
+      "sha256": "9502147ceba7b5bc7fd3415083f6a5d133f22d8f9efb4974d4b85f3a97ea2d3a",
+      "license": "OFL.txt",
+      "targets": {
+        "harmony": {
+          "path": "fonts-pack/NotoSerifSC-Regular.ttf",
+          "mode": "synced"
+        },
+        "android": {
+          "path": "app/src/main/res/font/reader_serif_regular.ttf",
+          "mode": "synced"
+        },
+        "ios": {
+          "path": "Resources/Fonts/NotoSerifSC-Regular.ttf",
+          "mode": "synced"
+        }
+      }
+    },
+    {
+      "file": "NotoSerifSC-wght.ttf",
+      "bytes": 25125512,
+      "sha256": "050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9",
+      "license": "OFL.txt",
+      "targets": {}
+    },
+    {
+      "file": "SarasaMonoSC-Regular.ttf",
+      "bytes": 25541448,
+      "sha256": "95718854631c2386845e618aa5bc37908e5fb8a919eb56e40f70e1170d80af94",
+      "license": "SarasaGothic-OFL.txt",
+      "targets": {
+        "harmony": {
+          "path": "fonts-pack/SarasaMonoSC-Regular.ttf",
+          "mode": "synced"
+        },
+        "ios": {
+          "path": "Resources/Fonts/SarasaMonoSC-Regular.ttf",
+          "mode": "synced"
+        }
+      }
+    },
+    {
+      "file": "ZhuqueFangsong-Regular.ttf",
+      "bytes": 8824084,
+      "sha256": "558c62730844fe54ba220146ed62f859d4e2880188d92d985f8921c6e3743bc4",
+      "license": "ZhuqueFangsong-OFL.txt",
+      "targets": {
+        "harmony": {
+          "path": "fonts-pack/ZhuqueFangsong-Regular.ttf",
+          "mode": "synced"
+        },
+        "ios": {
+          "path": "Resources/Fonts/ZhuqueFangsong-Regular.ttf",
+          "mode": "synced"
+        }
+      }
+    }
+  ]
+}
