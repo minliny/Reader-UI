@@ -76,48 +76,48 @@ flowchart LR
 
 | 分类 | 角色 Token（对应原稿 CSS Role） | 日间（Day · 宣纸） | 夜间（Night · 松墨） | 工程说明 |
 | --- | --- | --- | --- | --- |
-| **表面与画布 (6)** | `--rd-canvas`（页面纸底） | `#F4EFE6` | `#151715` | 替代全局应用页底（映射 `TOK_PAPER` / `TOK_SURFACE` / `app.window.background`） |
-| | `--rd-surface`（卡片表面） | `#FBF8F2` | `#1F2320` | 嵌入式内容卡（映射 `TOK_CARD_BG` / `TOK_CARD_BG_HI`） |
+| **表面与画布 (6)** | `--rd-canvas`（页面纸底） | `#ECE5D8` | `#0F1110` | 替代全局应用页底（映射 `TOK_PAPER` / `TOK_SURFACE` / `app.window.background`） |
+| | `--rd-surface`（卡片表面） | `#F9F6F0` | `#1B1F1C` | 嵌入式内容卡（映射 `TOK_CARD_BG` / `TOK_CARD_BG_HI`） |
 | | `--rd-elevated`（浮层弹窗） | `#FFFDF9` | `#272C28` | Dialog / Sheet / Menu 实体表面 |
-| | `--rd-sunken`（输入/凹槽） | `#EAE3D6` | `#191C19` | 输入框、分段槽、次级按钮底（映射 `TOK_FIELD_SURFACE` / `TOK_SURFACE_FIELD`） |
+| | `--rd-sunken`（输入/凹槽） | `#E3DACB` | `#131614` | 输入框、分段槽、次级按钮底（映射 `TOK_FIELD_SURFACE` / `TOK_SURFACE_FIELD`） |
 | | `--rd-glass`（半透浮层） | `rgba(253, 250, 244, 0.88)` | `rgba(34, 39, 35, 0.88)` | 常规玻璃模糊层（配合 `blur(20vp)`） |
 | | `--rd-glass-heavy`（重模糊底盘） | `rgba(251, 248, 242, 0.94)` | `rgba(31, 35, 32, 0.94)` | 抽屉/阅读控制面板重模糊（配合 `blur(24vp)`） |
 | **文字与线框 (7)** | `--rd-ink`（主文字墨） | `#1D1B18` | `#ECE8E0` | 主标题、正文列表标题（映射 `TOK_INK` / `app.text.heading`） |
-| | `--rd-muted`（次级文字） | `#635D55` | `#A6A196` | 副标题、简介、次要说明（映射 `TOK_MUTED`） |
-| | `--rd-subtle`（弱提示灰） | `#928B80` | `#747067` | 元信息、时间戳、占位提示（映射 `app.text.emptyHint` / `TOK_SS_MUTED`） |
+| | `--rd-muted`（次级文字） | `#635D55` | `#A6A196` | 副标题、作者、简介、域名（映射 `TOK_MUTED`） |
+| | `--rd-subtle`（弱提示灰） | `#6D665C` | `#979288` | 弱时间戳、占位提示（映射 `app.text.emptyHint` / `TOK_SS_MUTED`） |
 | | `--rd-line`（常规分隔线） | `rgba(92, 79, 63, 0.10)` | `rgba(236, 232, 224, 0.09)` | 列表与卡片内分割线（映射 `TOK_LINE` / `TOK_ROW_DIVIDER`） |
-| | `--rd-line-strong`（强调描边） | `rgba(92, 79, 63, 0.16)` | `rgba(236, 232, 224, 0.16)` | 悬浮边框、手柄、强描边（映射 `TOK_LINE_STRONG`） |
+| | `--rd-line-strong`（强调描边） | `rgba(92, 79, 63, 0.28)` | `rgba(236, 232, 224, 0.24)` | 悬浮边框、手柄、强描边（映射 `TOK_LINE_STRONG`） |
 | | `--rd-press`（统一按压态） | `rgba(29, 27, 24, 0.08)` | `rgba(236, 232, 224, 0.10)` | 全应用统一中性按压叠加层，**淘汰旧 `TOK_ACCENT` 12% 亮橙叠加** |
 | | `--rd-scrim`（模态遮罩） | `rgba(21, 23, 21, 0.38)` | `rgba(0, 0, 0, 0.58)` | 弹窗、底部 Sheet、全局搜索展开遮罩（映射 `app.scrim.*`） |
 | **品牌与语义 (9)** | `--rd-primary`（品牌主色） | `#1F3D31` | `#7BB094` | 核心按钮、选中项、焦点胶囊（映射 `TOK_PRIMARY_DARK` / `TOK_GREEN`） |
 | | `--rd-on-primary`（主色反白） | `#FAF7F0` | `#111B16` | 主色按钮/胶囊内文字与图标（映射 `TOK_ON_PRIMARY` / `app.control.onPrimary`） |
 | | `--rd-primary-soft`（浅松绿底） | `rgba(31, 61, 49, 0.09)` | `rgba(123, 176, 148, 0.14)` | Tonal 按钮、高亮行、在读底色（映射 `TOK_PRIMARY_SOFT`） |
 | | `--rd-primary-border`（选中描边） | `rgba(31, 61, 49, 0.28)` | `rgba(123, 176, 148, 0.34)` | 选中项/激活态边框（映射 `TOK_PRIMARY_BORDER`） |
-| | `--rd-seal`（古铜点缀） | `#B86B2B` | `#D99452` | 印章点缀、书签高亮、阅读控制重点（替换旧 `#F48B13` 亮橙） |
+| | `--rd-seal`（古铜点缀） | `#96521B` | `#D99452` | 印章点缀、书签高亮、阅读控制重点（替换旧 `#F48B13` 亮橙） |
 | | `--rd-danger`（危险警示） | `#B83B32` | `#E0645A` | 删除、移除、失败状态（映射 `TOK_DANGER`） |
-| | `--rd-on-danger`（危险反白） | `#FFFDF9` | `#FFFDF9` | 实心危险确认按钮文字 |
+| | `--rd-on-danger`（危险反白） | `#FFFDF9` | `#1A0E0D` | 实心危险确认按钮文字 |
 | | `--rd-success`（成功/缓存） | `#2E6F52` | `#6DC095` | 连通性正常、缓存完成（映射 `app.status.good`） |
-| | `--rd-warning`（延迟/警告） | `#B87424` | `#E0A458` | 延迟偏高、超时预警（映射 `app.status.warning`） |
+| | `--rd-warning`（延迟/警告） | `#945912` | `#E0A458` | 延迟偏高、超时预警（映射 `app.status.warning`） |
 | **悬浮胶囊与控件 (5)** | `--rd-veil-bg`（薄雾顶栏底） | `rgba(255, 252, 248, 0.88)` | `rgba(48, 52, 45, 0.90)` | `AppTopBar` / 阅读悬浮顶栏薄雾背景（映射 `app.header.veilSurface`） |
 | | `--rd-veil-border`（薄雾描边） | `rgba(198, 186, 164, 0.62)` | `rgba(108, 115, 100, 0.80)` | 悬浮顶栏边框（映射 `app.header.veilBorder`） |
-| | `--rd-float-bg`（悬浮底栏实体） | `#FFFCF8` | `#36322E` | 底部 Tab 胶囊、详情底部操作岛、目录底部跳转条（映射 `app.navigation.floatingSurface`） |
-| | `--rd-float-border`（悬浮底栏框） | `#D0C5B4` | `#62584B` | 悬浮底栏描边（映射 `app.navigation.floatingBorder`） |
+| | `--rd-float-bg`（悬浮底栏实体） | `#FFFFFF` | `#2C322E` | 底部 Tab 胶囊、详情底部操作岛、目录底部跳转条（映射 `app.navigation.floatingSurface`） |
+| | `--rd-float-border`（悬浮底栏框） | `rgba(92, 79, 63, 0.18)` | `rgba(236, 232, 224, 0.22)` | 悬浮底栏描边（映射 `app.navigation.floatingBorder`） |
 | | `--rd-switch-thumb`（开关滑块） | `#FFFDF9` | `#F4EFE6` | 开关圆形滑块（映射 `app.toggle.thumb`） |
 
 ### 3.2 阅读控制岛 & 8 种阅读纸底收口
 
 - **阅读控制岛（收口旧蓝青 `#2F6373` 与红陶分裂）**：将 `TOK_READ_*`、`TOK_TTS_*`、`TOK_DOWNLOAD_*` 等历史分裂角色在 `registry.json` 中统一对齐至「墨纸青松 2.0」陶纸 + 深松绿 + 古铜语义：
-  - 日间控制岛：`ctrl-shell: rgba(255,250,244,0.96)`、`ctrl-card-solid: #FFFCF8`、`ctrl-primary: #1F3D31`、`ctrl-on-primary: #FAF7F0`、`ctrl-accent: #B86B2B`、`ctrl-ink: #332C25`、`ctrl-muted: #5B5046`、`ctrl-handle: #B9AD9F`。
+  - 日间控制岛：`ctrl-shell: rgba(255,250,244,0.96)`、`ctrl-card-solid: #FFFCF8`、`ctrl-primary: #1F3D31`、`ctrl-on-primary: #FAF7F0`、`ctrl-accent: #96521B`、`ctrl-ink: #332C25`、`ctrl-muted: #5B5046`、`ctrl-handle: #B9AD9F`。
   - 夜间控制岛：`ctrl-shell: rgba(33,38,34,0.96)`、`ctrl-card-solid: #272D28`、`ctrl-primary: #7BB094`、`ctrl-on-primary: #111B16`、`ctrl-accent: #D99452`、`ctrl-ink: #ECE8E0`、`ctrl-muted: #A6A196`、`ctrl-handle: rgba(236,232,224,0.28)`。
 - **8 种阅读纸底（`registry.json -> reader`）**：
 
 | ID | 名称 | Scheme | 色卡（Swatch / BG） | 正文墨（Ink） | 页眉页脚（Meta） |
 | --- | --- | --- | --- | --- | --- |
-| `day` | 日间 | `day` | `#FAF7F1` / `#F7F3EA` | `#2B241D` | `#766C61` |
-| `warm` | 暖白 | `day` | `#F5E7CE` / `#F2E8D3` | `#2C241D` | `#766C61` |
-| `paper` | 纸纹 | `day` | `#EAE0CA` / `#EDE2CB` | `#2B241D` | `#766C61` |
-| `green` | 青叶 | `day` | `#DCE7D6` / `#E3EBDD` | `#263423` | `#63755F` |
-| `night` | 夜间 | `night` | `#201F1C` / `#21221F` | `#E4DDD0` | `#9D968B` |
+| `day` | 日间 | `day` | `#ECE5D8` / `#ECE5D8` | `#2B241D` | `#6B6257` |
+| `warm` | 暖白 | `day` | `#F5E7CE` / `#F2E8D3` | `#2C241D` | `#6D6358` |
+| `paper` | 纸纹 | `day` | `#EAE0CA` / `#EDE2CB` | `#2B241D` | `#6B6155` |
+| `green` | 青叶 | `day` | `#DCE7D6` / `#E3EBDD` | `#263423` | `#586954` |
+| `night` | 夜间 | `night` | `#0F1110` / `#0F1110` | `#E4DDD0` | `#9D968B` |
 | `warmNight` | 暖夜 | `night` | `#2A231B` / `#31271D` | `#E7D8C8` | `#B3A18F` |
 | `paperNight` | 夜纹 | `night` | `#22262E` / `#202630` | `#E2DDD5` | `#9BA5B2` |
 | `greenNight` | 林夜 | `night` | `#1F2C22` / `#1D2D23` | `#D8E2D2` | `#97AA9A` |
@@ -237,7 +237,7 @@ flowchart LR
 - **涉及文件**：[LocalReadingExperience.ets](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/LocalReadingExperience.ets)、[ReaderPageGestureState.ts](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/ReaderPageGestureState.ts)、[ReadingSurface.ets](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/ReadingSurface.ets)、[ReaderControlPanel.ets](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/ReaderControlPanel.ets)、[ReaderControlAppearanceContent.ets](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/ReaderControlAppearanceContent.ets)、[ReaderControlAutoPageContent.ets](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/ReaderControlAutoPageContent.ets)、[ReaderSessionCapsule.ets](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/ReaderSessionCapsule.ets)、[ReaderTtsConfigOverlay.ets](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/ReaderTtsConfigOverlay.ets)、[ReaderBookmarkList.ets](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/ReaderBookmarkList.ets)。
 - **关键改造**：
   1. **沉浸阅读顶部清理与「纸顶丝带」下拉书签重构**（动效参考 [reader-bookmark-ribbon-demo.html](./demos/reader-bookmark-ribbon-demo.html)）：**移除右上角所有常驻「唤出控制栏」按钮**；完全通过点击/轻触正文呼出控制栏并确保恢复浮层按 `FRAMEWORK.md` 在控制栏开启时退让。重构 [LocalReadingExperience.ets](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/LocalReadingExperience.ets) 与 [ReaderPageGestureState.ts](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/ReaderPageGestureState.ts) 原有的「下拉刷新式」书签交互（去掉硬跳 `↓` 箭头、`bookmarkFeedbackHintFits()` 突现、`16vp` 暗中越阈、半屏线性拖拽与 `0.35→1.0` 干切图片）：改为**橡皮筋阻尼（`~86vp` 封顶，保证在提示文字与丝带完整显露后的 `46vp` 才跨越提交阈值）+ 单一纸顶丝带（紧贴正文页右上顶缘、松绿 `#1F3D31` / `#7BB094`）随下拉 `1:1` 垂出并自顶向下浸色（移签时自底上退），越阈轻扣反馈，松手以 `280–300ms` 柔和回位并顺滑收拢至页眉 `~21vp` 停驻位**（减动效态退化为 `120ms` 轻淡入）。
-  2. **330vp 控制岛与方案 C 章节进度卡**：主控制岛与「自动翻页 / 听书 / 外观 / 设置」统一「墨纸青松 2.0」陶纸 + 深松绿 + 古铜配色；手工滑动**右侧**竖向亮度条时自动取消「自动亮度」高亮；纸张色板选中经 [ReaderThemeHost.ts](../../../Reader-for-HarmonyOS/entry/src/main/ets/app/ReaderThemeHost.ts) 联动更新应用主题、日/夜记忆纸底与漫画底色。底栏 4 圆钮互切按左右物理次序做 `240ms` 横推，**总控 ↔ 子面板**改用 `220ms` 轻纵抬淡切区分层级；朗读波形与自动翻页呼吸点仅在活跃前台可见播放时运行，切后台、锁屏、抽屉遮挡或暂停时立即停帧。主控中区 `106vp` 章节进度卡采用**居中三行紧凑排布**（章节 `< / 标题 / >` + 中腰「第 N / 共 M 章」与一键 `加书签 / 已加书签` 胶囊 + 底部进度条），直接复用 `onTogglePageBookmark`；胶囊采用**固定宽度（`86–88vp` 居中防横向跳宽）**与**自顶向下浸色垂落动效**（加签 `240ms` 顶向下裁剪填色 + 轻微纵垂回稳；去签 `160ms` 自底收退；减动效 `120ms` 淡入；禁止使用社交点赞式外扩圆环光晕）。
+  2. **356vp 弹性控制岛（min-height: 348vp）与方案 C 章节进度卡**：主控制岛与「自动翻页 / 听书 / 外观 / 设置」统一「墨纸青松 2.0」陶纸 + 深松绿 + 古铜配色；手工滑动**右侧**竖向亮度条时自动取消「自动亮度」高亮；纸张色板选中经 [ReaderThemeHost.ts](../../../Reader-for-HarmonyOS/entry/src/main/ets/app/ReaderThemeHost.ts) 联动更新应用主题、日/夜记忆纸底与漫画底色。底栏 4 圆钮互切按左右物理次序做 `240ms` 横推，**总控 ↔ 子面板**改用 `220ms` 轻纵抬淡切区分层级；朗读波形与自动翻页呼吸点仅在活跃前台可见播放时运行，切后台、锁屏、抽屉遮挡或暂停时立即停帧。主控中区 `106vp` 章节进度卡采用**居中三行紧凑排布**（章节 `< / 标题 / >` + 中腰「第 N / 共 M 章」与一键 `加书签 / 已加书签` 胶囊 + 底部进度条），直接复用 `onTogglePageBookmark`；胶囊采用**固定宽度（`86–88vp` 居中防横向跳宽）**与**自顶向下浸色垂落动效**（加签 `240ms` 顶向下裁剪填色 + 轻微纵垂回稳；去签 `160ms` 自底收退；减动效 `120ms` 淡入；禁止使用社交点赞式外扩圆环光晕）。
   3. **原版播放会话胶囊（保留形态、仅换松绿主色，380ms 飞展同步起播）**：完整保留原版 [ReaderSessionCapsule.ets](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/ReaderSessionCapsule.ets)（Figma `1164:10275`）与 [ReaderSessionCapsuleModel.ts](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/ReaderSessionCapsuleModel.ts) 的 `24vp` 轻陶纸胶囊几何（`94–96vp × 24vp`、圆角 `12vp`、`44vp` 透明触控区）、页脚右下嵌入位置（替代页脚时钟信息且绝不遮挡正文）、元素排布（自动翻页为左侧 `16vp` 主色倒计时圆徽 + 「自动翻页」 + 右侧 `16vp` 暂停/继续圆钮；朗读为左侧 `11vp` 耳机图标 + 「朗读」 + 右侧 `16vp` 暂停/继续圆钮）以及**整颗点击切换播放/暂停（`onToggle`，暂停态胶囊保持驻留，点击正文区唤出控制栏）**的交互闭环；仅随 Wave A 令牌将 `TOK_READ_PRIMARY` 由旧蓝青 `#2F6373` 切为「墨纸青松 2.0」深松绿 `#1F3D31`（夜间 `#7BB094`），禁止改厚、改实心底色或改为悬浮遮挡正文。收缩动效裁剪 [ReaderSessionLaunchTimeline.ts](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/ReaderSessionLaunchTimeline.ts) 与 [ReaderSessionLaunchPresentation.ts](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/ReaderSessionLaunchPresentation.ts) 为 **`380ms` 利索斜飞并同步展开（`0–220ms` 飞赴页脚、`160–380ms` 重叠展开且在 `t=0ms` 立即起播与开始倒计时）**，废除 `300ms dot.hold` 停顿与 `3.5vp` 模糊虚影。
   4. **宽屏与独立游标**：Tablet 支持「双栏摊开 / 单栏聚焦」切换与控制岛「居中 / 靠右对齐」切换；翻章、滑块拖拽提交、书签/全文搜索跳转后，同步更新对应书籍实体在 Core/书架中的当前章与百分比，切换回其他书籍时完整独立互不污染。
 
