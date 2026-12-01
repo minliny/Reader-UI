@@ -32,8 +32,21 @@ def main():
 
         fonts = sorted((root / "fonts").glob("*.ttf")) + sorted((root / "fonts").glob("*.otf"))
         assert fonts, "No font assets found"
+        catalog_path = root / "fonts" / "catalog.json"
+        license_by_file = {}
+        if catalog_path.is_file():
+            catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+            license_by_file = {
+                entry["file"]: entry["license"] for entry in catalog.get("fonts", [])
+            }
+            assert len(license_by_file) == len(fonts), (
+                f"catalog.json font count ({len(license_by_file)}) does not match fonts/ ({len(fonts)})"
+            )
         for path in fonts:
-            license_path = root / "fonts" / ("Inter-OFL.txt" if path.name.startswith("Inter") else "OFL.txt")
+            license_name = license_by_file.get(
+                path.name, "Inter-OFL.txt" if path.name.startswith("Inter") else "OFL.txt"
+            )
+            license_path = root / "fonts" / license_name
             assert "SIL OPEN FONT LICENSE" in license_path.read_text(encoding="utf-8"), f"Missing font license: {path.name}"
             with TTFont(path, lazy=False, checkChecksums=2) as font:
                 assert font.getBestCmap(), f"Missing glyph map: {path.name}"
