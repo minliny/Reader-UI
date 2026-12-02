@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reader HarmonyOS · 三稿对照预览（原旧稿 / 当前真实实现 / 当前错误设计稿）</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #ECE5D8;
+      color: #1D1B18;
+      font-family: "HarmonyOS Sans SC", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .wrap {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      width: 100%;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 16px;
+      background: #F9F6F0;
+      border-bottom: 1px solid rgba(92, 79, 63, 0.16);
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1F3D31;
+      white-space: nowrap;
+    }
+    .switcher {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: #EFE9DD;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid rgba(92, 79, 63, 0.14);
+    }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: #635D55;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 140ms ease;
+      white-space: nowrap;
+    }
+    .tab-btn:hover {
+      color: #1D1B18;
+      background: rgba(255, 255, 255, 0.55);
+    }
+    .tab-btn.active {
+      background: #1F3D31;
+      color: #FAF7F0;
+      box-shadow: 0 1px 4px rgba(31, 61, 49, 0.22);
+    }
+    .tab-btn.active[data-view="diverged"] {
+      background: #8F382E;
+      color: #FAF7F0;
+    }
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: #635D55;
+      min-width: 0;
+    }
+    .meta-tag {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(31, 61, 49, 0.08);
+      color: #1F3D31;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 440px;
+    }
+    .meta-tag.diverged {
+      background: rgba(143, 56, 46, 0.11);
+      color: #8F382E;
+    }
+    .open-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: #1F3D31;
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(31, 61, 49, 0.24);
+      white-space: nowrap;
+    }
+    .open-link:hover {
+      background: rgba(31, 61, 49, 0.08);
+    }
+    .demo-select {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1F3D31;
+      background: #F4EFE5;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(31, 61, 49, 0.24);
+      cursor: pointer;
+      outline: none;
+    }
+    .demo-select:hover, .demo-select:focus {
+      background: #EAE2D3;
+      border-color: rgba(31, 61, 49, 0.45);
+    }
+    .demo-select.active {
+      background: #1F3D31;
+      color: #FAF7F0;
+      border-color: #1F3D31;
+    }
+    iframe#preview-frame {
+      flex: 1;
+      width: 100%;
+      border: 0;
+      background: #ECE5D8;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span>墨纸青松 2.0 · UI 三稿对照台</span>
+      </div>
+      <div class="switcher" role="tablist" aria-label="设计稿版本切换">
+        <button type="button" role="tab" class="tab-btn" data-view="legacy">① 原旧稿 (eb56a19)</button>
+        <button type="button" role="tab" class="tab-btn" data-view="current">② 当前真实实现 (Reader-for-HarmonyOS 1:1)</button>
+        <button type="button" role="tab" class="tab-btn" data-view="diverged">③ 当前错误设计稿 (偏离留档)</button>
+      </div>
+      <div class="meta">
+        <span id="view-summary" class="meta-tag"></span>
+        <select id="demo-select" class="demo-select" aria-label="专题交互 Demo">
+          <option value="">专题 Demo (6)</option>
+          <option value="bookmark-ribbon">纸顶丝带书签交互 Demo</option>
+          <option value="bookmark-motion">书签动效对比 Demo</option>
+          <option value="control-refined">阅读器控制栏精修 Demo</option>
+          <option value="control-progress">控制栏进度方案对比 Demo</option>
+          <option value="control-logic">控制栏交互逻辑图 Demo</option>
+          <option value="playback-compare">自动翻页与朗读会话对比 Demo</option>
+        </select>
+        <a id="open-raw-link" class="open-link" href="./reader-harmonyos-ui-current-app.html" target="_blank" rel="noopener">新标签打开 ↗</a>
+      </div>
+    </header>
+    <iframe id="preview-frame" title="设计稿预览" src="./reader-harmonyos-ui-current-app.html"></iframe>
+  </div>
+  <script>
+    (function () {
+      const VIEWS = {
+        legacy: {
+          src: './reader-harmonyos-ui-legacy-eb56a19.html',
+          desc: 'Reader-UI@eb56a19 冻结旧基线：196×68 单胶囊底栏 · 2 组旧设置 · 330vp 控制岛 · 无原生切换开关',
+          diverged: false,
+          isDemo: false
+        },
+        current: {
+          src: './reader-harmonyos-ui-current-app.html',
+          desc: '1:1 对齐客户端现行代码：4 组 7 项设置 · 经典悬浮 ↔ 无框滚动联动(24/17fp 透明图标)与高不透明暖白磨砂',
+          diverged: false,
+          isDemo: false
+        },
+        diverged: {
+          src: './reader-harmonyos-ui-diverged-draft.html',
+          desc: '错误偏离留档（勿直接照做）：外挂搜索圆钮 + 46vp 目录 + 私加 40px 灰底圆钮/20px 卡角/强反光液态玻璃',
+          diverged: true,
+          isDemo: false
+        },
+        'bookmark-ribbon': {
+          src: './demos/reader-bookmark-ribbon-demo.html',
+          desc: '专题 Demo · 阅读器纸顶丝带书签交互 Demo',
+          diverged: false,
+          isDemo: true
+        },
+        'bookmark-motion': {
+          src: './demos/reader-bookmark-motion-demo.html',
+          desc: '专题 Demo · 书签动效对比 Demo',
+          diverged: false,
+          isDemo: true
+        },
+        'control-refined': {
+          src: './demos/reader-control-refined-demo.html',
+          desc: '专题 Demo · 阅读器控制栏精修 Demo',
+          diverged: false,
+          isDemo: true
+        },
+        'control-progress': {
+          src: './demos/reader-control-progress-compare.html',
+          desc: '专题 Demo · 控制栏进度方案对比 Demo',
+          diverged: false,
+          isDemo: true
+        },
+        'control-logic': {
+          src: './demos/reader-control-logic-diagram.html',
+          desc: '专题 Demo · 控制栏交互逻辑图 Demo',
+          diverged: false,
+          isDemo: true
+        },
+        'playback-compare': {
+          src: './demos/reader-playback-compare-demo.html',
+          desc: '专题 Demo · 自动翻页与朗读播放会话对比 Demo',
+          diverged: false,
+          isDemo: true
+        }
+      };
+
+      const buttons = Array.from(document.querySelectorAll('.tab-btn[data-view]'));
+      const demoSelect = document.getElementById('demo-select');
+      const frame = document.getElementById('preview-frame');
+      const summary = document.getElementById('view-summary');
+      const rawLink = document.getElementById('open-raw-link');
+
+      function applyView(viewKey, syncUrl) {
+        const key = VIEWS[viewKey] ? viewKey : 'current';
+        const cfg = VIEWS[key];
+        buttons.forEach(btn => {
+          const active = !cfg.isDemo && btn.dataset.view === key;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+        if (demoSelect) {
+          demoSelect.value = cfg.isDemo ? key : '';
+          demoSelect.classList.toggle('active', Boolean(cfg.isDemo));
+        }
+        if (frame.getAttribute('src') !== cfg.src) {
+          frame.setAttribute('src', cfg.src);
+        }
+        summary.textContent = cfg.desc;
+        summary.classList.toggle('diverged', Boolean(cfg.diverged));
+        rawLink.setAttribute('href', cfg.src);
+        if (syncUrl && window.history && typeof window.history.replaceState === 'function') {
+          const url = new URL(window.location.href);
+          url.searchParams.set('view', key);
+          window.history.replaceState(null, '', url.toString());
+        }
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => applyView(btn.dataset.view, true));
+      });
+      if (demoSelect) {
+        demoSelect.addEventListener('change', () => {
+          if (demoSelect.value) {
+            applyView(demoSelect.value, true);
+          }
+        });
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const initView = params.get('view');
+      applyView(VIEWS[initView] ? initView : 'current', false);
+    })();
+  </script>
+</body>
+</html>
