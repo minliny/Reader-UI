@@ -17,9 +17,9 @@
 
 ---
 
-## 2. 颜色分层隔离（531 底层角色 → 27/29 核心语义色）
+## 2. 颜色分层隔离（569 底层角色 → 27/29 核心语义色）
 
-`ReaderThemeTokens` / `ReaderThemeRegistry` 包含 **531 个底层 `ReaderAppRole`**，用于兼容已有组件细粒度槽位与 SVG 着色。**业务页面严禁直接枚举或盲选底层角色**，必须通过 Design System 暴露的核心语义层（约 27 个设计槽位 / 29 个代码属性）消费颜色；专用组件的细分槽位仅允许封装在对应组件内部。
+`ReaderThemeTokens` / `ReaderThemeRegistry` 包含 **569 个底层 `ReaderAppRole`**，用于兼容已有组件细粒度槽位与 SVG 着色。**业务页面严禁直接枚举或盲选底层角色**，必须通过 Design System 暴露的核心语义层（约 27 个设计槽位 / 29 个代码属性）消费颜色；专用组件的细分槽位仅允许封装在对应组件内部。
 
 ### 2.1 核心语义角色清单（以 `theme/registry.json` 为准，ARGB 十六进制）
 
@@ -119,7 +119,7 @@ App 日夜主题（`day` / `night`）与阅读正文 8 套纸底**相互独立**
 | 组件类别 | 几何与视觉规则 | 交互与业务状态覆盖 | 溢出 / 截断与 Do / Don't |
 | --- | --- | --- | --- |
 | **动作按钮**（Primary / Tonal / Subtle / Danger / 图标圆钮） | 全胶囊 `r=999`；高度 `44 / 38 / 30`（可点触控区均不低于 `44×44`）；Primary 用 `--rd-primary` + `--rd-on-primary`，Danger 用 `--rd-danger` + `--rd-on-danger` | `default` / `pressed`（叠加 `app.interaction.press`）/ `disabled`（降低不透明度并禁交互）/ `loading`（保留原宿主操作身份防重复触发） | **Do**：短文本单行居中截断。<br>**Don't**：不要为了凑 44 命中区放大图标视觉尺寸，也不要使用亮橙按压色。 |
-| **书架列表卡 & 继续阅读卡** | 列表为默认视图；卡片 `r=14`、`--rd-surface`、内边距 `12`；封面 `62×88`、进度条高 `3`；`···` 菜单置于首行右上角 | `default` / `pressed` / `selected`（多选态用 `--rd-primary-soft` + `--rd-primary-border`）/ `noCover`（`NoCoverCover` 宣纸无封面） | **溢出**：书名 `maxLines=2`（`shelfTitleMaxLines: 2`）；作者、已读章+百分比、最新章各 `1` 行省略；本地书隐藏“最新章节”；`<360` 窄屏优先保书名与操作钮。 |
+| **书架列表卡 & 继续阅读卡** | 列表为默认视图；卡片 `r=14`、`--rd-surface`、内边距 `12`；封面 `62×88`、进度条高 `3`；`···` 菜单置于首行右上角 | `default` / `pressed` / `selected`（多选态用 `--rd-primary-soft` + `--rd-primary-border`）/ `noCover`（`NoCoverCover` D2 现代编辑 × 首字字影双生默认封面：小说浅暖宣青松顶线、漫画深古铜满底反白字） | **溢出**：书名 `maxLines=2`（`shelfTitleMaxLines: 2`）；作者、已读章+百分比、最新章各 `1` 行省略；本地书隐藏“最新章节”；`<360` 窄屏优先保书名与操作钮。 |
 | **搜索栏与输入域** | 搜索胶囊 `r=999`、高 `38`（与搜索钮等高）；表单输入框 `r=10`、`--rd-sunken`、表单行高 `40` | `empty`（占位提示 `--rd-subtle`）/ `focused` / `filled`（单层清空图标）/ `disabled` / `validationError`（行内提示） | **Do**：初始态与结果态共用同一输入查询值；异步重查时不得重挂载输入框导致丢焦。<br>**Don't**：不要在输入法 `composition` 未提交前触发搜索请求。 |
 | **开关 / 分段控件 / 选择器** | 开关 `44×26` 区间、滑块 `--rd-switch-thumb`；分段凹槽轨道比页面画布更深（`--rd-segment-track`）且抬升滑块（`--rd-segment-thumb`）带柔和投影，常规分段轨道 `r=12`，书架封面/列表切换采用 `76×36` 全胶囊凹槽滑轨（内边距 `3`、滑块 `35×30` 同心全胶囊并支持平滑滑动）；选择器菜单表面 `--rd-elevated` | `on / off`（不乐观切换须等 Core 回执后再同步或回滚）/ `selected` / `disabled` / `expanded / collapsed`（下拉 `160ms / 120ms`） | **Do**：分段选项等宽不折行，超宽标签缩短文案或调整字阶。<br>**Don't**：不要在开关等待 Core 持久化返回时假装已保存。 |
 | **悬浮顶栏与底栏** | 顶栏薄雾胶囊（`--rd-veil-bg` + `--rd-veil-border` + Blur `10–14`）；底栏由主 Tab 胶囊（`176×56`）与同高独立圆形搜索按钮（`56×56`）组成（`--rd-float-bg` + `--rd-float-border`，窄/宽屏统一居中悬浮）；二级页与多选顶栏全站统一悬浮居中胶囊 | `idle` / `scrolled`（顶栏增强模糊与遮挡）/ `activeTab`（底栏内嵌主色高亮胶囊） | **溢出**：顶栏标题与副标题合计最多两行省略，为左侧返回钮与右侧操作区留固定安全槽。 |

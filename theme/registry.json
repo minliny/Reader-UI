@@ -6195,33 +6195,33 @@
     },
     "app.cover.novelSurfaceStart": {
       "day": {
-        "r": 251,
+        "r": 250,
         "g": 248,
-        "b": 241,
+        "b": 242,
         "a": 1
       },
       "night": {
-        "r": 50,
-        "g": 46,
-        "b": 40,
+        "r": 35,
+        "g": 40,
+        "b": 37,
         "a": 1
       },
-      "provenance": "2026-11-29 default cover night/day contrast & bookshelf cover-mode progress ring"
+      "provenance": "2026-12-02 D2 editorial-monogram default cover: warm xuan novel surface start"
     },
     "app.cover.novelSurfaceEnd": {
       "day": {
-        "r": 237,
-        "g": 229,
-        "b": 215,
+        "r": 244,
+        "g": 239,
+        "b": 229,
         "a": 1
       },
       "night": {
-        "r": 39,
+        "r": 31,
         "g": 36,
-        "b": 31,
+        "b": 33,
         "a": 1
       },
-      "provenance": "2026-11-29 default cover night/day contrast & bookshelf cover-mode progress ring"
+      "provenance": "2026-12-02 D2 editorial-monogram default cover: warm xuan novel surface end"
     },
     "app.cover.novelSpineStart": {
       "day": {
@@ -6253,50 +6253,200 @@
       },
       "provenance": "2026-11-29 default cover night/day contrast & bookshelf cover-mode progress ring"
     },
-    "app.cover.comicSurfaceStart": {
+    "app.cover.novelTopRule": {
       "day": {
-        "r": 255,
-        "g": 253,
-        "b": 249,
+        "r": 31,
+        "g": 61,
+        "b": 49,
         "a": 1
       },
       "night": {
-        "r": 45,
-        "g": 51,
-        "b": 46,
+        "r": 123,
+        "g": 176,
+        "b": 148,
         "a": 1
       },
-      "provenance": "2026-11-29 default cover night/day contrast & bookshelf cover-mode progress ring"
+      "provenance": "2026-12-02 D2 editorial-monogram default cover: pine top accent rule & micro tag"
+    },
+    "app.cover.novelWatermark": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 0.095
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 0.12
+      },
+      "provenance": "2026-12-02 D2 editorial-monogram default cover: upright serif hero glyph watermark"
+    },
+    "app.cover.comicSurfaceStart": {
+      "day": {
+        "r": 125,
+        "g": 70,
+        "b": 34,
+        "a": 1
+      },
+      "night": {
+        "r": 91,
+        "g": 53,
+        "b": 27,
+        "a": 1
+      },
+      "provenance": "2026-12-02 D2 editorial-monogram default cover: full-bleed deep copper manga surface start"
     },
     "app.cover.comicSurfaceEnd": {
       "day": {
-        "r": 246,
-        "g": 242,
-        "b": 234,
+        "r": 110,
+        "g": 61,
+        "b": 29,
         "a": 1
       },
       "night": {
-        "r": 36,
-        "g": 41,
-        "b": 37,
+        "r": 78,
+        "g": 45,
+        "b": 23,
         "a": 1
       },
-      "provenance": "2026-11-29 default cover night/day contrast & bookshelf cover-mode progress ring"
+      "provenance": "2026-12-02 D2 editorial-monogram default cover: full-bleed deep copper manga surface end"
+    },
+    "app.cover.comicTopRule": {
+      "day": {
+        "r": 217,
+        "g": 148,
+        "b": 82,
+        "a": 1
+      },
+      "night": {
+        "r": 224,
+        "g": 161,
+        "b": 96,
+        "a": 1
+      },
+      "provenance": "2026-12-02 D2 editorial-monogram default cover: warm bronze top accent rule & MANGA tag"
+    },
+    "app.cover.comicBorder": {
+      "day": {
+        "r": 255,
+        "g": 235,
+        "b": 210,
+        "a": 0.22
+      },
+      "night": {
+        "r": 255,
+        "g": 235,
+        "b": 210,
+        "a": 0.24
+      },
+      "provenance": "2026-12-02 D2 editorial-monogram default cover: warm inner hairline border on deep copper"
+    },
+    "app.cover.comicWatermark": {
+      "day": {
+        "r": 255,
+        "g": 248,
+        "b": 238,
+        "a": 0.135
+      },
+      "night": {
+        "r": 255,
+        "g": 248,
+        "b": 238,
+        "a": 0.135
+      },
+      "provenance": "2026-12-02 D2 editorial-monogram default cover: tilted heavy sans hero glyph watermark"
+    },
+    "app.cover.comicTitleInk": {
+      "day": {
+        "r": 250,
+        "g": 247,
+        "b": 240,
+        "a": 1
+      },
+      "night": {
+        "r": 250,
+        "g": 247,
+        "b": 240,
+        "a": 1
+      },
+      "provenance": "2026-12-02 D2 editorial-monogram default cover: inverted warm ivory manga title ink"
+    },
+    "app.cover.comicMetaInk": {
+      "day": {
+        "r": 250,
+        "g": 247,
+        "b": 240,
+        "a": 0.84
+      },
+      "night": {
+        "r": 250,
+        "g": 247,
+        "b": 240,
+        "a": 0.84
+      },
+      "provenance": "2026-12-02 D2 editorial-monogram default cover: inverted warm ivory manga footer author ink"
+    },
+    "app.cover.comicRule": {
+      "day": {
+        "r": 250,
+        "g": 247,
+        "b": 240,
+        "a": 0.24
+      },
+      "night": {
+        "r": 250,
+        "g": 247,
+        "b": 240,
+        "a": 0.24
+      },
+      "provenance": "2026-12-02 D2 editorial-monogram default cover: inverted divider rule on deep copper"
+    },
+    "app.cover.spineShadow": {
+      "day": {
+        "r": 28,
+        "g": 22,
+        "b": 16,
+        "a": 0.11
+      },
+      "night": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0.36
+      },
+      "provenance": "2026-12-02 D2 editorial-monogram default cover: left physical spine crease shadow"
+    },
+    "app.cover.spineHighlight": {
+      "day": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.5
+      },
+      "night": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.12
+      },
+      "provenance": "2026-12-02 D2 editorial-monogram default cover: left physical spine crease highlight"
     },
     "app.cover.border": {
       "day": {
-        "r": 92,
-        "g": 79,
-        "b": 63,
-        "a": 0.16
+        "r": 82,
+        "g": 68,
+        "b": 52,
+        "a": 0.17
       },
       "night": {
         "r": 236,
         "g": 232,
         "b": 224,
-        "a": 0.22
+        "a": 0.17
       },
-      "provenance": "2026-11-29 default cover night/day contrast & bookshelf cover-mode progress ring"
+      "provenance": "2026-12-02 D2 editorial-monogram default cover: crisp cover hairline border across canvas & card"
     },
     "app.cover.progressPillBg": {
       "day": {

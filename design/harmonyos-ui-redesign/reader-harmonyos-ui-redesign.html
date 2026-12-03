@@ -100,6 +100,15 @@
       --rd-float-border: #D0C5B4;
       --rd-float-shadow: 0 1px 1px rgba(63, 49, 29, 0.10), 0 3px 8px rgba(63, 49, 29, 0.08), 0 12px 28px 3px rgba(63, 49, 29, 0.15);
       --rd-cover-shadow: 0 4px 12px rgba(30, 24, 18, 0.14);
+      --rd-cover-novel-bg: linear-gradient(155deg, #FAF8F2 0%, #F4EFE5 100%);
+      --rd-cover-novel-rule: #1F3D31;
+      --rd-cover-novel-wm: rgba(31, 61, 49, 0.095);
+      --rd-cover-novel-border: rgba(82, 68, 52, 0.17);
+      --rd-cover-comic-bg: linear-gradient(160deg, #7D4622 0%, #6E3D1D 100%);
+      --rd-cover-comic-rule: #D99452;
+      --rd-cover-comic-wm: rgba(255, 248, 238, 0.135);
+      --rd-cover-comic-border: rgba(255, 235, 210, 0.22);
+      --rd-cover-spine: linear-gradient(90deg, rgba(28, 22, 16, 0.11) 0px, rgba(255, 255, 255, 0.50) 2.5px, rgba(28, 22, 16, 0.03) 4.5px, transparent 8px);
       --rd-switch-off: rgba(92, 79, 63, 0.22);
       --rd-switch-thumb: #FFFDF9;
 
@@ -183,6 +192,15 @@
       --rd-float-border: #62584B;
       --rd-float-shadow: 0 1px 1px rgba(0, 0, 0, 0.30), 0 3px 8px rgba(0, 0, 0, 0.24), 0 12px 28px 3px rgba(0, 0, 0, 0.32);
       --rd-cover-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      --rd-cover-novel-bg: linear-gradient(155deg, #232825 0%, #1F2421 100%);
+      --rd-cover-novel-rule: #7BB094;
+      --rd-cover-novel-wm: rgba(123, 176, 148, 0.12);
+      --rd-cover-novel-border: rgba(236, 232, 224, 0.17);
+      --rd-cover-comic-bg: linear-gradient(160deg, #5B351B 0%, #4E2D17 100%);
+      --rd-cover-comic-rule: #E0A160;
+      --rd-cover-comic-wm: rgba(255, 248, 238, 0.135);
+      --rd-cover-comic-border: rgba(255, 235, 210, 0.24);
+      --rd-cover-spine: linear-gradient(90deg, rgba(0, 0, 0, 0.36) 0px, rgba(255, 255, 255, 0.12) 2.5px, rgba(0, 0, 0, 0.14) 4.5px, transparent 8px);
       --rd-switch-off: rgba(236, 232, 224, 0.22);
       --rd-switch-thumb: #F4EFE6;
 
@@ -940,7 +958,7 @@
         { id: 'b2', title: '斗破苍穹', author: '知音漫客 × 任翔', type: '漫画', src: '在线', sourceName: '腾讯漫画优选', ch: '06 · 第 5 页 / 24 页', latest: '第 632 话 萧炎归来', pct: 42, chIdx: 5, page: 5, tone: 'pine', target: 'manga', isEdgeNoCover: false },
         { id: 'b3', title: '山海纪行', edgeTitle: '山海纪行：昆仑秘境考据手札（上下卷全一册）', author: '林清野', type: '小说', src: '本地', sourceName: '本地 EPUB', ch: '第十四章 昆仑雪', edgeCh: '第十四章 昆仑雪夜与西王母古卷考异（修订注疏本）', latest: '本地 EPUB · 完整版', pct: 64, chIdx: 13, tone: 'amber', target: 'novel', isEdgeNoCover: true },
         { id: 'b4', title: '诡秘之主', author: '爱潜水的乌贼', type: '小说', src: '在线', sourceName: '66书吧 · 起点优选', ch: '第一百零二章 占卜', latest: '第八卷 愚者归位', pct: 31, chIdx: 9, tone: 'pine', target: 'novel', isEdgeNoCover: false },
-        { id: 'b5', title: '非人哉', author: '一汪空气', type: '漫画', src: '在线', sourceName: '腾讯漫画优选', ch: '第 1025 话', latest: '每日轻松番外', pct: 56, chIdx: 5, page: 1, tone: 'moss', target: 'manga', isEdgeNoCover: false },
+        { id: 'b5', title: '非人哉', author: '一汪空气', type: '漫画', src: '在线', sourceName: '腾讯漫画优选', ch: '第 1025 话', latest: '每日轻松番外', pct: 56, chIdx: 5, page: 1, tone: 'moss', target: 'manga', isEdgeNoCover: true },
         { id: 'b6', title: '剑来', edgeTitle: '剑来（十三境剑道修行实录精校全本）', author: '烽火戏诸侯', type: '小说', src: '本地', sourceName: '本地 TXT', ch: '第十二章 骊珠洞天', latest: '精校全本 · 本地 TXT', pct: 12, chIdx: 11, tone: 'ink', target: 'novel', isEdgeNoCover: true },
       ];
     }
@@ -3907,19 +3925,67 @@
 
     let coverSvgSeq = 0;
 
-    function bookCoverArt(title, sub, tone = 'pine', noCover = false) {
+    function cleanNoCoverTitle(raw) {
+      let s = String(raw || '').trim().replace(/^《\s*|\s*》$/g, '').trim();
+      s = s.replace(/[（(][^）)]*(?:精校|全本|完结|未删减|校对|典藏|修订)[^）)]*[）)]$/gi, '').trim();
+      return s || '未命名';
+    }
+
+    function extractNoCoverGlyph(title) {
+      const cleaned = cleanNoCoverTitle(title).replace(/^[0-9a-zA-Z\s·—\-:：\[\]【】「」『』()（）]+/, '');
+      return Array.from(cleaned)[0] || Array.from(cleanNoCoverTitle(title))[0] || '书';
+    }
+
+    function bookCoverArt(title, sub, tone = 'pine', noCover = false, opts = {}) {
       if (noCover) {
+        const isManga = String(sub || '').trim() === '漫画' || String(sub || '').trim().toUpperCase() === 'MANGA';
+        const cleanedTitle = cleanNoCoverTitle(title);
+        const glyph = extractNoCoverGlyph(title);
+        const rawAuthor = String(opts.author || '').trim();
+        const validAuthor = rawAuthor && rawAuthor !== '未知' && rawAuthor !== '未知作者' && rawAuthor !== '佚名' ? rawAuthor : '';
+        const formatMatch = String(opts.sourceName || sub || '').match(/\b(EPUB|TXT|MOBI|AZW3|AZW|KF8|PDF)\b/i);
+        const topTag = isManga ? 'MANGA' : (formatMatch ? formatMatch[1].toUpperCase() : 'NOVEL');
+        const fallbackFooter = isManga ? '漫画' : (formatMatch ? formatMatch[1].toUpperCase() : '小说');
+        const footerText = validAuthor || fallbackFooter;
+        const compact = Boolean(opts.compact);
+        const pad = compact ? '6px 7px' : '10px 10px';
+        const tSize = compact ? '11px' : '13.5px';
+        const mSize = compact ? '8.5px' : '9.5px';
+        const clampLines = compact ? 2 : 3;
+
+        if (!isManga) {
+          return `
+            <div class="w-full h-full relative flex flex-col justify-between overflow-hidden select-none" style="background:var(--rd-cover-novel-bg);box-shadow:inset 0 0 0 1px var(--rd-cover-novel-border);">
+              <div style="height:${compact ? '3px' : '3.5px'};background:var(--rd-cover-novel-rule);" class="w-full shrink-0"></div>
+              <div class="absolute inset-0 pointer-events-none" style="background:var(--rd-cover-spine);"></div>
+              <div class="absolute -right-1.5 -bottom-3 font-bold leading-none pointer-events-none select-none" style="font-family:'Noto Serif SC','Songti SC',serif;font-size:${compact ? '46px' : '68px'};color:var(--rd-cover-novel-wm);">${escapeAttr(glyph)}</div>
+              <div style="padding:${pad};" class="relative z-10 flex-1 flex flex-col justify-between min-h-0 text-left">
+                <div class="space-y-1">
+                  <div class="font-semibold tracking-wider uppercase leading-none" style="font-size:${mSize};color:var(--rd-cover-novel-rule);">${escapeAttr(topTag)}</div>
+                  <div class="font-bold tracking-tight overflow-hidden" style="font-size:${tSize};line-height:1.26;color:var(--rd-ink);display:-webkit-box;-webkit-line-clamp:${clampLines};-webkit-box-orient:vertical;">${escapeAttr(cleanedTitle)}</div>
+                </div>
+                ${!compact
+                  ? `<div class="pt-1 border-t w-3/5" style="border-color:var(--rd-cover-novel-border);"><div class="truncate leading-tight" style="font-size:${mSize};color:var(--rd-muted);">${escapeAttr(footerText)}</div></div>`
+                  : `<div style="width:12px;height:1.5px;background:var(--rd-cover-novel-rule);opacity:0.42;"></div>`}
+              </div>
+            </div>
+          `;
+        }
         return `
-          <svg viewBox="0 0 90 124" class="w-full h-full block">
-            <rect width="90" height="124" style="fill:var(--rd-sunken);"/>
-            <rect x="6" y="0" width="2" height="124" style="fill:var(--rd-line-strong);"/>
-            <rect x="11" y="10" width="68" height="104" rx="2.5" fill="none" stroke="var(--rd-line-strong)" stroke-width="1"/>
-            <rect x="14.5" y="13.5" width="61" height="97" rx="1.5" fill="none" stroke="var(--rd-line)" stroke-width="0.7"/>
-            <rect x="61" y="18" width="10" height="10" rx="2" style="fill:var(--rd-seal-soft);stroke:var(--rd-seal);" stroke-width="0.7"/>
-            <text x="45" y="52" text-anchor="middle" style="fill:var(--rd-ink);" font-size="12.5" font-weight="700" font-family="Songti SC, Noto Serif SC, serif">${escapeAttr(title.slice(0, 4))}</text>
-            ${title.length > 4 ? `<text x="45" y="69" text-anchor="middle" style="fill:var(--rd-ink);" font-size="10.5" font-weight="600" font-family="Songti SC, Noto Serif SC, serif">${escapeAttr(title.slice(4, 8))}</text>` : ''}
-            <text x="45" y="97" text-anchor="middle" style="fill:var(--rd-muted);" font-size="7">无封面 · ${escapeAttr(sub)}</text>
-          </svg>
+          <div class="w-full h-full relative flex flex-col justify-between overflow-hidden select-none" style="background:var(--rd-cover-comic-bg);box-shadow:inset 0 0 0 1px var(--rd-cover-comic-border);">
+            <div style="height:${compact ? '3px' : '3.5px'};background:var(--rd-cover-comic-rule);" class="w-full shrink-0"></div>
+            <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(90deg, rgba(0,0,0,0.24) 0px, rgba(255,255,255,0.14) 2.5px, transparent 7px);"></div>
+            <div class="absolute -right-1 -bottom-2.5 font-black leading-none pointer-events-none select-none" style="font-size:${compact ? '46px' : '68px'};color:var(--rd-cover-comic-wm);transform:rotate(-6deg);">${escapeAttr(glyph)}</div>
+            <div style="padding:${pad};" class="relative z-10 flex-1 flex flex-col justify-between min-h-0 text-left">
+              <div class="space-y-1">
+                <div class="font-bold tracking-[0.1em] uppercase leading-none" style="font-size:${mSize};color:var(--rd-cover-comic-rule);">MANGA</div>
+                <div class="font-extrabold tracking-tight overflow-hidden" style="font-size:${tSize};line-height:1.24;color:#FAF7F0;display:-webkit-box;-webkit-line-clamp:${clampLines};-webkit-box-orient:vertical;">${escapeAttr(cleanedTitle)}</div>
+              </div>
+              ${!compact
+                ? `<div class="pt-1 border-t w-3/5" style="border-color:rgba(250,247,240,0.24);"><div class="truncate leading-tight" style="font-size:${mSize};color:rgba(250,247,240,0.84);">${escapeAttr(footerText)}</div></div>`
+                : `<div style="width:12px;height:1.5px;background:var(--rd-cover-comic-rule);opacity:0.75;"></div>`}
+            </div>
+          </div>
         `;
       }
       const palettes = {
@@ -4605,7 +4671,7 @@
             ${books.map((b, i) => `
               <div onclick="${isMulti ? `state.shelfSelected['${b.id}']=!state.shelfSelected['${b.id}'];render()` : `openBookFromShelf('${b.id}','${b.target}')`}" class="group cursor-pointer rd-pressable ${reflowCls}" style="${state.shelfModeAnim==='reflow'?`--rd-stagger:${Math.min(i,5)*24}ms;`:''}">
                 <div class="aspect-[3/4.1] rounded-[8px] overflow-hidden relative" data-book-cover="${b.id}" style="box-shadow:var(--rd-cover-shadow);">
-                  ${bookCoverArt(b.displayTitle, b.type, b.tone, b.noCover)}
+                  ${bookCoverArt(b.displayTitle, b.type, b.tone, b.noCover, { author: b.displayAuthor, sourceName: b.sourceName, compact: false })}
                   ${isMulti ? `<div class="absolute bottom-2 right-2 w-5 h-5 rounded-full flex items-center justify-center border" style="${state.shelfSelected[b.id]?'background:var(--rd-primary);border-color:var(--rd-primary);color:var(--rd-on-primary);':'background:rgba(255,255,255,0.86);border-color:var(--rd-line-strong);color:transparent;'}">${icon('check', 12, 'currentColor', 2.4)}</div>` : ''}
                 </div>
                 <div class="mt-1.5 text-[13px] font-medium truncate" style="color:var(--rd-ink);">${b.displayTitle}</div>
@@ -4618,7 +4684,7 @@
         const listCardRow = (b, i, isTabletGrid) => `
           <div class="p-3 flex items-center gap-3 relative rd-pressable ${reflowCls} ${isTabletGrid?'rounded-[14px] border':''}" style="${isTabletGrid?'background:var(--rd-surface);border-color:var(--rd-line);box-shadow:var(--rd-e1-shadow);':(i>0?'border-top:1px solid var(--rd-line);':'')}${state.shelfModeAnim==='reflow'?`--rd-stagger:${Math.min(i,5)*24}ms;`:''}" onclick="${isMulti ? `state.shelfSelected['${b.id}']=!state.shelfSelected['${b.id}'];render()` : `openBookFromShelf('${b.id}','${b.target}')`}">
             <div class="w-[54px] h-[76px] rounded-[6px] overflow-hidden shrink-0 relative" data-book-cover="${b.id}" style="box-shadow:var(--rd-cover-shadow);">
-              ${bookCoverArt(b.displayTitle, b.type, b.tone, b.noCover)}
+              ${bookCoverArt(b.displayTitle, b.type, b.tone, b.noCover, { author: b.displayAuthor, sourceName: b.sourceName, compact: true })}
               ${isMulti ? `<div class="absolute bottom-1 right-1 w-5 h-5 rounded-full flex items-center justify-center border" style="${state.shelfSelected[b.id]?'background:var(--rd-primary);border-color:var(--rd-primary);color:var(--rd-on-primary);':'background:rgba(255,255,255,0.88);border-color:var(--rd-line-strong);color:transparent;'}">${icon('check', 12, 'currentColor', 2.4)}</div>` : ''}
             </div>
             <div class="flex-1 min-w-0">
@@ -4745,7 +4811,7 @@
                 <div class="text-[12px] font-medium mb-1.5 mt-1" style="color:var(--rd-muted);">继续阅读</div>
                 <div data-continue-card="1" onclick="openBookFromShelf('${continueBook.id}','${continueBook.target}')" class="p-3.5 rounded-[16px] border flex items-center gap-3.5 cursor-pointer rd-pressable" style="background:var(--rd-surface);border-color:var(--rd-line);box-shadow:var(--rd-e1-shadow);">
                   <div class="w-[56px] h-[78px] rounded-[6px] overflow-hidden shrink-0" data-book-cover="${continueBook.id}" style="box-shadow:var(--rd-cover-shadow);">
-                    ${bookCoverArt(continueBook.displayTitle, continueBook.type, continueBook.tone, continueBook.noCover)}
+                    ${bookCoverArt(continueBook.displayTitle, continueBook.type, continueBook.tone, continueBook.noCover, { author: continueBook.displayAuthor, sourceName: continueBook.sourceName, compact: true })}
                   </div>
                   <div class="flex-1 min-w-0">
                     <div class="text-[15.5px] font-semibold truncate" style="color:var(--rd-ink);">${continueBook.displayTitle}</div>
@@ -4999,7 +5065,7 @@
               <div class="w-[228px] shrink-0 rounded-[18px] border p-4 flex flex-col justify-between" style="background:var(--rd-surface);border-color:var(--rd-line);box-shadow:var(--rd-e1-shadow);">
                 <div class="flex flex-col items-center text-center">
                   <div class="w-[104px] h-[142px] rounded-[8px] overflow-hidden" style="box-shadow:var(--rd-cover-shadow);">
-                    ${bookCoverArt(bookTitle, book.type, book.tone, book.noCover)}
+                    ${bookCoverArt(bookTitle, book.type, book.tone, book.noCover, { author: book.displayAuthor || book.author, sourceName: book.sourceName, compact: false })}
                   </div>
                   <div class="text-[18px] font-semibold leading-tight mt-3 line-clamp-2 w-full" style="color:var(--rd-ink);">${bookTitle}</div>
                   <div class="text-[12px] mt-1 truncate w-full" style="color:var(--rd-muted);">${bookMeta}</div>
@@ -5046,7 +5112,7 @@
             <!-- Hero -->
             <div class="flex gap-4 pt-2">
               <div class="w-[86px] h-[118px] rounded-[8px] overflow-hidden shrink-0" style="box-shadow:var(--rd-cover-shadow);">
-                ${bookCoverArt(bookTitle, book.type, book.tone, book.noCover)}
+                ${bookCoverArt(bookTitle, book.type, book.tone, book.noCover, { author: book.displayAuthor || book.author, sourceName: book.sourceName, compact: false })}
               </div>
               <div class="flex-1 min-w-0 flex flex-col justify-center">
                 <div class="text-[20px] font-semibold leading-tight line-clamp-2" style="color:var(--rd-ink);">${bookTitle}</div>
@@ -6671,7 +6737,7 @@
 
             <!-- Integrated Cover Hero: 70x98 cover + Title/Author/CurrentChapter + embedded Search -->
             <div class="min-h-[98px] py-1 pb-2 flex items-center gap-3 shrink-0">
-              <div class="w-[70px] h-[98px] rounded-[6px] overflow-hidden shrink-0" style="box-shadow:var(--rd-cover-shadow);">${bookCoverArt(bookTitle, bookType, bookTone, Boolean(activeBook && activeBook.noCover))}</div>
+              <div class="w-[70px] h-[98px] rounded-[6px] overflow-hidden shrink-0" style="box-shadow:var(--rd-cover-shadow);">${bookCoverArt(bookTitle, bookType, bookTone, Boolean(activeBook && activeBook.noCover), { author: bookAuthor, sourceName: activeBook && activeBook.sourceName, compact: false })}</div>
               <div class="min-w-0 flex-1 min-h-[98px] flex flex-col justify-between gap-1.5">
                 <div class="flex flex-col gap-0.5 min-w-0">
                   <div class="flex items-start gap-1.5 min-w-0">
@@ -6782,7 +6848,7 @@
         return `
           <div onclick="${rowAct}" class="p-3 rounded-[14px] border flex items-center gap-3 cursor-pointer rd-pressable" style="background:var(--rd-surface);border-color:var(--rd-line);">
             ${isSelect ? `<div class="w-5 h-5 rounded-full flex items-center justify-center shrink-0 border" style="${sel?'background:var(--rd-primary);border-color:var(--rd-primary);color:var(--rd-on-primary);':'border-color:var(--rd-line-strong);color:transparent;'}">${icon('check', 12)}</div>` : ''}
-            <div class="w-11 h-[60px] rounded-[6px] overflow-hidden shrink-0" style="box-shadow:var(--rd-cover-shadow);">${bookCoverArt(titleTxt, d.tp, d.tone, isEdge && d.id === 'd1')}</div>
+            <div class="w-11 h-[60px] rounded-[6px] overflow-hidden shrink-0" style="box-shadow:var(--rd-cover-shadow);">${bookCoverArt(titleTxt, d.tp, d.tone, isEdge && d.id === 'd1', { compact: true })}</div>
             <div class="flex-1 min-w-0">
               <div class="text-[14px] font-semibold truncate" style="color:var(--rd-ink);">${titleTxt}</div>
               <div class="text-[11px] rd-num mt-0.5 truncate" style="color:${isErr?'var(--rd-danger)':'var(--rd-muted)'};">${d.d}${isPaused ? ' · 已暂停' : ''}</div>

@@ -1,11 +1,11 @@
 // GENERATED FILE — DO NOT EDIT.
 // Generator: scripts/generate-theme-tokens.mjs
-// Input: theme/registry.json  db1bfa03d16ef11f487cd1821df8eb52b0a1c0ce21c8e2de80d0a05b3e91e7ed
+// Input: theme/registry.json  949764d30b5cefd2579433e2cb1eaffa148e9e0d2abc8033b3072dc73b9c397a
 // Values are packed ARGB (0xAARRGGBB). Compose consumes them as
 // Color(0xAARRGGBB.toInt()); no Compose dependency is required here.
 package com.reader.core.theme
 
-/** Every app color role in theme/registry.json (559), day + night. */
+/** Every app color role in theme/registry.json (569), day + night. */
 public enum class ReaderAppRole(
     public val wireRole: String,
     public val day: Long,
@@ -183,21 +183,31 @@ public enum class ReaderAppRole(
     APP_CONTROL_PAINT_C6_BFB2("app.control.paint.C6BFB2", 0xFFC6BFB2L, 0xFF696055L),
     APP_CONTROL_PAINT_F6_ECDD("app.control.paint.F6ECDD", 0xFFF6ECDDL, 0xFF25211DL),
     APP_CONTROL_PAINT_FFFAF4("app.control.paint.FFFAF4", 0xFFFFFAF4L, 0xFF302B25L),
-    APP_COVER_BORDER("app.cover.border", 0x295C4F3FL, 0x38ECE8E0L),
-    APP_COVER_COMIC_SURFACE_END("app.cover.comicSurfaceEnd", 0xFFF6F2EAL, 0xFF242925L),
-    APP_COVER_COMIC_SURFACE_START("app.cover.comicSurfaceStart", 0xFFFFFDF9L, 0xFF2D332EL),
+    APP_COVER_BORDER("app.cover.border", 0x2B524434L, 0x2BECE8E0L),
+    APP_COVER_COMIC_BORDER("app.cover.comicBorder", 0x38FFEBD2L, 0x3DFFEBD2L),
+    APP_COVER_COMIC_META_INK("app.cover.comicMetaInk", 0xD6FAF7F0L, 0xD6FAF7F0L),
+    APP_COVER_COMIC_RULE("app.cover.comicRule", 0x3DFAF7F0L, 0x3DFAF7F0L),
+    APP_COVER_COMIC_SURFACE_END("app.cover.comicSurfaceEnd", 0xFF6E3D1DL, 0xFF4E2D17L),
+    APP_COVER_COMIC_SURFACE_START("app.cover.comicSurfaceStart", 0xFF7D4622L, 0xFF5B351BL),
+    APP_COVER_COMIC_TITLE_INK("app.cover.comicTitleInk", 0xFFFAF7F0L, 0xFFFAF7F0L),
+    APP_COVER_COMIC_TOP_RULE("app.cover.comicTopRule", 0xFFD99452L, 0xFFE0A160L),
+    APP_COVER_COMIC_WATERMARK("app.cover.comicWatermark", 0x22FFF8EEL, 0x22FFF8EEL),
     APP_COVER_DEFAULT_PROGRESS_INK("app.cover.defaultProgressInk", 0xFF1F3D31L, 0xFF8BC0A3L),
     APP_COVER_DEFAULT_PROGRESS_TRACK("app.cover.defaultProgressTrack", 0x381F3D31L, 0x408BC0A3L),
     APP_COVER_FALLBACK_MASK("app.cover.fallbackMask", 0x2E41484CL, 0x2EEADFCEL),
     APP_COVER_NOVEL_SPINE_END("app.cover.novelSpineEnd", 0xFF1F3D31L, 0xFF264035L),
     APP_COVER_NOVEL_SPINE_START("app.cover.novelSpineStart", 0xFF2A5242L, 0xFF37594AL),
-    APP_COVER_NOVEL_SURFACE_END("app.cover.novelSurfaceEnd", 0xFFEDE5D7L, 0xFF27241FL),
-    APP_COVER_NOVEL_SURFACE_START("app.cover.novelSurfaceStart", 0xFFFBF8F1L, 0xFF322E28L),
+    APP_COVER_NOVEL_SURFACE_END("app.cover.novelSurfaceEnd", 0xFFF4EFE5L, 0xFF1F2421L),
+    APP_COVER_NOVEL_SURFACE_START("app.cover.novelSurfaceStart", 0xFFFAF8F2L, 0xFF232825L),
+    APP_COVER_NOVEL_TOP_RULE("app.cover.novelTopRule", 0xFF1F3D31L, 0xFF7BB094L),
+    APP_COVER_NOVEL_WATERMARK("app.cover.novelWatermark", 0x181F3D31L, 0x1F7BB094L),
     APP_COVER_PLACEHOLDER("app.cover.placeholder", 0xFFE4E0D8L, 0xFF2C2824L),
     APP_COVER_PROGRESS_PILL_BG("app.cover.progressPillBg", 0xC7121413L, 0xCC121413L),
     APP_COVER_PROGRESS_PILL_BORDER("app.cover.progressPillBorder", 0x33FFFFFFL, 0x38FFFFFFL),
     APP_COVER_PROGRESS_PILL_INK("app.cover.progressPillInk", 0xFFF5F0E6L, 0xFFF5F0E6L),
     APP_COVER_PROGRESS_PILL_TRACK("app.cover.progressPillTrack", 0x47FFFFFFL, 0x47FFFFFFL),
+    APP_COVER_SPINE_HIGHLIGHT("app.cover.spineHighlight", 0x80FFFFFFL, 0x1FFFFFFFL),
+    APP_COVER_SPINE_SHADOW("app.cover.spineShadow", 0x1C1C1610L, 0x5C000000L),
     APP_DETAIL_FOOTER_FADE_SOFT("app.detail.footerFadeSoft", 0xF5ECE5D8L, 0xF50F1110L),
     APP_DETAIL_FOOTER_FADE_SOLID("app.detail.footerFadeSolid", 0xFFECE5D8L, 0xFF0F1110L),
     APP_DETAIL_FOOTER_FADE_TRANSPARENT("app.detail.footerFadeTransparent", 0x00ECE5D8L, 0x000F1110L),
