@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-store" />
   <title>Reader HarmonyOS · 三稿对照预览（原旧稿 / 当前真实实现 / 当前错误设计稿）</title>
   <style>
     * { box-sizing: border-box; }
@@ -161,10 +162,11 @@
           <option value="control-logic">控制栏交互逻辑图 Demo</option>
           <option value="playback-compare">自动翻页与朗读会话对比 Demo</option>
         </select>
+        <button id="reload-preview-btn" type="button" class="open-link" style="background:transparent;cursor:pointer;">刷新预览 ↻</button>
         <a id="open-raw-link" class="open-link" href="./reader-harmonyos-ui-current-app.html" target="_blank" rel="noopener">新标签打开 ↗</a>
       </div>
     </header>
-    <iframe id="preview-frame" title="设计稿预览" src="./reader-harmonyos-ui-current-app.html"></iframe>
+    <iframe id="preview-frame" title="设计稿预览" src="about:blank"></iframe>
   </div>
   <script>
     (function () {
@@ -177,7 +179,7 @@
         },
         current: {
           src: './reader-harmonyos-ui-current-app.html',
-          desc: '1:1 对齐客户端现行代码：4 组 7 项设置 · 经典悬浮 ↔ 无框滚动联动(24/17fp 透明图标)与高不透明暖白磨砂',
+          desc: '定稿演进版（42vp 圆钮控制栏 + 保留顶部小横条 + 184×58 方案A底栏 + 悬浮胶囊目录/本地多层 EPUB + 手势/三键安全区适配）',
           diverged: false,
           isDemo: false
         },
@@ -229,11 +231,15 @@
       const demoSelect = document.getElementById('demo-select');
       const frame = document.getElementById('preview-frame');
       const summary = document.getElementById('view-summary');
+      const reloadBtn = document.getElementById('reload-preview-btn');
       const rawLink = document.getElementById('open-raw-link');
+      let activeViewKey = 'current';
 
-      function applyView(viewKey, syncUrl) {
+      function applyView(viewKey, syncUrl, forceReload) {
         const key = VIEWS[viewKey] ? viewKey : 'current';
         const cfg = VIEWS[key];
+        const changed = key !== activeViewKey || frame.getAttribute('src') === 'about:blank';
+        activeViewKey = key;
         buttons.forEach(btn => {
           const active = !cfg.isDemo && btn.dataset.view === key;
           btn.classList.toggle('active', active);
@@ -243,12 +249,13 @@
           demoSelect.value = cfg.isDemo ? key : '';
           demoSelect.classList.toggle('active', Boolean(cfg.isDemo));
         }
-        if (frame.getAttribute('src') !== cfg.src) {
-          frame.setAttribute('src', cfg.src);
+        const bustedSrc = cfg.src + (cfg.src.includes('?') ? '&' : '?') + 'v=' + Date.now();
+        if (changed || forceReload) {
+          frame.setAttribute('src', bustedSrc);
         }
         summary.textContent = cfg.desc;
         summary.classList.toggle('diverged', Boolean(cfg.diverged));
-        rawLink.setAttribute('href', cfg.src);
+        rawLink.setAttribute('href', bustedSrc);
         if (syncUrl && window.history && typeof window.history.replaceState === 'function') {
           const url = new URL(window.location.href);
           url.searchParams.set('view', key);
@@ -257,19 +264,22 @@
       }
 
       buttons.forEach(btn => {
-        btn.addEventListener('click', () => applyView(btn.dataset.view, true));
+        btn.addEventListener('click', () => applyView(btn.dataset.view, true, true));
       });
       if (demoSelect) {
         demoSelect.addEventListener('change', () => {
           if (demoSelect.value) {
-            applyView(demoSelect.value, true);
+            applyView(demoSelect.value, true, true);
           }
         });
+      }
+      if (reloadBtn) {
+        reloadBtn.addEventListener('click', () => applyView(activeViewKey, false, true));
       }
 
       const params = new URLSearchParams(window.location.search);
       const initView = params.get('view');
-      applyView(VIEWS[initView] ? initView : 'current', false);
+      applyView(VIEWS[initView] ? initView : 'current', false, true);
     })();
   </script>
 </body>
