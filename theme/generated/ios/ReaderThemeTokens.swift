@@ -1,11 +1,11 @@
 // GENERATED FILE — DO NOT EDIT.
 // Generator: scripts/generate-theme-tokens.mjs
-// Input: theme/registry.json  db1bfa03d16ef11f487cd1821df8eb52b0a1c0ce21c8e2de80d0a05b3e91e7ed
+// Input: theme/registry.json  949764d30b5cefd2579433e2cb1eaffa148e9e0d2abc8033b3072dc73b9c397a
 // Values are packed ARGB (0xAARRGGBB); SwiftUI converts with Color(.sRGB,
 // red:green:blue:opacity:) helpers below, so no UIKit/SwiftUI import is needed.
 import Foundation
 
-/// Every app color role in theme/registry.json (559), day + night.
+/// Every app color role in theme/registry.json (569), day + night.
 public enum ReaderAppRole: String, CaseIterable, Sendable {
     case tokAccent = "TOK_ACCENT"
     case tokActionDivider = "TOK_ACTION_DIVIDER"
@@ -180,8 +180,14 @@ public enum ReaderAppRole: String, CaseIterable, Sendable {
     case appControlPaintF6Ecdd = "app.control.paint.F6ECDD"
     case appControlPaintFffaf4 = "app.control.paint.FFFAF4"
     case appCoverBorder = "app.cover.border"
+    case appCoverComicBorder = "app.cover.comicBorder"
+    case appCoverComicMetaInk = "app.cover.comicMetaInk"
+    case appCoverComicRule = "app.cover.comicRule"
     case appCoverComicSurfaceEnd = "app.cover.comicSurfaceEnd"
     case appCoverComicSurfaceStart = "app.cover.comicSurfaceStart"
+    case appCoverComicTitleInk = "app.cover.comicTitleInk"
+    case appCoverComicTopRule = "app.cover.comicTopRule"
+    case appCoverComicWatermark = "app.cover.comicWatermark"
     case appCoverDefaultProgressInk = "app.cover.defaultProgressInk"
     case appCoverDefaultProgressTrack = "app.cover.defaultProgressTrack"
     case appCoverFallbackMask = "app.cover.fallbackMask"
@@ -189,11 +195,15 @@ public enum ReaderAppRole: String, CaseIterable, Sendable {
     case appCoverNovelSpineStart = "app.cover.novelSpineStart"
     case appCoverNovelSurfaceEnd = "app.cover.novelSurfaceEnd"
     case appCoverNovelSurfaceStart = "app.cover.novelSurfaceStart"
+    case appCoverNovelTopRule = "app.cover.novelTopRule"
+    case appCoverNovelWatermark = "app.cover.novelWatermark"
     case appCoverPlaceholder = "app.cover.placeholder"
     case appCoverProgressPillBg = "app.cover.progressPillBg"
     case appCoverProgressPillBorder = "app.cover.progressPillBorder"
     case appCoverProgressPillInk = "app.cover.progressPillInk"
     case appCoverProgressPillTrack = "app.cover.progressPillTrack"
+    case appCoverSpineHighlight = "app.cover.spineHighlight"
+    case appCoverSpineShadow = "app.cover.spineShadow"
     case appDetailFooterFadeSoft = "app.detail.footerFadeSoft"
     case appDetailFooterFadeSolid = "app.detail.footerFadeSolid"
     case appDetailFooterFadeTransparent = "app.detail.footerFadeTransparent"
@@ -764,21 +774,31 @@ public extension ReaderAppRole {
         case .appControlPaintC6Bfb2: return 0xFFC6BFB2
         case .appControlPaintF6Ecdd: return 0xFFF6ECDD
         case .appControlPaintFffaf4: return 0xFFFFFAF4
-        case .appCoverBorder: return 0x295C4F3F
-        case .appCoverComicSurfaceEnd: return 0xFFF6F2EA
-        case .appCoverComicSurfaceStart: return 0xFFFFFDF9
+        case .appCoverBorder: return 0x2B524434
+        case .appCoverComicBorder: return 0x38FFEBD2
+        case .appCoverComicMetaInk: return 0xD6FAF7F0
+        case .appCoverComicRule: return 0x3DFAF7F0
+        case .appCoverComicSurfaceEnd: return 0xFF6E3D1D
+        case .appCoverComicSurfaceStart: return 0xFF7D4622
+        case .appCoverComicTitleInk: return 0xFFFAF7F0
+        case .appCoverComicTopRule: return 0xFFD99452
+        case .appCoverComicWatermark: return 0x22FFF8EE
         case .appCoverDefaultProgressInk: return 0xFF1F3D31
         case .appCoverDefaultProgressTrack: return 0x381F3D31
         case .appCoverFallbackMask: return 0x2E41484C
         case .appCoverNovelSpineEnd: return 0xFF1F3D31
         case .appCoverNovelSpineStart: return 0xFF2A5242
-        case .appCoverNovelSurfaceEnd: return 0xFFEDE5D7
-        case .appCoverNovelSurfaceStart: return 0xFFFBF8F1
+        case .appCoverNovelSurfaceEnd: return 0xFFF4EFE5
+        case .appCoverNovelSurfaceStart: return 0xFFFAF8F2
+        case .appCoverNovelTopRule: return 0xFF1F3D31
+        case .appCoverNovelWatermark: return 0x181F3D31
         case .appCoverPlaceholder: return 0xFFE4E0D8
         case .appCoverProgressPillBg: return 0xC7121413
         case .appCoverProgressPillBorder: return 0x33FFFFFF
         case .appCoverProgressPillInk: return 0xFFF5F0E6
         case .appCoverProgressPillTrack: return 0x47FFFFFF
+        case .appCoverSpineHighlight: return 0x80FFFFFF
+        case .appCoverSpineShadow: return 0x1C1C1610
         case .appDetailFooterFadeSoft: return 0xF5ECE5D8
         case .appDetailFooterFadeSolid: return 0xFFECE5D8
         case .appDetailFooterFadeTransparent: return 0x00ECE5D8
@@ -1329,21 +1349,31 @@ public extension ReaderAppRole {
         case .appControlPaintC6Bfb2: return 0xFF696055
         case .appControlPaintF6Ecdd: return 0xFF25211D
         case .appControlPaintFffaf4: return 0xFF302B25
-        case .appCoverBorder: return 0x38ECE8E0
-        case .appCoverComicSurfaceEnd: return 0xFF242925
-        case .appCoverComicSurfaceStart: return 0xFF2D332E
+        case .appCoverBorder: return 0x2BECE8E0
+        case .appCoverComicBorder: return 0x3DFFEBD2
+        case .appCoverComicMetaInk: return 0xD6FAF7F0
+        case .appCoverComicRule: return 0x3DFAF7F0
+        case .appCoverComicSurfaceEnd: return 0xFF4E2D17
+        case .appCoverComicSurfaceStart: return 0xFF5B351B
+        case .appCoverComicTitleInk: return 0xFFFAF7F0
+        case .appCoverComicTopRule: return 0xFFE0A160
+        case .appCoverComicWatermark: return 0x22FFF8EE
         case .appCoverDefaultProgressInk: return 0xFF8BC0A3
         case .appCoverDefaultProgressTrack: return 0x408BC0A3
         case .appCoverFallbackMask: return 0x2EEADFCE
         case .appCoverNovelSpineEnd: return 0xFF264035
         case .appCoverNovelSpineStart: return 0xFF37594A
-        case .appCoverNovelSurfaceEnd: return 0xFF27241F
-        case .appCoverNovelSurfaceStart: return 0xFF322E28
+        case .appCoverNovelSurfaceEnd: return 0xFF1F2421
+        case .appCoverNovelSurfaceStart: return 0xFF232825
+        case .appCoverNovelTopRule: return 0xFF7BB094
+        case .appCoverNovelWatermark: return 0x1F7BB094
         case .appCoverPlaceholder: return 0xFF2C2824
         case .appCoverProgressPillBg: return 0xCC121413
         case .appCoverProgressPillBorder: return 0x38FFFFFF
         case .appCoverProgressPillInk: return 0xFFF5F0E6
         case .appCoverProgressPillTrack: return 0x47FFFFFF
+        case .appCoverSpineHighlight: return 0x1FFFFFFF
+        case .appCoverSpineShadow: return 0x5C000000
         case .appDetailFooterFadeSoft: return 0xF50F1110
         case .appDetailFooterFadeSolid: return 0xFF0F1110
         case .appDetailFooterFadeTransparent: return 0x000F1110
