@@ -4390,6 +4390,20 @@
       const barBg = isPerf ? 'var(--rd-float-bg)' : 'var(--rd-veil-bg)';
       const frostedBarCls = (Boolean(state.nativeChrome) && !isPerf) ? 'rd-client-frosted-bar' : (isPerf ? '' : 'rd-blur-surface');
       if (overlay) {
+        if (opts.leftAligned) {
+          return `
+            <div class="px-3.5 pt-2.5 pb-1.5 absolute top-0 left-0 right-0 z-20 pointer-events-none">
+              <div class="pointer-events-auto h-[52px] rounded-full px-2.5 flex items-center justify-between border ${frostedBarCls} ${wideCap} ${extraCls}" style="background:${barBg};border-color:var(--rd-veil-border);box-shadow:var(--rd-float-shadow);">
+                <div class="flex items-center shrink-0">${leftHtml}</div>
+                <div class="flex-1 min-w-0 px-2">
+                  <div class="text-[15.5px] font-bold truncate" style="color:var(--rd-ink);">${title}</div>
+                  ${subline ? `<div class="text-[11px] truncate" style="color:var(--rd-muted);">${subline}</div>` : ''}
+                </div>
+                <div class="flex items-center gap-1 shrink-0">${rightHtml}</div>
+              </div>
+            </div>
+          `;
+        }
         return `
           <div class="px-3.5 pt-2.5 pb-1.5 absolute top-0 left-0 right-0 z-20 pointer-events-none">
             <div class="pointer-events-auto h-[52px] rounded-full px-2.5 flex items-center justify-between border ${frostedBarCls} ${wideCap} ${extraCls}" style="background:${barBg};border-color:var(--rd-veil-border);box-shadow:var(--rd-float-shadow);">
@@ -7248,14 +7262,14 @@
       return `
         <div class="flex-1 flex flex-col overflow-hidden relative" style="background:var(--rd-canvas);">
           ${!mangaHidden ? renderFloatingTopBar(
-            `<button type="button" onclick="state.mangaSub='controls';navBack('bookshelf')" class="w-9 h-9 rounded-full flex items-center justify-center rd-pressable" style="color:var(--rd-ink);">${icon('arrowLeft', 19)}</button>`,
+            `<button type="button" onclick="state.mangaSub='controls';navBack('bookshelf')" class="w-9 h-9 rounded-full flex items-center justify-center rd-pressable" style="color:var(--rd-ink);">${icon('arrowLeft', 20)}</button>`,
             mangaBookTitle,
             `<button type="button" onclick="state.mangaSub='controls';openSourceSwitch('manga')" class="h-8 pl-2 pr-2.5 rounded-full border text-[12px] leading-none font-medium inline-flex items-center justify-center gap-[3px] whitespace-nowrap rd-pressable" style="background:var(--rd-surface);border-color:var(--rd-line);color:var(--rd-ink);">${icon('swap', 15, 'currentColor', 1.65)}<span class="leading-none">换源</span></button>
-             <button type="button" onclick="setMangaSub(state.mangaSub==='more'?'controls':'more')" class="w-8 h-8 rounded-full flex items-center justify-center rd-pressable" style="${state.mangaSub==='more'?'background:var(--rd-primary-soft);color:var(--rd-primary);':'color:var(--rd-ink);'}">${icon('moreH', 18)}</button>`,
+             <button type="button" onclick="setMangaSub(state.mangaSub==='more'?'controls':'more')" class="w-9 h-9 rounded-full flex items-center justify-center rd-pressable" style="${state.mangaSub==='more'?'background:var(--rd-primary-soft);color:var(--rd-primary);':'color:var(--rd-ink);'}">${icon('moreH', 19)}</button>`,
             mangaSubline,
             true,
             mangaTopAnimCls,
-            { forcePill: true }
+            { forcePill: true, leftAligned: true }
           ) : ''}
 
           <div onclick="if(state.mangaSub==='more'){setMangaSub('controls');}else if(state.mangaCtrlMode==='hidden'){setMangaCtrlMode('open');}else{setMangaCtrlMode('hidden');}" class="flex-1 overflow-hidden relative cursor-pointer">
