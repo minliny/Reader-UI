@@ -7,6 +7,24 @@
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     * { box-sizing: border-box; }
+    :root {
+      --background: #F4EFE6;
+      --card: #FDFBF7;
+      --foreground: #1D1B18;
+      --muted-foreground: #635D55;
+      --border: rgba(92, 79, 63, 0.16);
+      --primary: #1F3D31;
+      --primary-foreground: #FAF7F0;
+    }
+    :root[data-studio-theme="night"] {
+      --background: #121513;
+      --card: #1B1F1C;
+      --foreground: #ECE8E0;
+      --muted-foreground: #A6A196;
+      --border: rgba(236, 232, 224, 0.14);
+      --primary: #7BB094;
+      --primary-foreground: #111B16;
+    }
     body {
       font-family: "HarmonyOS Sans SC", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
     }
@@ -61,26 +79,26 @@
 
       --rd-ink: #1D1B18;
       --rd-muted: #635D55;
-      --rd-subtle: #928B80;
+      --rd-subtle: #6D665C;
 
       --rd-primary: #1F3D31;
       --rd-on-primary: #FAF7F0;
       --rd-primary-soft: rgba(31, 61, 49, 0.09);
       --rd-primary-border: rgba(31, 61, 49, 0.28);
 
-      --rd-seal: #B86B2B;
-      --rd-seal-soft: rgba(184, 107, 43, 0.12);
+      --rd-seal: #96521B;
+      --rd-seal-soft: rgba(150, 82, 27, 0.12);
       --rd-danger: #B83B32;
       --rd-danger-soft: rgba(184, 59, 50, 0.10);
       --rd-on-danger: #FFFDF9;
       --rd-success: #2E6F52;
       --rd-success-soft: rgba(46, 111, 82, 0.11);
-      --rd-warning: #B87424;
+      --rd-warning: #945912;
       --rd-source-check-content: #247551;
-      --rd-source-check-partial: #7C9C35;
-      --rd-source-check-deep-failure: #C97A22;
+      --rd-source-check-partial: #516A18;
+      --rd-source-check-deep-failure: #A35D12;
       --rd-source-check-early-failure: #C24136;
-      --rd-warning-soft: rgba(184, 116, 36, 0.12);
+      --rd-warning-soft: rgba(148, 89, 18, 0.12);
 
       --rd-line: rgba(92, 79, 63, 0.10);
       --rd-line-strong: rgba(92, 79, 63, 0.16);
@@ -126,17 +144,17 @@
       --rd-ctrl-primary: #1F3D31;
       --rd-ctrl-on-primary: #FAF7F0;
       --rd-ctrl-circle: rgba(31, 61, 49, 0.09);
-      --rd-ctrl-accent: #B86B2B;
+      --rd-ctrl-accent: #96521B;
       --rd-ctrl-play-start: #2A5242;
       --rd-ctrl-play-end: #172E25;
       --rd-ctrl-play-shadow: 0 5px 14px rgba(31, 61, 49, 0.28);
       --rd-ctrl-play-rim: rgba(255, 252, 246, 0.24);
-      --rd-ctrl-clay-dot: rgba(184, 107, 43, 0.12);
-      --rd-ctrl-clay-sq: #B86B2B;
+      --rd-ctrl-clay-dot: rgba(150, 82, 27, 0.12);
+      --rd-ctrl-clay-sq: #96521B;
       --rd-ctrl-slider-track: rgba(180, 166, 151, 0.28);
       --rd-ctrl-ink: #332C25;
       --rd-ctrl-muted: #5B5046;
-      --rd-ctrl-subtle: #9A8E80;
+      --rd-ctrl-subtle: #6D665C;
       --rd-ctrl-handle: #B9AD9F;
       --rd-ctrl-track: rgba(92, 79, 63, 0.22);
       --rd-ctrl-scrim: rgba(38, 31, 24, 0.32);
@@ -153,7 +171,7 @@
 
       --rd-ink: #ECE8E0;
       --rd-muted: #A6A196;
-      --rd-subtle: #747067;
+      --rd-subtle: #979288;
 
       --rd-primary: #7BB094;
       --rd-on-primary: #111B16;
@@ -228,7 +246,7 @@
       --rd-ctrl-slider-track: rgba(236, 232, 224, 0.18);
       --rd-ctrl-ink: #ECE8E0;
       --rd-ctrl-muted: #A6A196;
-      --rd-ctrl-subtle: #747067;
+      --rd-ctrl-subtle: #979288;
       --rd-ctrl-handle: rgba(236, 232, 224, 0.28);
       --rd-ctrl-track: rgba(236, 232, 224, 0.22);
       --rd-ctrl-scrim: rgba(0, 0, 0, 0.58);
@@ -263,7 +281,7 @@
     }
     .rd-scope[data-rd-theme="day"][data-rd-chrome="native"]:not([data-rd-render="performance"]) .rd-native-header[data-scrolled="true"],
     .rd-scope[data-rd-theme="day"][data-rd-chrome="native"]:not([data-rd-render="performance"]) #device-status-bar.rd-status-scrolled {
-      background: rgba(242, 237, 227, 0.85) !important; /* #D9F2EDE3 */
+      background: rgba(244, 239, 230, 0.85) !important; /* #D9F4EFE6 */
       backdrop-filter: blur(26px) saturate(1.12);
       -webkit-backdrop-filter: blur(26px) saturate(1.12);
     }
@@ -272,9 +290,33 @@
     }
     .rd-scope[data-rd-theme="night"][data-rd-chrome="native"]:not([data-rd-render="performance"]) .rd-native-header[data-scrolled="true"],
     .rd-scope[data-rd-theme="night"][data-rd-chrome="native"]:not([data-rd-render="performance"]) #device-status-bar.rd-status-scrolled {
-      background: rgba(19, 21, 20, 0.85) !important; /* #D9131514 */
+      background: rgba(21, 23, 21, 0.85) !important; /* #D9151715 */
       backdrop-filter: blur(26px) saturate(1.10);
       -webkit-backdrop-filter: blur(26px) saturate(1.10);
+    }
+    /* Style-preserving contrast & layer enhancement preview (Req 3 optional toggle) */
+    .rd-scope[data-rd-theme="day"][data-rd-contrast="enhanced"] {
+      --rd-canvas: #EDE6D9;
+      --rd-surface: #FAF7F1;
+      --rd-elevated: #FFFDF9;
+      --rd-sunken: #E2D9C9;
+      --rd-line: rgba(92, 79, 63, 0.16);
+      --rd-line-strong: rgba(92, 79, 63, 0.28);
+      --rd-e1-shadow: 0 1px 3px rgba(45, 36, 26, 0.07), 0 0 0 0.5px rgba(92, 79, 63, 0.08);
+    }
+    .rd-scope[data-rd-theme="night"][data-rd-contrast="enhanced"] {
+      --rd-canvas: #121513;
+      --rd-surface: #1E231F;
+      --rd-elevated: #29302B;
+      --rd-sunken: #0C0F0D;
+      --rd-line: rgba(236, 232, 224, 0.14);
+      --rd-line-strong: rgba(236, 232, 224, 0.26);
+      --rd-e1-shadow: 0 2px 6px rgba(0, 0, 0, 0.34), 0 0 0 0.5px rgba(236, 232, 224, 0.08);
+    }
+    .rd-scope[data-rd-dev-bounds="true"] button,
+    .rd-scope[data-rd-dev-bounds="true"] [class*="rounded-"] {
+      outline: 0.75px dashed rgba(150, 82, 27, 0.45);
+      outline-offset: -1px;
     }
     .rd-scope[data-rd-theme="night"][data-rd-chrome="native"]:not([data-rd-render="performance"]) .rd-native-header[data-scrolled="true"] {
       border-bottom-color: rgba(255, 255, 255, 0.09); /* #17FFFFFF */
@@ -1539,6 +1581,7 @@
         sourceSearch: '',
         sourceGroup: null,
         sourceFilter: 'all',
+        sourceFilterOpen: false,
         sourceCategory: 'all',
         sourcePopover: '',
         sourceBatchMode: false,
@@ -1607,9 +1650,9 @@
       const tone = source.loggedIn ? 'success' : (source.report?.authFailed ? 'danger' : '');
       const color = tone ? `var(--rd-${tone})` : 'var(--rd-muted)';
       const background = tone ? `var(--rd-${tone}-soft)` : 'var(--rd-sunken)';
-      const glyph = source.loggedIn ? '✓' : (source.report?.authFailed ? '×' : '?');
-      return `<button type="button" ${sourceAction('source-login', source.id)} title="${status}" aria-label="${status}，打开登录页" class="w-[58px] h-[26px] rounded-full shrink-0 inline-flex items-center justify-center gap-1 text-[11px] font-semibold border rd-pressable" style="background:${background};color:${color};border-color:var(--rd-line-strong);">
-        <span aria-hidden="true" class="w-[13px] h-[13px] rounded-full border border-current inline-flex items-center justify-center text-[9px] leading-none">${glyph}</span>
+      const glyph = source.loggedIn ? '✓' : (source.report?.authFailed ? '!' : '·');
+      return `<button type="button" ${sourceAction('source-login', source.id)} title="${status}" aria-label="${status}，打开登录页" class="w-[60px] h-[28px] rounded-full shrink-0 inline-flex items-center justify-center gap-1 text-[11.5px] font-semibold border rd-pressable" style="background:${background};color:${color};border-color:var(--rd-line-strong);">
+        <span aria-hidden="true" class="w-[14px] h-[14px] rounded-full border border-current inline-flex items-center justify-center text-[10px] font-bold leading-none">${glyph}</span>
         <span>登录</span>
       </button>`;
     }
@@ -1638,8 +1681,8 @@
               <div class="flex items-center gap-1.5 shrink-0">
                 ${!group && source.needLogin ? renderSourceLoginStatus(source) : ''}
                 ${renderSourceCheckButton(source)}
-                ${group ? renderSourceActionButton('move-source', ungrouped ? '归入分组' : '移动', {value: source.id, className:'!h-[26px] !px-2 !text-[11px]'}) : ''}
-                ${group && !ungrouped ? renderSourceActionButton('remove-source-group', '移出', {value: source.id, danger: true, className:'!h-[26px] !px-2 !text-[11px]'}) : ''}
+                ${group ? renderSourceActionButton('move-source', ungrouped ? '归入分组' : '移动', {value: source.id, className:'!h-[28px] !px-2.5 !text-[11.5px]'}) : ''}
+                ${group && !ungrouped ? renderSourceActionButton('remove-source-group', '移出', {value: source.id, danger: true, className:'!h-[28px] !px-2.5 !text-[11.5px]'}) : ''}
                 ${renderSourceToggle(source.enabled, 'toggle-source-enabled', source.id, `启用${source.name}`)}
               </div>`}
           </div>`;
@@ -1706,22 +1749,26 @@
         ...state.sourceGroups.map(group => ({action:'source-group-filter', label:group, value:group, selected:state.sourceGroup === group})),
         {action:'source-route', value:'groups', label:'管理分组', ico:'settings'}
       ];
-      const filters = `<div class="${padding} pt-2.5 pb-2 shrink-0 space-y-2">
+      const filters = `<div class="${padding} pt-2 pb-2 shrink-0 space-y-2">
         <div class="flex items-center gap-2">
-          <div class="flex-1 min-w-0 h-10 px-2.5 rounded-[10px] border flex items-center gap-2" style="background:var(--rd-sunken);border-color:var(--rd-line-strong);">
-            <span class="shrink-0" style="color:var(--rd-subtle);">${icon('search', 15)}</span>
+          <div class="flex-1 min-w-0 h-10 px-3 rounded-full border flex items-center gap-2" style="background:var(--rd-sunken);border-color:var(--rd-line-strong);">
+            <span class="shrink-0" style="color:var(--rd-muted);">${icon('search', 15)}</span>
             <input id="source-search-input" data-source-input="source-search" type="text" value="${escapeAttr(state.sourceSearch)}" aria-label="搜索书源" placeholder="搜索书源名称、域名" class="w-full min-w-0 bg-transparent border-0 outline-none text-[13px] select-text" style="color:var(--rd-ink);">
             <button id="source-search-clear" type="button" ${sourceAction('clear-source-search')} class="w-5 h-5 rounded-full shrink-0 items-center justify-center rd-pressable" style="display:${state.sourceSearch ? 'inline-flex' : 'none'};background:var(--rd-line-strong);color:var(--rd-ink);" aria-label="清空搜索">${icon('close', 11)}</button>
           </div>
           <div class="relative ${state.sourcePopover === 'group' ? 'z-20' : ''}">
-            <button type="button" ${sourceAction('source-popover', 'group')} class="h-10 max-w-[132px] px-3 rounded-[10px] border flex items-center gap-1.5 text-[13px] font-medium rd-pressable" style="background:var(--rd-sunken);color:var(--rd-ink);border-color:var(--rd-line-strong);" aria-expanded="${state.sourcePopover === 'group'}">
+            <button type="button" ${sourceAction('source-popover', 'group')} class="h-10 max-w-[120px] px-3 rounded-full border flex items-center gap-1.5 text-[13px] font-medium rd-pressable" style="background:var(--rd-sunken);color:var(--rd-ink);border-color:var(--rd-line-strong);" aria-expanded="${state.sourcePopover === 'group'}">
               <span class="truncate">${escHtml(groupLabel)}</span><span class="shrink-0" style="color:var(--rd-muted);">${icon('chevronDown', 14)}</span>
             </button>
             ${renderSourcePopover('group', groupEntries)}
           </div>
+          <button type="button" ${sourceAction('toggle-source-filter-drawer')} aria-label="类型筛选" aria-expanded="${Boolean(state.sourceFilterOpen)}" class="relative w-10 h-10 rounded-full border shrink-0 flex items-center justify-center rd-pressable" style="background:${state.sourceFilterOpen || state.sourceCategory !== 'all' ? 'var(--rd-primary-soft)' : 'var(--rd-surface)'};border-color:${state.sourceFilterOpen || state.sourceCategory !== 'all' ? 'var(--rd-primary-border)' : 'var(--rd-line-strong)'};color:${state.sourceFilterOpen || state.sourceCategory !== 'all' ? 'var(--rd-primary)' : 'var(--rd-ink)'};">
+            ${icon('filter', 15)}
+            ${state.sourceCategory !== 'all' ? '<span class="w-1.5 h-1.5 rounded-full absolute top-2 right-2" style="background:var(--rd-seal);"></span>' : ''}
+          </button>
         </div>
         ${status}
-        ${types}
+        ${state.sourceFilterOpen ? types : ''}
       </div>`;
       const footer = batch ? `<div class="grid grid-cols-5 h-[54px] px-1.5 rounded-full border" style="background:var(--rd-elevated);border-color:var(--rd-line-strong);box-shadow:var(--rd-e2-shadow);">
         ${[
@@ -2017,6 +2064,10 @@
           break;
         case 'source-category-filter':
           state.sourceCategory = value;
+          render();
+          break;
+        case 'toggle-source-filter-drawer':
+          state.sourceFilterOpen = !state.sourceFilterOpen;
           render();
           break;
         case 'clear-source-search': {
@@ -3200,7 +3251,7 @@
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5">
                 <span class="truncate text-[13px] font-semibold">${escHtml(item.name)}</span>
-                ${existing ? '<span class="shrink-0 px-1.5 py-0.5 rounded-[5px] text-[10px]" style="background:var(--rd-primary-soft);color:var(--rd-primary);">更新</span>' : ''}
+                ${existing ? '<span class="shrink-0 px-1.5 py-0.5 rounded-[6px] text-[11px]" style="background:var(--rd-primary-soft);color:var(--rd-primary);">更新</span>' : ''}
               </div>
               ${caption ? `<div class="truncate text-[11px]" style="color:var(--rd-muted);">${escHtml(caption)}</div>` : ''}
             </div>
@@ -3719,6 +3770,8 @@
 
       downloadSub: 'books',    // books | chapters | select
       downloadTypeFilter: 'all', // all | novel | manga
+      downloadStatusFilter: 'all', // all | downloading | downloaded
+      downloadSourceFilter: 'all', // all | sourceName
       downloadStorageOpen: false,
       downloadDetailId: 'd1',
       downloadChapterRetried: false,
@@ -3740,9 +3793,28 @@
       nativeChrome: false,     // false = 经典悬浮 (floatingPill) | true = 系统原生 (nativeEdge)
       renderMode: 'quality',   // quality = 效果优先 | performance = 性能优先
       settingsTapBottomScrollTop: true,
+      settingsHideTtsTitleOnLockScreen: false,
+      wideNavigationRail: false,
       settingsSmartGesture: true,
       settingsSmartGestureTap: 'next', // next | toggleControls
       settingsMigrationOriginals: false,
+      devModeUnlocked: false,
+      devVersionTapCount: 0,
+      devShowBounds: false,
+      mangaDirViewMode: 'list', // list | grid
+      mangaDirGrouped: true,
+      mangaDownloadOpen: false,
+      mangaDownloadRange: 'fromCurrent', // current | fromCurrent | all
+      novelDockStyle: 'circles', // pill (客户端现行滑轨) | circles (42vp 圆钮优化)
+      novelShowGrabber: true,
+      contrastEnhancePreview: false,
+      bottomNavVariant: 'slim', // slim (方案A 184×58) | legacy (现行 196×68)
+      bottomNavNativePill: 'native', // native (原生现行透底) | solid (实心青松)
+      systemNavBarMode: 'gesture', // gesture (全面屏手势小白条) | threeKey (三键系统导航栏)
+      novelDirStructure: 'flat', // flat (单层网文) | localTree (本地多层 EPUB)
+      novelDirCollapsed: { v2: true },
+      detailPreviewCollapsed: { v2: true },
+      novelLocalCurId: 'v1-c2-s1',
       settingsRulesTab: 'replace', // replace | toc | sub
       settingsAutoUpdate: true,
       settingsReduceMotion: false,
@@ -3820,9 +3892,16 @@
       state.currentBookId = book.id;
       if (opts.clearActions !== false) state.bookActionsBookId = '';
       restoreReaderCursorForBook(book);
+      if (book.target === 'novel') {
+        state.novelDirStructure = book.src === '本地' ? 'localTree' : 'flat';
+      }
       return book;
     }
     window.selectActiveBook = selectActiveBook;
+
+    function isPhoneGestureNav() {
+      return state.device !== 'tablet' && state.systemNavBarMode !== 'threeKey';
+    }
 
     function getActiveBook(preferredTarget) {
       const list = state.shelfBooks || [];
@@ -4031,7 +4110,7 @@
         </div>
         <div class="grid grid-cols-2 gap-2 flex-1">
           <div class="rounded-lg border p-2 flex flex-col justify-between" style="background:#FAF5EB;border-color:#2C2A27;border-width:2px;">
-            <div class="text-[10px] px-2 py-1 rounded-lg border bg-white text-[#1D1B18]" style="border-color:#2C2A27;">炼制丹药，关键在火候。</div>
+            <div class="text-[11px] px-2 py-1 rounded-lg border bg-white text-[#1D1B18]" style="border-color:#2C2A27;">炼制丹药，关键在火候。</div>
             <div class="self-end text-[18px] font-bold rd-serif text-[#B86B2B] tracking-widest opacity-80">轰——</div>
           </div>
           <div class="rounded-lg border p-2 flex flex-col justify-between" style="background:#F3ECE0;border-color:#2C2A27;border-width:2px;">
@@ -4039,7 +4118,7 @@
               <path d="M25 65 C30 35, 55 12, 85 18 C70 36, 72 52, 88 65 Z" fill="#1F3D31" opacity="0.18" stroke="#1F3D31" stroke-width="1.6"/>
               <circle cx="56" cy="36" r="10" fill="#B86B2B" opacity="0.35"/>
             </svg>
-            <div class="text-[10px] px-2 py-1 rounded-lg border bg-white text-[#1D1B18]" style="border-color:#2C2A27;">差之毫厘，前功尽弃！</div>
+            <div class="text-[11px] px-2 py-1 rounded-lg border bg-white text-[#1D1B18]" style="border-color:#2C2A27;">差之毫厘，前功尽弃！</div>
           </div>
         </div>
         <div class="rounded-lg border p-2.5 h-24 flex items-center justify-between gap-2" style="background:#FFFDF9;border-color:#2C2A27;border-width:2px;">
@@ -4058,7 +4137,7 @@
       const rightPagePanels = `
         <div class="grid grid-cols-2 gap-2 flex-1">
           <div class="rounded-lg border p-2 flex flex-col justify-between" style="background:#F3ECE0;border-color:#2C2A27;border-width:2px;">
-            <div class="text-[10px] px-2 py-1 rounded-lg border bg-white text-[#1D1B18]" style="border-color:#2C2A27;">三色莲台旋转得更快了！</div>
+            <div class="text-[11px] px-2 py-1 rounded-lg border bg-white text-[#1D1B18]" style="border-color:#2C2A27;">三色莲台旋转得更快了！</div>
             <svg viewBox="0 0 110 70" class="w-full h-16">
               <circle cx="55" cy="36" r="22" fill="none" stroke="#1F3D31" stroke-width="1.6" stroke-dasharray="5 3"/>
               <circle cx="55" cy="36" r="11" fill="rgba(184,107,43,0.28)" stroke="#B86B2B" stroke-width="1.6"/>
@@ -4066,7 +4145,7 @@
           </div>
           <div class="rounded-lg border p-2 flex flex-col justify-between" style="background:#FAF5EB;border-color:#2C2A27;border-width:2px;">
             <div class="self-end text-[17px] font-bold rd-serif text-[#1F3D31] tracking-widest">铮——</div>
-            <div class="text-[10px] px-2 py-1 rounded-lg border bg-white text-[#1D1B18]" style="border-color:#2C2A27;">斗气旋涡已经稳固。</div>
+            <div class="text-[11px] px-2 py-1 rounded-lg border bg-white text-[#1D1B18]" style="border-color:#2C2A27;">斗气旋涡已经稳固。</div>
           </div>
         </div>
         <div class="rounded-lg border p-2.5 flex-1 flex flex-col justify-between relative overflow-hidden" style="background:#FFFDF9;border-color:#2C2A27;border-width:2px;">
@@ -4126,14 +4205,14 @@
         id: 'bookshelf',
         group: '主标签页',
         name: '1. 书架主页（全态）',
-        badge: 'Floating Pill · E1 卡片',
-        paradigm: '浮动胶囊顶栏（搜索 / 书架 / 更多）+ 浮动双项底栏（窄屏与宽屏统一居中悬浮）',
+        badge: 'Floating Pill · 184×58 底栏',
+        paradigm: '浮动胶囊顶栏（搜索 / 书架 / 更多）+ 方案A 184×58vp 瘦身浮动双项底栏（底部纸色渐隐 + Edge-to-Edge 避让）',
         changes: [
-          '顶部搜索/更多/视图切换图标统一 1.75px 圆头描边，与底部胶囊同高（48vp）居中对齐。',
+          '底部双项胶囊由 196×68vp 收紧为 184×58vp（p=5vp），宽屏侧栏 Rail 同步瘦身为 72×124vp，底部加纸色渐隐遮罩防止书封杂色穿透；系统原生外观维持现行浅松绿透底，经典态使用实心松绿。',
           '「继续阅读」卡去双层硬框线，改用 E1 极淡暖边 + 4vp 精致封面阴影 + 底部细进度条 + 主色胶囊「阅读」。',
           '「封面 / 列表」切换改为内嵌凹槽滑轨胶囊（深凹轨道 + 内陷阴影/底缘受光 + 抬升滑块投影）；筛选触发按钮带深松绿激活小圆点。',
-          '「更多菜单」文案改主文字色 `text.primary` 并补齐顶部尖角气泡；单书 Sheet 用「统一底部抽屉头」规范。',
-          '多选态采用实心深松绿勾选圆标，底部停靠渐变遮罩操作栏。'
+          '「更多菜单」文案改主文字色 `text.primary` 并补齐顶部尖角气泡；单书 Sheet 与三键/手势系统导航栏安全区自动融合。',
+          '多选态采用实心深松绿勾选圆标，底部停靠渐变遮罩操作栏并避让手势小白条。'
         ]
       },
       {
@@ -4152,48 +4231,48 @@
         id: 'detail',
         group: '发现与浏览',
         name: '3. 书籍详情',
-        badge: 'Floating Pill · 底部操作浮岛',
-        paradigm: '浮动胶囊顶栏 + 书目 Hero + 渐隐遮罩双按钮浮岛',
+        badge: 'Floating Pill · 本地多层预览',
+        paradigm: '浮动胶囊顶栏 + 书目 Hero + 多层目录折叠预览 + Edge-to-Edge 底部操作浮岛',
         changes: [
-          '「换源」按钮去除突兀冷蓝底，统一为 `brand.soft` 浅松绿 Tonal 胶囊。',
-          '章节预览列表提升字色对比度（主文字 `#1D1B18` 替代过浅的灰褐），补全可点击右侧轻箭头。',
-          '底部悬浮操作岛（「继续阅读」Primary +「移除/加入书架」Subtle）下方加 `canvas` 渐隐遮罩，防正文穿底。'
+          '「换源」按钮保持轻量描边胶囊规范，本地书籍隐藏换源并保留原文件分享/保存入口。',
+          '本地 EPUB 书籍的「目录预览」自动呈现按卷可折叠的多层目录（含当前「在读」11px 徽章与父子缩进）；在线书籍保留单层章节预览。',
+          '底部悬浮操作岛（「继续阅读」Primary +「已在/加入书架」Subtle）带 44% 实色托底渐隐遮罩并避让手势小白条。'
         ]
       },
       {
         id: 'directory',
         group: '发现与浏览',
-        name: '4. 独立目录',
-        badge: 'Flat Bar · 合并搜索入口',
-        paradigm: '平铺顶栏（← | 目录 + 总章数）+ 单工具条 + 章节列表',
+        name: '4. 完整目录',
+        badge: 'Flat Bar · 多层树与悬浮底胶囊',
+        paradigm: '浮动顶栏 + 滚动投影单工具条 + 单层/本地多层 EPUB 树 + 悬浮在读/Top/Bottom 胶囊',
         changes: [
-          '合并旧版搜索框与外部重复的放大镜按钮，改为框内集成清除键，释放右侧空间给「定位当前 / 缓存 / 倒序」。',
-          '当前阅读章节采用 `brand.soft` 浅松绿整行底 + 3vp 深松绿左侧指示条 + 「在读」徽章，清晰且不刺眼。',
-          '已缓存章节显示明确绿色对勾状态，未缓存显示轻量化下载图标。'
+          '工具栏接入滚动投影分隔（scrollTop > 4px），排序钮明确标注「⇅ 正序 / ⇅ 倒序」，本地 EPUB 隐藏无效「缓存管理」入口。',
+          '已缓存章节以轻量绿色对勾圆圈图标代替冗余文字，全面统一全屏目录与阅读器目录弹窗的视觉信号。',
+          '支持本地 EPUB 3 级封顶（12vp/级）逐级缩进、垂直引导线、纯卷折叠子章计数、可跳转父章独立折叠箭头及不可达节点；底部悬浮胶囊「定位当前」自动展开所属祖先卷，并针对手势小白条与三键导航完成底距适配。'
         ]
       },
       {
         id: 'novel',
         group: '沉浸阅读器',
-        name: '5. 小说阅读器（330vp 暖瓷浮岛 vs 独立大抽屉）',
-        badge: 'Paper & Pine 2.0 暖瓷浮岛 · 纯净职责分工',
-        paradigm: '底栏 4 枚 42vp 圆钮（翻页/朗读/界面/设置）= 100% 恒定 330vp 控制栏；总控上排 3 键（目录/搜索/替换）= 100% 独立 78% 抽屉；顶栏悬浮胶囊只管书籍与换源',
+        name: '5. 小说阅读器（42vp 圆钮浮岛 + 78% 目录树）',
+        badge: 'Paper & Pine 2.0 · 42vp 圆钮默认',
+        paradigm: '底栏 4 枚 42vp 独立圆钮（默认）+ 保留顶部小横条；总控上排 3 键直出 78% 抽屉；目录弹窗保留标题栏与悬浮底胶囊',
         changes: [
-          '保留暖瓷细描边浮岛几何，并将主色与强调色全面并入单一「墨纸青松 2.0」体系（日间 #1F3D31 深松绿 + #B86B2B 古铜琥珀；夜间自动同步 #7BB094 柔松绿），消除私有的青绿/香槟金割裂。',
-          '实现彻底的三区分离：底部 4 圆钮（翻页 / 朗读 / 界面 / 设置）100% 切换 330vp 等高控制栏（再点一次即回总控）；总控上排（目录 / 搜索 / 替换）100% 直出同款 32vp × 圆钮关闭的 78% 模态抽屉；顶栏采用通透悬浮胶囊（← / 书名·源 / 换源 / ···）。',
-          '「翻页 / 朗读」采用「暖瓷三行条（方案 C1）」：第一行前置完整章节名且空闲态也可直接点 ⏮ / ⏭ 切章切句，配深松绿渐变主圆钮与古铜停读圆点、松绿环滑条，以及显式「更多配置 ›」「音色与更多 ›」全量 78% 抽屉。'
+          '主控岛默认采用「42vp 独立圆钮底栏 + 顶部小横条」，保留「现行滑轨 / 去横条」即时对比；所有非正文细微提示词统一 ≥11px。',
+          '目录弹窗优化：保留「目录与书签」标题行、内凹暖底搜索槽与「正序/倒序」状态胶囊；列表滚动触发固定顶区轻投影；移除「已缓存」冗余文字改用图标；底部去套娃改为单个悬浮胶囊（章节显示章名+进度与 Top/Bottom 纯图标，书签 Tab 等高操作条）。',
+          '全面接通本地多层 EPUB 目录树交互，弹窗列表与当前阅读器章节标题、切章上下章步进及底部手势小白条/三键系统导航栏完整联动。'
         ]
       },
       {
         id: 'manga',
         group: '沉浸阅读器',
-        name: '6. 漫画阅读器（全抽屉）',
+        name: '6. 漫画阅读器（全抽屉 · 悬浮胶囊目录）',
         badge: '与小说完全同源 · 物理弹簧',
-        paradigm: '同款浮动顶栏 + 极简底栏 + 统一 Bottom Sheet（目录 / 方式 / 设置 / 更多 / 章末上拉）',
+        paradigm: '同款浮动顶栏 + 极简底栏 + 统一 Bottom Sheet（含宫格/分卷/悬浮底胶囊目录与安全区避让）',
         changes: [
-          '顶栏几何（左返回 / 居中书名+话号 / 右换源+更多）与小说阅读器 100% 对齐。',
-          '清理 `MangaReadingSurface` 中 39 处硬编码色值（`#111111`、`#666666`）与 900 特粗子集字体差异，全部切到公共字体与 Token。',
-          '统一「章节目录 / 阅读方式 / 漫画设置 / 更多」4 个 Sheet 的拖拽手（36×4vp）、20pt 无衬线标题、32vp 圆形关闭按钮与底栏交互。'
+          '漫画控制岛、沉浸页码与章末「点击进入下一话」全面避让 Edge-to-Edge 手势小白条；底部下载弹层与系统导航栏同色融合。',
+          '章节目录弹窗与小说目录同步对齐：保留「章节目录」标题行、顶区搜索+宫格/列表+「正序/倒序」胶囊、图标化缓存状态与底部悬浮在读/Top/Bottom 胶囊。',
+          '统一「章节目录 / 阅读方式 / 漫画设置 / 更多」Sheet 的拖拽手、标题、关闭钮与三键/手势底部安全区逻辑。'
         ]
       },
       {
@@ -4311,6 +4390,20 @@
       const barBg = isPerf ? 'var(--rd-float-bg)' : 'var(--rd-veil-bg)';
       const frostedBarCls = (Boolean(state.nativeChrome) && !isPerf) ? 'rd-client-frosted-bar' : (isPerf ? '' : 'rd-blur-surface');
       if (overlay) {
+        if (opts.leftAligned) {
+          return `
+            <div class="px-3.5 pt-2.5 pb-1.5 absolute top-0 left-0 right-0 z-20 pointer-events-none">
+              <div class="pointer-events-auto h-[52px] rounded-full px-2.5 flex items-center justify-between border ${frostedBarCls} ${wideCap} ${extraCls}" style="background:${barBg};border-color:var(--rd-veil-border);box-shadow:var(--rd-float-shadow);">
+                <div class="flex items-center shrink-0">${leftHtml}</div>
+                <div class="flex-1 min-w-0 px-2">
+                  <div class="text-[15.5px] font-bold truncate" style="color:var(--rd-ink);">${title}</div>
+                  ${subline ? `<div class="text-[11px] truncate" style="color:var(--rd-muted);">${subline}</div>` : ''}
+                </div>
+                <div class="flex items-center gap-1 shrink-0">${rightHtml}</div>
+              </div>
+            </div>
+          `;
+        }
         return `
           <div class="px-3.5 pt-2.5 pb-1.5 absolute top-0 left-0 right-0 z-20 pointer-events-none">
             <div class="pointer-events-auto h-[52px] rounded-full px-2.5 flex items-center justify-between border ${frostedBarCls} ${wideCap} ${extraCls}" style="background:${barBg};border-color:var(--rd-veil-border);box-shadow:var(--rd-float-shadow);">
@@ -4338,6 +4431,10 @@
       `;
     }
 
+    function isWideRailActive() {
+      return state.device === 'tablet' && Boolean(state.wideNavigationRail);
+    }
+
     function renderBottomNav(activeKey) {
       const tabs = [
         { key: 'bookshelf', label: '书架', ico: 'shelf', target: 'bookshelf' },
@@ -4346,18 +4443,76 @@
       const pillAnimCls = state.tabAnimDir === 'right'
         ? 'anim-nav-pill-right'
         : (state.tabAnimDir === 'left' ? 'anim-nav-pill-left' : (state.tabAnimDir === 'reduced' ? 'anim-page-reduced' : ''));
-      const pillPosCls = activeKey === 'settings' ? 'right-2' : 'left-2';
       const isNativeFrosted = Boolean(state.nativeChrome) && state.renderMode !== 'performance';
       const isNight = state.theme === 'night';
+      const isSlim = state.bottomNavVariant !== 'legacy';
+      const isGestureNav = isPhoneGestureNav();
+      const useNativeTintedPill = isNativeFrosted && state.bottomNavNativePill !== 'solid';
       const barCls = isNativeFrosted ? 'rd-client-frosted-bar' : '';
-      const pillFill = isNativeFrosted
+      const pillFill = useNativeTintedPill
         ? (isNight ? 'rgba(123, 176, 148, 0.22)' : 'rgba(31, 61, 49, 0.15)')
         : 'var(--rd-primary)';
-      const activeColor = isNativeFrosted ? 'var(--rd-primary)' : 'var(--rd-on-primary)';
+      const pillBorder = '';
+      const activeColor = useNativeTintedPill ? 'var(--rd-primary)' : 'var(--rd-on-primary)';
+
+      if (isWideRailActive()) {
+        if (isSlim) {
+          const railPosCls = activeKey === 'settings' ? 'bottom-[5px]' : 'top-[5px]';
+          return `
+            <div class="absolute left-3.5 top-1/2 -translate-y-1/2 z-20 pointer-events-none flex flex-col items-center gap-2.5">
+              <div class="pointer-events-auto w-[72px] p-[5px] rounded-[26px] border box-border flex flex-col gap-1 relative overflow-hidden ${barCls}" style="background:var(--rd-float-bg);border-color:var(--rd-float-border);box-shadow:var(--rd-float-shadow);height:124px;">
+                <div class="absolute left-[5px] right-[5px] ${railPosCls} h-[54px] rounded-full pointer-events-none" style="background:${pillFill};${pillBorder}"></div>
+                ${tabs.map(t => {
+                  const act = t.key === activeKey;
+                  return `<button type="button" onclick="setMainTab('${t.target}')" class="relative z-10 w-full h-[54px] rounded-full flex flex-col items-center justify-center gap-0.5 text-[10.5px] leading-none ${act ? 'font-semibold' : 'font-medium'} rd-pressable transition-colors" style="color:${act ? activeColor : 'var(--rd-muted)'};">
+                    ${icon(t.ico, 19, 'currentColor', act && useNativeTintedPill ? 2.0 : 1.8)}
+                    <span>${t.label}</span>
+                  </button>`;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }
+        const railPosCls = activeKey === 'settings' ? 'bottom-2' : 'top-2';
+        return `
+          <div class="absolute left-3.5 top-1/2 -translate-y-1/2 z-20 pointer-events-none flex flex-col items-center gap-2.5">
+            <div class="pointer-events-auto w-[82px] p-2 rounded-[28px] border box-border flex flex-col gap-1.5 relative overflow-hidden ${barCls}" style="background:var(--rd-float-bg);border-color:var(--rd-float-border);box-shadow:var(--rd-float-shadow);height:138px;">
+              <div class="absolute left-2 right-2 ${railPosCls} h-[58px] rounded-full pointer-events-none" style="background:${pillFill};${pillBorder}"></div>
+              ${tabs.map(t => {
+                const act = t.key === activeKey;
+                return `<button type="button" onclick="setMainTab('${t.target}')" class="relative z-10 w-full h-[58px] rounded-full flex flex-col items-center justify-center gap-1 text-[11px] leading-none font-bold rd-pressable transition-colors" style="color:${act ? activeColor : 'var(--rd-muted)'};">
+                  ${icon(t.ico, 20, 'currentColor', 1.8)}
+                  <span>${t.label}</span>
+                </button>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (isSlim) {
+        const pillPosCls = activeKey === 'settings' ? 'right-[5px]' : 'left-[5px]';
+        return `
+          <div class="absolute bottom-0 left-0 right-0 pt-5 ${isGestureNav ? 'pb-6' : 'pb-3.5'} flex justify-center z-20 pointer-events-none" style="background:linear-gradient(to top, var(--rd-canvas) 0%, var(--rd-canvas) 44%, transparent 100%);">
+            <div class="pointer-events-auto h-[58px] p-[5px] rounded-full border box-border flex items-center gap-1 relative overflow-hidden ${barCls}" style="background:var(--rd-float-bg);border-color:var(--rd-float-border);box-shadow:var(--rd-float-shadow);width:184px;">
+              <div class="absolute top-[5px] bottom-[5px] ${pillPosCls} w-[calc(50%-7px)] rounded-full pointer-events-none ${pillAnimCls}" style="background:${pillFill};${pillBorder}"></div>
+              ${tabs.map(t => {
+                const act = t.key === activeKey;
+                return `<button type="button" onclick="setMainTab('${t.target}')" class="relative z-10 flex-1 h-full rounded-full flex flex-col items-center justify-center gap-0.5 text-[11px] leading-none ${act ? 'font-semibold' : 'font-medium'} rd-pressable transition-colors" style="color:${act ? activeColor : 'var(--rd-muted)'};">
+                  ${icon(t.ico, 20, 'currentColor', act && useNativeTintedPill ? 2.0 : 1.8)}
+                  <span>${t.label}</span>
+                </button>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      const pillPosCls = activeKey === 'settings' ? 'right-2' : 'left-2';
       return `
-        <div class="absolute bottom-3.5 left-0 right-0 flex justify-center z-20 pointer-events-none">
+        <div class="absolute ${isGestureNav ? 'bottom-6' : 'bottom-3.5'} left-0 right-0 flex justify-center z-20 pointer-events-none">
           <div class="pointer-events-auto h-[68px] p-2 rounded-full border box-border flex items-center gap-1.5 relative overflow-hidden ${barCls}" style="background:var(--rd-float-bg);border-color:var(--rd-float-border);box-shadow:var(--rd-float-shadow);width:196px;">
-            <div class="absolute top-2 bottom-2 ${pillPosCls} w-[calc(50%-11px)] rounded-full pointer-events-none ${pillAnimCls}" style="background:${pillFill};"></div>
+            <div class="absolute top-2 bottom-2 ${pillPosCls} w-[calc(50%-11px)] rounded-full pointer-events-none ${pillAnimCls}" style="background:${pillFill};${pillBorder}"></div>
             ${tabs.map(t => {
               const act = t.key === activeKey;
               return `<button type="button" onclick="setMainTab('${t.target}')" class="relative z-10 flex-1 h-full rounded-full flex flex-col items-center justify-center gap-1 text-[11.5px] leading-none font-medium rd-pressable transition-colors" style="color:${act ? activeColor : 'var(--rd-muted)'};">
@@ -4437,7 +4592,7 @@
             <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background:var(--rd-sunken);color:var(--rd-muted);">${icon('search', 18)}</div>
             <div class="text-[14px] font-medium" style="color:var(--rd-ink);">未找到匹配的书籍</div>
             <div class="text-[12px]" style="color:var(--rd-subtle);">试试更换搜索词或放宽筛选条件</div>
-            <button type="button" onclick="${resetFn}" class="h-8 px-4 rounded-full text-[12px] font-medium mt-1 rd-pressable" style="background:var(--rd-primary-soft);color:var(--rd-primary);">查看全部结果</button>
+            <button type="button" onclick="${resetFn}" class="h-9 px-4 rounded-full text-[13px] font-medium mt-1 rd-pressable" style="background:var(--rd-primary-soft);color:var(--rd-primary);">查看全部结果</button>
           </div>
         ` : `
           <div class="${state.device === 'tablet' ? 'grid grid-cols-2 gap-2.5' : 'space-y-2.5'}">
@@ -4455,7 +4610,7 @@
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center justify-between gap-2">
                     <div class="text-[15px] font-semibold truncate" style="color:var(--rd-ink);">${r.title}</div>
-                    ${isInShelf ? `<span class="px-2 py-0.5 rounded-[6px] text-[10px] font-medium shrink-0" style="background:var(--rd-primary-soft);color:var(--rd-primary);">已在书架</span>` : ''}
+                    ${isInShelf ? `<span class="px-2 py-0.5 rounded-[6px] text-[11px] font-medium shrink-0" style="background:var(--rd-primary-soft);color:var(--rd-primary);">已在书架</span>` : ''}
                   </div>
                   <div class="text-[12px] mt-0.5" style="color:var(--rd-muted);">${r.author}</div>
                   <div class="text-[12px] mt-1 truncate" style="color:var(--rd-subtle);">${r.intro}</div>
@@ -4464,9 +4619,9 @@
                     <span class="flex items-center gap-1">${icon('users', 12)} ${r.fans}</span>
                   </div>
                   <div class="flex items-center gap-1.5 mt-2 flex-wrap">
-                    <span class="px-1.5 py-0.5 rounded-[5px] text-[10px]" style="background:var(--rd-sunken);color:var(--rd-muted);">${r.type}</span>
-                    <span class="px-1.5 py-0.5 rounded-[5px] text-[10px]" style="background:var(--rd-sunken);color:var(--rd-muted);">${r.src}</span>
-                    <span class="px-1.5 py-0.5 rounded-[5px] text-[10px]" style="background:var(--rd-sunken);color:var(--rd-muted);">${r.count}</span>
+                    <span class="px-1.5 py-0.5 rounded-[6px] text-[11px]" style="background:var(--rd-sunken);color:var(--rd-muted);">${r.type}</span>
+                    <span class="px-1.5 py-0.5 rounded-[6px] text-[11px]" style="background:var(--rd-sunken);color:var(--rd-muted);">${r.src}</span>
+                    <span class="px-1.5 py-0.5 rounded-[6px] text-[11px]" style="background:var(--rd-sunken);color:var(--rd-muted);">${r.count}</span>
                   </div>
                 </div>
               </div>
@@ -4690,8 +4845,8 @@
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-1.5">
                 <span class="text-[15px] font-semibold truncate" style="color:var(--rd-ink);">${b.displayTitle}</span>
-                <span class="px-1.5 py-0.5 rounded-[5px] text-[10px] font-medium shrink-0" style="background:var(--rd-sunken);color:var(--rd-muted);">${b.type}</span>
-                <span class="px-1.5 py-0.5 rounded-[5px] text-[10px] font-medium shrink-0" style="background:var(--rd-primary-soft);color:var(--rd-primary);">${b.src}</span>
+                <span class="px-1.5 py-0.5 rounded-[5px] text-[11px] font-medium shrink-0" style="background:var(--rd-sunken);color:var(--rd-muted);">${b.type}</span>
+                <span class="px-1.5 py-0.5 rounded-[5px] text-[11px] font-medium shrink-0" style="background:var(--rd-primary-soft);color:var(--rd-primary);">${b.src}</span>
               </div>
               <div class="text-[11.5px] mt-0.5 truncate" style="color:var(--rd-subtle);">${b.displayAuthor}</div>
               <div class="flex items-center justify-between gap-2 mt-1">
@@ -4732,6 +4887,7 @@
           { ico: 'upload', label: '本地导入', act: "state.shelfOverlay='none';openModal('localImport','bookshelf')" },
           { ico: 'refresh', label: '检查更新', act: "state.shelfOverlay='none';showAppToast('已检查更新：书架藏书均为最新')" },
           { ico: 'download', label: '下载管理', act: "state.shelfOverlay='none';setScreen('downloads')" },
+          { ico: 'folder', label: '书架数据管理', act: "state.shelfOverlay='shelfManagement';render()" },
           { ico: 'settings', label: '书架设置', act: "state.shelfOverlay='none';setScreen('settings',{settingsSub:'shelf'})" },
         ];
         overlay = `
@@ -4766,7 +4922,7 @@
         ];
         overlay = `
           <div onclick="setShelfOverlay('none')" class="absolute inset-0 z-30 rd-modal-scrim flex ${isTablet?'items-center justify-center p-5':'items-end justify-center'}" style="background:var(--rd-scrim);">
-            <div onclick="event.stopPropagation()" class="${isTablet?'w-[380px] rounded-[22px] p-5 border':'w-full rounded-t-[24px] p-4 pb-6 border-t'} rd-client-frosted-sheet ${sheetAnimCls}" style="background:var(--rd-elevated);border-color:var(--rd-line);box-shadow:var(--rd-e3-shadow);">
+            <div onclick="event.stopPropagation()" class="${isTablet?'w-[380px] rounded-[22px] p-5 border':`w-full rounded-t-[24px] p-4 ${isPhoneGestureNav()?'pb-7':'pb-6'} border-t`} rd-client-frosted-sheet ${sheetAnimCls}" style="background:var(--rd-elevated);border-color:var(--rd-line);box-shadow:var(--rd-e3-shadow);">
               ${!isTablet ? `<div class="w-9 h-1 rounded-full mx-auto mb-3" style="background:var(--rd-line-strong);"></div>` : ''}
               <div class="flex items-center justify-between mb-3">
                 <div class="text-[18px] font-semibold truncate pr-2" style="color:var(--rd-ink);">${actionBook.displayTitle}</div>
@@ -4786,7 +4942,7 @@
       }
 
       const multiBottom = isMulti ? `
-        <div class="absolute bottom-0 left-0 right-0 p-3 pt-6 z-20 pointer-events-none" style="background:linear-gradient(to top, var(--rd-canvas) 68%, transparent);">
+        <div class="absolute bottom-0 left-0 right-0 px-3 pt-6 ${isPhoneGestureNav() ? 'pb-[26px]' : 'pb-3'} z-20 pointer-events-none" style="background:linear-gradient(to top, var(--rd-canvas) 0%, var(--rd-canvas) ${isPhoneGestureNav() ? '44%' : '34%'}, transparent 100%);">
           <div class="pointer-events-auto ${state.device==='tablet'?'max-w-[280px] mx-auto rounded-full':'rounded-[18px]'} border p-2 flex items-center justify-around rd-client-frosted-bar" style="background:var(--rd-float-bg);border-color:var(--rd-float-border);box-shadow:var(--rd-float-shadow);">
             <button type="button" onclick="if(${selectedCount}>0){openModal('groupEdit','bookshelf');}else{showAppToast('请先选择书籍');}" class="flex flex-col items-center gap-0.5 px-4 py-1 text-[11px] font-medium rd-pressable" style="color:var(--rd-ink);opacity:${selectedCount>0?1:0.5};">
               ${icon('folder', 18)}<span>分组</span>
@@ -4798,8 +4954,61 @@
         </div>
       ` : '';
 
-      const padSide = state.device === 'tablet' ? 'px-5' : 'px-4';
-      const padVert = isMulti ? 'pt-[72px] pb-24' : 'pt-[72px] pb-28';
+      if (state.shelfOverlay === 'shelfManagement') {
+        const allBooks = state.shelfBooks || [];
+        const groups = Array.from(new Set(allBooks.map(b => b.group || '默认分组')));
+        return `
+          <div class="flex-1 flex flex-col overflow-hidden relative" style="background:var(--rd-canvas);">
+            ${renderFloatingTopBar(
+              `<button type="button" onclick="state.shelfOverlay='none';render()" aria-label="返回" class="w-9 h-9 rounded-full flex items-center justify-center rd-pressable" style="color:var(--rd-ink);">${icon('arrowLeft', 19)}</button>`,
+              '书架数据管理',
+              `<button type="button" onclick="showAppToast('已刷新书架数据统计')" class="h-8 px-3 rounded-full text-[12px] font-medium rd-pressable" style="background:var(--rd-primary-soft);color:var(--rd-primary);">刷新</button>`,
+              '',
+              true,
+              '',
+              { centered: true }
+            )}
+            <div class="flex-1 overflow-y-auto rd-scroll ${state.device === 'tablet' ? 'px-5' : 'px-4'} pt-[72px] pb-6 space-y-4">
+              <div class="p-3.5 rounded-[14px] border space-y-1.5" style="background:var(--rd-surface);border-color:var(--rd-line);box-shadow:var(--rd-e1-shadow);">
+                <div class="text-[13.5px] font-semibold rd-num" style="color:var(--rd-ink);">书架 ${allBooks.length} 本 · 分组 ${groups.length} 个 · 阅读记录 ${allBooks.length} 条</div>
+                <div class="text-[12px] rd-num" style="color:var(--rd-muted);">累计 18 小时 42 分 · 最近 今天 09:38</div>
+              </div>
+              <div>
+                <div class="text-[12px] font-medium mb-1.5 px-1" style="color:var(--rd-muted);">分组管理</div>
+                <div class="rounded-[14px] border overflow-hidden" style="background:var(--rd-surface);border-color:var(--rd-line);">
+                  ${groups.map((g, idx) => `
+                    <div class="px-3.5 min-h-[52px] py-2 flex items-center justify-between gap-2" style="${idx > 0 ? 'border-top:1px solid var(--rd-line);' : ''}">
+                      <div class="min-w-0">
+                        <div class="text-[14.5px] font-medium truncate" style="color:var(--rd-ink);">${escHtml(g)}</div>
+                        <div class="text-[12px] rd-num" style="color:var(--rd-muted);">顺序 ${idx + 1} · 显示中</div>
+                      </div>
+                      <button type="button" onclick="showAppToast('分组「${escHtml(g)}」已置顶显示')" class="h-8 px-3 rounded-full text-[12px] font-medium rd-pressable" style="background:var(--rd-primary-soft);color:var(--rd-primary);">编辑</button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+              <div>
+                <div class="text-[12px] font-medium mb-1.5 px-1" style="color:var(--rd-muted);">最近阅读记录</div>
+                <div class="rounded-[14px] border overflow-hidden" style="background:var(--rd-surface);border-color:var(--rd-line);">
+                  ${allBooks.slice(0, 4).map((b, idx) => `
+                    <div class="px-3.5 min-h-[52px] py-2 flex items-center justify-between gap-2" style="${idx > 0 ? 'border-top:1px solid var(--rd-line);' : ''}">
+                      <div class="min-w-0">
+                        <div class="text-[14px] font-medium truncate" style="color:var(--rd-ink);">${escHtml(b.title)}</div>
+                        <div class="text-[12px] rd-num truncate" style="color:var(--rd-muted);">${escHtml(b.ch)} · 进度 ${b.pct}%</div>
+                      </div>
+                      <button type="button" onclick="state.shelfOverlay='none';openBookFromShelf('${b.id}','${b.target}')" class="h-8 px-3 rounded-full text-[12px] font-medium shrink-0 rd-pressable" style="background:var(--rd-sunken);color:var(--rd-ink);">继续</button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const railPad = isWideRailActive() ? 'pl-[104px] pr-5' : (state.device === 'tablet' ? 'px-5' : 'px-4');
+      const padSide = railPad;
+      const padVert = isMulti ? 'pt-[72px] pb-24' : (isWideRailActive() ? 'pt-[72px] pb-8' : 'pt-[72px] pb-28');
 
       return `
         <div class="flex-1 flex overflow-hidden relative">
@@ -4953,9 +5162,10 @@
         ? `${baseSrcName} · 本地文件`
         : `${baseSrcName}（${latencyTag}）`;
       const latestLabel = isEdge && book.edgeLatest ? book.edgeLatest : (book.displayLatest || (isManga ? '第 632 话 萧炎归来' : '第一千六百六十三章 结束，也是开始'));
+      const novelTitles = getNovelTitlesForBook(book);
       const allChs = isManga
         ? MANGA_CHAPTERS.map((t, idx) => ({ idx, label: `第 ${t}` }))
-        : NOVEL_DIR_TITLES.map((t, idx) => ({ idx, label: t }));
+        : novelTitles.map((t, idx) => ({ idx, label: t }));
       const rawCurIdx = isManga
         ? Math.max(0, Math.min(allChs.length - 1, state.mangaChapterIdx))
         : Math.max(0, Math.min(allChs.length - 1, state.novelChapterIdx));
@@ -4967,10 +5177,10 @@
         <div class="p-3 rounded-[14px] border space-y-2" style="background:var(--rd-surface);border-color:var(--rd-line);">
           <div class="flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <div class="text-[11px]" style="color:var(--rd-subtle);">当前书源</div>
+              <div class="text-[12px]" style="color:var(--rd-muted);">${book.src === '本地' ? '书籍来源' : '当前书源'}</div>
               <div class="text-[13px] font-medium truncate" style="color:var(--rd-ink);">${sourceLabel}</div>
             </div>
-            <button type="button" onclick="openSourceSwitch('detail')" class="h-8 pl-2 pr-2.5 rounded-full border text-[12px] leading-none font-medium shrink-0 inline-flex items-center justify-center gap-[3px] whitespace-nowrap rd-pressable" style="background:var(--rd-canvas);border-color:var(--rd-line);color:var(--rd-ink);">${icon('swap', 15, 'currentColor', 1.65)}<span class="leading-none">换源</span></button>
+            ${book.src !== '本地' ? `<button type="button" onclick="openSourceSwitch('detail')" class="h-8 pl-2.5 pr-3 rounded-full border text-[12px] leading-none font-medium shrink-0 inline-flex items-center justify-center gap-[3px] whitespace-nowrap rd-pressable" style="background:var(--rd-canvas);border-color:var(--rd-line);color:var(--rd-ink);">${icon('swap', 15, 'currentColor', 1.65)}<span class="leading-none">换源</span></button>` : ''}
           </div>
           <div class="pt-2 border-t text-[12px] truncate" style="border-color:var(--rd-line);color:var(--rd-muted);">
             最新：<span style="color:var(--rd-ink);">${latestLabel}</span>
@@ -5015,7 +5225,7 @@
       ];
       const detailMorePopover = state.detailMoreOpen ? `
         <div onclick="toggleDetailMore(false)" class="absolute inset-0 z-30 rd-modal-scrim flex items-end justify-center" style="background:var(--rd-scrim);">
-          <div onclick="event.stopPropagation()" class="${state.device==='tablet'?'w-[420px]':'w-full'} rounded-t-[24px] p-4 pb-6 border-t rd-client-frosted-sheet ${detailSheetAnimCls}" style="background:var(--rd-elevated);border-color:var(--rd-line);box-shadow:var(--rd-e3-shadow);">
+          <div onclick="event.stopPropagation()" class="${state.device==='tablet'?'w-[420px]':'w-full'} rounded-t-[24px] p-4 ${state.device!=='tablet' && isPhoneGestureNav() ? 'pb-7' : 'pb-6'} border-t rd-client-frosted-sheet ${detailSheetAnimCls}" style="background:var(--rd-elevated);border-color:var(--rd-line);box-shadow:var(--rd-e3-shadow);">
             <div class="w-9 h-1 rounded-full mx-auto mb-3" style="background:var(--rd-line-strong);"></div>
             <div class="flex items-center justify-between mb-3">
               <div class="text-[18px] font-semibold" style="color:var(--rd-ink);">更多</div>
@@ -5035,6 +5245,83 @@
         </div>
       ` : '';
 
+      const isLocalDetailPreview = !isManga && (book.src === '本地' || isNovelLocalTreeMode());
+      const localDetailMeta = isLocalDetailPreview ? getActiveLocalTocMeta() : null;
+      const renderDetailCatalogSection = (isTabletLayout) => {
+        const countLabel = isLocalDetailPreview ? `本地 EPUB · 共 ${localDetailMeta.total} 节` : (isManga ? '632 话' : '1663 章');
+        if (isLocalDetailPreview) {
+          const dpCollapsed = state.detailPreviewCollapsed || {};
+          const previewIds = ['v1', 'v1-c1', 'v1-c2-s1', 'v1-c2-s2-1', 'v2', 'v2-c1', 'v2-c2'];
+          const previewNodes = previewIds
+            .map(id => LOCAL_EPUB_TOC_NODES.find(n => n.id === id))
+            .filter(Boolean)
+            .filter(n => !n.parentId || n.parentId === 'v1' || n.parentId === 'v1-c2' || n.parentId === 'v1-c2-s2'
+              ? !(n.id.startsWith('v1-') && dpCollapsed.v1)
+              : !(n.id.startsWith('v2-') && dpCollapsed.v2));
+          const listMarkup = previewNodes.map((n, posIdx) => {
+            if (n.kind === 'group') {
+              const isCol = Boolean(dpCollapsed[n.id]);
+              const desc = getLocalTocReadableDescendantCount(n.id);
+              return `
+                <button type="button" onclick="toggleDetailPreviewGroup('${n.id}')" class="w-full min-h-[42px] px-3 py-2 flex items-center justify-between gap-2 text-left rd-pressable" style="${posIdx > 0 ? 'border-top:0.5px solid var(--rd-line);' : ''}background:var(--rd-sunken);color:var(--rd-ink);">
+                  <span class="text-[13px] font-semibold truncate">${n.title}</span>
+                  <span class="flex items-center gap-1.5 shrink-0">
+                    ${isCol && desc > 0 ? `<span class="text-[11px] rd-num" style="color:var(--rd-muted);">${desc}</span>` : ''}
+                    <span class="inline-flex transition-transform duration-150" style="color:var(--rd-muted);transform:rotate(${isCol ? 0 : 90}deg);">${icon('chevronRight', 15)}</span>
+                  </span>
+                </button>
+              `;
+            }
+            const isCur = n.id === state.novelLocalCurId;
+            const indentPx = Math.min(2, Math.max(0, n.level - 2)) * 12;
+            return `
+              <button type="button" onclick="selectFullDirLocalNode('${n.id}')" class="w-full min-h-[44px] px-3 py-2 flex items-center justify-between gap-2 text-left relative rd-pressable" style="${posIdx > 0 ? 'border-top:0.5px solid var(--rd-line);' : ''}background:${isCur ? 'var(--rd-primary-soft)' : 'transparent'};color:${isCur ? 'var(--rd-primary)' : (n.level >= 3 ? 'var(--rd-muted)' : 'var(--rd-ink)')};font-weight:${isCur ? 600 : 400};">
+                ${isCur ? `<div class="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full" style="background:var(--rd-primary);"></div>` : ''}
+                <span class="${n.level >= 3 ? 'text-[12.5px]' : 'text-[13px]'} truncate" style="padding-left:${indentPx + (isCur ? 4 : 0)}px;">${n.title}</span>
+                ${isCur ? `<span class="text-[11px] px-1.5 py-0.5 rounded-[5px] shrink-0" style="background:var(--rd-primary);color:var(--rd-on-primary);">在读</span>` : `<span style="color:var(--rd-subtle);">${icon('chevronRight', 14)}</span>`}
+              </button>
+            `;
+          }).join('');
+          return `
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <div>
+                  <span class="text-[15px] font-semibold" style="color:var(--rd-ink);">目录预览</span>
+                  <span class="text-[12px] rd-num ml-1.5" style="color:var(--rd-muted);">${countLabel}</span>
+                </div>
+                <button type="button" onclick="setScreen('directory')" class="h-7 px-3 rounded-full text-[12px] font-medium flex items-center gap-1 rd-pressable" style="background:var(--rd-primary-soft);color:var(--rd-primary);">
+                  ${icon('toc', 13)}<span>完整目录</span>
+                </button>
+              </div>
+              <div class="rounded-[14px] border overflow-hidden" style="background:var(--rd-surface);border-color:var(--rd-line);">
+                ${listMarkup}
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <div>
+                <span class="text-[15px] font-semibold" style="color:var(--rd-ink);">目录预览</span>
+                <span class="text-[12px] rd-num ml-1.5" style="color:var(--rd-muted);">${countLabel}</span>
+              </div>
+              <button type="button" onclick="setScreen('directory')" class="h-7 px-3 rounded-full text-[12px] font-medium flex items-center gap-1 rd-pressable" style="background:var(--rd-primary-soft);color:var(--rd-primary);">
+                ${icon('toc', 13)}<span>完整目录</span>
+              </button>
+            </div>
+            ${isTabletLayout ? `
+              <div class="grid grid-cols-2 gap-2">
+                ${chs.map((c, idx) => renderPreviewBtn(c, idx, true)).join('')}
+              </div>
+            ` : `
+              <div class="rounded-[14px] border overflow-hidden" style="background:var(--rd-surface);border-color:var(--rd-line);">
+                ${chs.map((c, idx) => renderPreviewBtn(c, idx, false)).join('')}
+              </div>
+            `}
+          </div>
+        `;
+      };
       const renderPreviewBtn = (chObj, posIdx, isTabletGrid) => {
         const isCur = chObj.idx === rawCurIdx;
         const chClick = isManga
@@ -5044,14 +5331,14 @@
           return `
             <button type="button" onclick="${chClick}" class="px-3 h-10 rounded-[12px] border flex items-center justify-between text-[12.5px] text-left rd-pressable" style="border-color:${isCur?'var(--rd-primary-border)':'var(--rd-line)'};color:${isCur?'var(--rd-primary)':'var(--rd-ink)'};font-weight:${isCur?600:400};background:${isCur?'var(--rd-primary-soft)':'var(--rd-surface)'};">
               <span class="truncate">${chObj.label}</span>
-              ${isCur ? `<span class="text-[10px] px-1.5 py-0.5 rounded-[5px] shrink-0" style="background:var(--rd-primary);color:var(--rd-on-primary);">在读</span>` : `<span style="color:var(--rd-subtle);">${icon('chevronRight', 13)}</span>`}
+              ${isCur ? `<span class="text-[11px] px-1.5 py-0.5 rounded-[5px] shrink-0" style="background:var(--rd-primary);color:var(--rd-on-primary);">在读</span>` : `<span style="color:var(--rd-subtle);">${icon('chevronRight', 13)}</span>`}
             </button>
           `;
         }
         return `
           <button type="button" onclick="${chClick}" class="w-full px-3.5 h-11 flex items-center justify-between text-[13px] text-left rd-pressable" style="${posIdx>0?'border-top:1px solid var(--rd-line);':''}color:${isCur?'var(--rd-primary)':'var(--rd-ink)'};font-weight:${isCur?600:400};background:${isCur?'var(--rd-primary-soft)':'transparent'};">
             <span class="truncate">${chObj.label}</span>
-            ${isCur ? `<span class="text-[10px] px-1.5 py-0.5 rounded-[5px]" style="background:var(--rd-primary);color:var(--rd-on-primary);">在读</span>` : `<span style="color:var(--rd-subtle);">${icon('chevronRight', 14)}</span>`}
+            ${isCur ? `<span class="text-[11px] px-1.5 py-0.5 rounded-[5px]" style="background:var(--rd-primary);color:var(--rd-on-primary);">在读</span>` : `<span style="color:var(--rd-subtle);">${icon('chevronRight', 14)}</span>`}
           </button>
         `;
       };
@@ -5070,8 +5357,8 @@
                   <div class="text-[18px] font-semibold leading-tight mt-3 line-clamp-2 w-full" style="color:var(--rd-ink);">${bookTitle}</div>
                   <div class="text-[12px] mt-1 truncate w-full" style="color:var(--rd-muted);">${bookMeta}</div>
                   <div class="flex items-center justify-center gap-1.5 mt-2">
-                    <span class="px-2 py-0.5 rounded-[6px] text-[10.5px] font-medium" style="background:var(--rd-sunken);color:var(--rd-muted);">${book.type}</span>
-                    <span class="px-2 py-0.5 rounded-[6px] text-[10.5px] font-medium" style="background:var(--rd-primary-soft);color:var(--rd-primary);">${book.src === '本地' ? '本地藏书' : '连载中'}</span>
+                    <span class="px-2 py-0.5 rounded-[6px] text-[11.5px] font-medium" style="background:var(--rd-sunken);color:var(--rd-muted);">${book.type}</span>
+                    <span class="px-2 py-0.5 rounded-[6px] text-[11.5px] font-medium" style="background:var(--rd-primary-soft);color:var(--rd-primary);">${book.src === '本地' ? '本地藏书' : '连载中'}</span>
                   </div>
                 </div>
                 <div class="space-y-2 pt-3 border-t" style="border-color:var(--rd-line);">
@@ -5084,20 +5371,7 @@
               <div class="flex-1 min-w-0 overflow-y-auto rd-scroll space-y-4 pr-1">
                 ${sourceCardHtml}
                 ${introHtml}
-                <div>
-                  <div class="flex items-center justify-between mb-2">
-                    <div>
-                      <span class="text-[15px] font-semibold" style="color:var(--rd-ink);">目录预览</span>
-                      <span class="text-[12px] rd-num ml-1.5" style="color:var(--rd-muted);">${isManga ? '632 话' : '1663 章'}</span>
-                    </div>
-                    <button type="button" onclick="setScreen('directory')" class="h-7 px-3 rounded-full text-[12px] font-medium flex items-center gap-1 rd-pressable" style="background:var(--rd-primary-soft);color:var(--rd-primary);">
-                      ${icon('toc', 13)}<span>完整目录</span>
-                    </button>
-                  </div>
-                  <div class="grid grid-cols-2 gap-2">
-                    ${chs.map((c, idx) => renderPreviewBtn(c, idx, true)).join('')}
-                  </div>
-                </div>
+                ${renderDetailCatalogSection(true)}
               </div>
             </div>
             ${detailMorePopover}
@@ -5108,7 +5382,7 @@
       return `
         <div class="flex-1 flex flex-col overflow-hidden relative">
           ${topBarHtml}
-          <div class="flex-1 overflow-y-auto rd-scroll px-4 pt-[72px] pb-24 space-y-4">
+          <div class="flex-1 overflow-y-auto rd-scroll px-4 pt-[72px] ${isPhoneGestureNav() ? 'pb-[112px]' : 'pb-24'} space-y-4">
             <!-- Hero -->
             <div class="flex gap-4 pt-2">
               <div class="w-[86px] h-[118px] rounded-[8px] overflow-hidden shrink-0" style="box-shadow:var(--rd-cover-shadow);">
@@ -5128,25 +5402,12 @@
             ${introHtml}
 
             <!-- Catalog Preview -->
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <div>
-                  <span class="text-[15px] font-semibold" style="color:var(--rd-ink);">目录预览</span>
-                  <span class="text-[12px] rd-num ml-1.5" style="color:var(--rd-muted);">${isManga ? '632 话' : '1663 章'}</span>
-                </div>
-                <button type="button" onclick="setScreen('directory')" class="h-7 px-3 rounded-full text-[12px] font-medium flex items-center gap-1 rd-pressable" style="background:var(--rd-primary-soft);color:var(--rd-primary);">
-                  ${icon('toc', 13)}<span>完整目录</span>
-                </button>
-              </div>
-              <div class="rounded-[14px] border overflow-hidden" style="background:var(--rd-surface);border-color:var(--rd-line);">
-                ${chs.map((c, idx) => renderPreviewBtn(c, idx, false)).join('')}
-              </div>
-            </div>
+            ${renderDetailCatalogSection(false)}
           </div>
 
           <!-- Floating Action Island with gradient veil -->
-          <div class="absolute bottom-0 left-0 right-0 p-3.5 pt-8 z-20" style="background:linear-gradient(to top, var(--rd-canvas) 68%, transparent);">
-            <div class="p-1.5 rounded-full border flex items-center gap-2" style="background:var(--rd-float-bg);border-color:var(--rd-float-border);box-shadow:var(--rd-float-shadow);">
+          <div class="absolute bottom-0 left-0 right-0 px-3.5 pt-8 ${isPhoneGestureNav() ? 'pb-[26px]' : 'pb-3.5'} z-20 pointer-events-none" style="background:linear-gradient(to top, var(--rd-canvas) 0%, var(--rd-canvas) ${isPhoneGestureNav() ? '44%' : '34%'}, transparent 100%);">
+            <div class="pointer-events-auto p-1.5 rounded-full border flex items-center gap-2" style="background:var(--rd-float-bg);border-color:var(--rd-float-border);box-shadow:var(--rd-float-shadow);">
               <button type="button" onclick="setScreen('${openReaderScreen}')" class="flex-1 h-11 rounded-full text-[14px] font-semibold rd-pressable" style="background:var(--rd-primary);color:var(--rd-on-primary);">继续阅读</button>
               <button type="button" onclick="toggleDetailInShelf('${book.id}')" class="h-11 px-5 rounded-full text-[14px] font-medium rd-pressable" style="background:var(--rd-sunken);color:var(--rd-ink);">${inShelf?'已在书架':'加入书架'}</button>
             </div>
@@ -5160,7 +5421,81 @@
       const book = getActiveBook();
       const isManga = book.target === 'manga';
       const q = (state.dirSearch || '').trim().toLowerCase();
-      const titles = isManga ? MANGA_CHAPTERS.map(t => `第 ${t}`) : NOVEL_DIR_TITLES;
+      if (!isManga && isNovelLocalTreeMode()) {
+        const visible = getVisibleLocalTocNodes(q, state.dirReversed);
+        if (visible.length === 0) {
+          return `<div class="p-8 text-center text-[13px]" style="color:var(--rd-muted);">未找到匹配的章节名称</div>`;
+        }
+        const collapsedMap = state.novelDirCollapsed || {};
+        const wrapCls = state.device === 'tablet' ? 'max-w-[660px] mx-auto px-4 py-2' : 'px-3 py-1.5';
+        return `<div class="${wrapCls}">
+          ${visible.map((node, pos) => {
+            const indentDepth = Math.min(3, Math.max(0, node.level - 1));
+            const indentPx = indentDepth * 12;
+            let guideHtml = '';
+            for (let d = 1; d <= indentDepth; d += 1) {
+              guideHtml += `<div class="absolute top-0 bottom-0 w-px pointer-events-none" style="left:${12 + (d - 1) * 12 + 4}px;background:var(--rd-line-strong);opacity:0.55;"></div>`;
+            }
+            const isCur = node.kind === 'target' && node.id === state.novelLocalCurId;
+            const isCollapsed = Boolean(collapsedMap[node.id]) && !q;
+            const descCount = node.hasChildren ? getLocalTocReadableDescendantCount(node.id) : 0;
+            const containsActive = isCollapsed && hasActiveDescendant(node.id);
+
+            if (node.kind === 'group') {
+              return `
+                <button type="button" onclick="toggleFullDirNode('${node.id}')" class="w-full min-h-[42px] py-2 px-3 rounded-[10px] flex items-center justify-between gap-2 relative text-left rd-pressable ${pos > 0 ? 'mt-2' : ''}" style="background:var(--rd-sunken);color:var(--rd-ink);">
+                  ${guideHtml}
+                  <span class="text-[13.5px] font-semibold leading-[1.35] truncate" style="padding-left:${indentPx}px;">${node.title}</span>
+                  <span class="flex items-center gap-1.5 shrink-0">
+                    ${containsActive ? `<span class="w-1.5 h-1.5 rounded-full" style="background:var(--rd-primary);" title="当前阅读章节在此卷内"></span>` : ''}
+                    ${isCollapsed && descCount > 0 ? `<span class="text-[11px] rd-num" style="color:var(--rd-muted);">${descCount}</span>` : ''}
+                    <span class="inline-flex transition-transform duration-150" style="color:var(--rd-muted);transform:rotate(${isCollapsed ? 0 : 90}deg);">${icon('chevronRight', 15)}</span>
+                  </span>
+                </button>
+              `;
+            }
+
+            if (node.kind === 'disabled') {
+              return `
+                <div class="w-full min-h-[40px] py-2 px-3 flex items-center justify-between gap-2 relative opacity-50 cursor-not-allowed">
+                  ${guideHtml}
+                  <span class="text-[13px] leading-[1.35] truncate" style="padding-left:${indentPx}px;color:var(--rd-muted);">${node.title}</span>
+                  <span class="text-[11px] shrink-0" style="color:var(--rd-subtle);">不可达</span>
+                </div>
+              `;
+            }
+
+            const nextNode = pos + 1 < visible.length ? visible[pos + 1] : null;
+            const nextIsCur = nextNode && nextNode.kind === 'target' && nextNode.id === state.novelLocalCurId;
+            const nextIsGroup = nextNode && nextNode.kind === 'group';
+            const showDivider = !isCur && !nextIsCur && !nextIsGroup && pos < visible.length - 1;
+            const isDeep = node.level >= 3;
+            const titleCls = isDeep ? 'text-[13px]' : 'text-[14px]';
+            const titleWeight = isCur ? 600 : (node.hasChildren ? 500 : 400);
+            const titleColor = isCur ? 'var(--rd-primary)' : (isDeep ? 'var(--rd-muted)' : 'var(--rd-ink)');
+            return `
+              <div ${isCur ? 'data-current-chapter="true"' : ''} class="w-full ${isDeep ? 'min-h-[42px]' : 'min-h-[46px]'} rounded-[10px] flex items-center relative" style="${isCur ? 'background:var(--rd-primary-soft);' : 'background:transparent;'}">
+                ${guideHtml}
+                ${isCur ? `<div class="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full" style="background:var(--rd-primary);"></div>` : ''}
+                <button type="button" onclick="selectFullDirLocalNode('${node.id}')" class="flex-1 min-w-0 min-h-[42px] py-2 pr-2 flex items-center gap-1.5 text-left rd-pressable" style="padding-left:${12 + indentPx + (isCur ? 6 : 0)}px;">
+                  ${node.level >= 4 ? `<span class="w-1 h-1 rounded-full shrink-0" style="background:${isCur ? 'var(--rd-primary)' : 'var(--rd-subtle)'};"></span>` : ''}
+                  <span class="${titleCls} leading-[1.35] truncate" style="font-weight:${titleWeight};color:${titleColor};">${node.title}</span>
+                  ${isCur ? `<span class="px-1.5 py-0.5 rounded-[6px] text-[11px] font-semibold shrink-0" style="background:var(--rd-primary);color:var(--rd-on-primary);">在读</span>` : ''}
+                </button>
+                ${node.hasChildren ? `
+                  <button type="button" onclick="toggleFullDirNode('${node.id}')" class="h-10 px-2.5 mr-0.5 rounded-full flex items-center gap-1 shrink-0 rd-pressable" style="color:var(--rd-muted);" title="${isCollapsed ? '展开子目录' : '折叠子目录'}">
+                    ${containsActive ? `<span class="w-1.5 h-1.5 rounded-full" style="background:var(--rd-primary);"></span>` : ''}
+                    ${isCollapsed && descCount > 0 ? `<span class="text-[11px] rd-num">${descCount}</span>` : ''}
+                    <span class="inline-flex transition-transform duration-150" style="transform:rotate(${isCollapsed ? 0 : 90}deg);">${icon('chevronRight', 15)}</span>
+                  </button>
+                ` : ''}
+                ${showDivider ? `<div class="absolute bottom-0 h-[0.5px] pointer-events-none" style="left:${12 + indentPx}px;right:12px;background:var(--rd-line);"></div>` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>`;
+      }
+      const titles = isManga ? MANGA_CHAPTERS.map(t => `第 ${t}`) : getNovelTitlesForBook(book);
       const curIdx = isManga ? state.mangaChapterIdx : state.novelChapterIdx;
       let chs = titles.map((title, i) => ({
         idx: i + 1,
@@ -5185,10 +5520,10 @@
                 ${c.current ? `<div class="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full" style="background:var(--rd-primary);"></div>` : ''}
                 <div class="flex items-center gap-2 min-w-0 pr-2">
                   <span class="text-[13.5px] truncate" style="color:${c.current?'var(--rd-primary)':'var(--rd-ink)'};font-weight:${c.current?600:400};">${c.title}</span>
-                  ${c.current ? `<span class="px-1.5 py-0.5 rounded-[5px] text-[10px] font-semibold shrink-0" style="background:var(--rd-primary);color:var(--rd-on-primary);">在读</span>` : ''}
+                  ${c.current ? `<span class="px-1.5 py-0.5 rounded-[6px] text-[11px] font-semibold shrink-0" style="background:var(--rd-primary);color:var(--rd-on-primary);">在读</span>` : ''}
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  ${c.cached ? `<span class="text-[11px] flex items-center gap-0.5" style="color:var(--rd-success);">${icon('check', 13)}已缓存</span>` : `<span style="color:var(--rd-subtle);">${icon('download', 14)}</span>`}
+                  ${c.cached ? `<span class="inline-flex items-center justify-center" style="color:var(--rd-success);" title="已缓存" aria-label="已缓存">${icon('checkCircle', 15, 'currentColor', 1.75)}</span>` : `<span style="color:var(--rd-subtle);" title="未缓存">${icon('download', 14)}</span>`}
                 </div>
               </button>
             `;
@@ -5206,10 +5541,10 @@
           ${c.current ? `<div class="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full" style="background:var(--rd-primary);"></div>` : ''}
           <div class="flex items-center gap-2 min-w-0 pr-2">
             <span class="text-[14px] truncate" style="color:${c.current?'var(--rd-primary)':'var(--rd-ink)'};font-weight:${c.current?600:400};">${c.title}</span>
-            ${c.current ? `<span class="px-1.5 py-0.5 rounded-[5px] text-[10px] font-semibold shrink-0" style="background:var(--rd-primary);color:var(--rd-on-primary);">在读</span>` : ''}
+            ${c.current ? `<span class="px-1.5 py-0.5 rounded-[6px] text-[11px] font-semibold shrink-0" style="background:var(--rd-primary);color:var(--rd-on-primary);">在读</span>` : ''}
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            ${c.cached ? `<span class="text-[11px] flex items-center gap-0.5" style="color:var(--rd-success);">${icon('check', 13)}已缓存</span>` : `<span style="color:var(--rd-subtle);">${icon('download', 14)}</span>`}
+            ${c.cached ? `<span class="inline-flex items-center justify-center" style="color:var(--rd-success);" title="已缓存" aria-label="已缓存">${icon('checkCircle', 15, 'currentColor', 1.75)}</span>` : `<span style="color:var(--rd-subtle);" title="未缓存">${icon('download', 14)}</span>`}
           </div>
         </button>
       `;
@@ -5219,10 +5554,20 @@
     function renderScreenDirectory() {
       const book = getActiveBook();
       const isManga = book.target === 'manga';
-      const subtitle = `${book.title} · 共 ${isManga ? '632 话' : '1663 章'}`;
-      const curChTitle = isManga
-        ? `第 ${MANGA_CHAPTERS[Math.min(state.mangaChapterIdx, MANGA_CHAPTERS.length - 1)] || MANGA_CHAPTERS[0]}`
-        : getNovelChapter(state.novelChapterIdx).title;
+      const localTree = !isManga && isNovelLocalTreeMode();
+      const localMeta = localTree ? getActiveLocalTocMeta() : null;
+      const subtitle = localTree
+        ? `山海旧录 · 本地 EPUB · 共 ${localMeta.total} 节`
+        : `${book.title} · 共 ${isManga ? '632 话' : '1663 章'}`;
+      const curChTitle = localTree
+        ? localMeta.node.title
+        : (isManga
+          ? `第 ${MANGA_CHAPTERS[Math.min(state.mangaChapterIdx, MANGA_CHAPTERS.length - 1)] || MANGA_CHAPTERS[0]}`
+          : getNovelChapter(state.novelChapterIdx).title);
+      const curProgress = localTree
+        ? `${localMeta.ordinal}/${localMeta.total}`
+        : (isManga ? `${state.mangaChapterIdx + 1}/${MANGA_CHAPTERS.length}` : `${state.novelChapterIdx + 1}/1663`);
+      const isFullGesturePhone = state.device !== 'tablet' && state.systemNavBarMode !== 'threeKey';
       return `
         <div class="flex-1 flex flex-col overflow-hidden relative">
           ${renderFloatingTopBar(
@@ -5235,37 +5580,172 @@
             { centered: true }
           )}
           <!-- Unified single toolbar -->
-          <div class="border-b shrink-0 px-4 pt-[70px] pb-2.5" style="background:var(--rd-canvas);border-color:var(--rd-line);">
+          <div id="dir-fixed-hdr" class="border-b shrink-0 px-4 pt-[70px] pb-2.5 relative z-10 transition-shadow duration-150" style="background:var(--rd-canvas);border-color:var(--rd-line);">
             <div class="flex items-center gap-2 ${state.device==='tablet'?'max-w-[660px] mx-auto w-full':''}">
               <div class="flex-1 min-w-0 h-9 rounded-full px-3 flex items-center gap-2 border" style="background:var(--rd-sunken);border-color:var(--rd-line);">
                 <span style="color:var(--rd-muted);">${icon('search', 15)}</span>
                 <input id="dir-search-input" type="text" value="${escapeAttr(state.dirSearch)}" oninput="onDirSearchInput(this.value)" placeholder="搜索章节名称…" class="flex-1 min-w-0 h-full bg-transparent text-[13px] outline-none" style="color:var(--rd-ink);" />
                 <button id="dir-search-clear" type="button" onclick="state.dirSearch='';render()" class="w-5 h-5 rounded-full items-center justify-center shrink-0 rd-pressable" style="display:${state.dirSearch?'inline-flex':'none'};background:var(--rd-line-strong);color:var(--rd-elevated);" title="清除">${icon('close', 11)}</button>
               </div>
-              <button type="button" onclick="setScreen('downloads')" class="w-9 h-9 rounded-full border flex items-center justify-center rd-pressable" style="background:var(--rd-surface);border-color:var(--rd-line);color:var(--rd-ink);" title="缓存管理">${icon('download', 16)}</button>
-              <button type="button" onclick="state.dirReversed=!state.dirReversed;showAppToast(state.dirReversed?'已切换为倒序':'已切换为正序')" class="w-9 h-9 rounded-full border flex items-center justify-center rd-pressable" style="background:${state.dirReversed?'var(--rd-primary-soft)':'var(--rd-surface)'};border-color:${state.dirReversed?'var(--rd-primary-border)':'var(--rd-line)'};color:${state.dirReversed?'var(--rd-primary)':'var(--rd-ink)'};" title="正倒序">${icon('sort', 16)}</button>
+              ${!localTree ? `<button type="button" onclick="setScreen('downloads')" class="w-9 h-9 rounded-full border flex items-center justify-center shrink-0 rd-pressable" style="background:var(--rd-surface);border-color:var(--rd-line);color:var(--rd-ink);" title="缓存管理">${icon('download', 16)}</button>` : ''}
+              <button type="button" onclick="state.dirReversed=!state.dirReversed;showAppToast(state.dirReversed?'已切换为倒序':'已切换为正序')" class="h-9 px-3 rounded-full border flex items-center gap-1.5 text-[12px] shrink-0 rd-pressable" style="background:${state.dirReversed?'var(--rd-primary-soft)':'var(--rd-surface)'};border-color:${state.dirReversed?'var(--rd-primary-border)':'var(--rd-line)'};color:${state.dirReversed?'var(--rd-primary)':'var(--rd-ink)'};font-weight:${state.dirReversed?600:500};" title="切换正倒序">
+                ${icon('sort', 14)}<span>${state.dirReversed ? '倒序' : '正序'}</span>
+              </button>
             </div>
           </div>
-          <div id="dir-list-region" class="flex-1 overflow-y-auto rd-scroll pb-24">
+          <div id="dir-list-region" class="flex-1 overflow-y-auto rd-scroll ${isFullGesturePhone ? 'pb-[104px]' : 'pb-24'}">
             ${renderDirectoryListMarkup()}
           </div>
           <!-- Bottom Current-Chapter & Quick Top/Bottom Capsule Bar -->
-          <div class="absolute bottom-0 left-0 right-0 p-3 pt-6 z-20 pointer-events-none" style="background:linear-gradient(to top, var(--rd-canvas) 68%, transparent);">
+          <div class="absolute bottom-0 left-0 right-0 px-3.5 pt-7 ${isFullGesturePhone ? 'pb-[26px]' : 'pb-3.5'} z-20 pointer-events-none" style="background:linear-gradient(to top, var(--rd-canvas) 0%, var(--rd-canvas) ${isFullGesturePhone ? '44%' : '34%'}, transparent 100%);">
             <div class="pointer-events-auto ${state.device === 'tablet' ? 'max-w-[540px] mx-auto' : ''} p-1.5 rounded-full border flex items-center gap-1.5 rd-client-frosted-bar" style="background:var(--rd-float-bg);border-color:var(--rd-float-border);box-shadow:var(--rd-float-shadow);">
-              <button type="button" onclick="locateDirCurrent()" class="flex-1 min-w-0 h-9 px-3 rounded-full flex items-center gap-1.5 text-left rd-pressable" style="background:var(--rd-primary-soft);color:var(--rd-primary);">
+              <button type="button" onclick="locateDirCurrent()" class="flex-1 min-w-0 h-10 px-3 rounded-full flex items-center gap-1.5 text-left rd-pressable" style="background:var(--rd-primary-soft);color:var(--rd-primary);">
                 ${icon('locate', 14)}
-                <span class="text-[12px] font-semibold truncate">在读：${curChTitle}</span>
+                <span class="text-[12.5px] font-semibold truncate flex-1">${curChTitle}</span>
+                <span class="text-[11px] rd-num shrink-0 opacity-75">${curProgress}</span>
               </button>
-              <button type="button" onclick="scrollListContainer('dir-list-region','top')" class="h-9 px-2.5 rounded-full flex items-center gap-1 text-[11.5px] font-medium shrink-0 rd-pressable" style="background:var(--rd-sunken);color:var(--rd-ink);">
-                ${icon('toTop', 13)}<span>顶部</span>
-              </button>
-              <button type="button" onclick="scrollListContainer('dir-list-region','bottom')" class="h-9 px-2.5 rounded-full flex items-center gap-1 text-[11.5px] font-medium shrink-0 rd-pressable" style="background:var(--rd-sunken);color:var(--rd-ink);">
-                ${icon('toBottom', 13)}<span>底部</span>
-              </button>
+              <button type="button" onclick="scrollListContainer('dir-list-region','top')" class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 rd-pressable" style="background:var(--rd-sunken);color:var(--rd-ink);" title="跳到顶部">${icon('toTop', 15)}</button>
+              <button type="button" onclick="scrollListContainer('dir-list-region','bottom')" class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 rd-pressable" style="background:var(--rd-sunken);color:var(--rd-ink);" title="跳到底部">${icon('toBottom', 15)}</button>
             </div>
           </div>
         </div>
       `;
+    }
+
+    const BOOK_CUSTOM_DIR_TITLES = {
+      b3: [
+        '第一章 昆仑雪落', '第二章 旧录残卷', '第三章 青崖问路', '第四章 大泽雾起',
+        '第五章 禹碑拓影', '第六章 玄圃古道', '第七章 赤水寒潭', '第八章 青鸟衔信',
+        '第九章 瑶池石阶', '第十章 山海图志', '第十一章 钟山烛影', '第十二章 归墟听潮',
+        '第十三章 古玉秘境', '第十四章 昆仑雪', '第十五章 云海尽头', '第十六章 沧溟遗篇',
+      ],
+      b4: [
+        '第一章 绯红', '第二章 情况', '第三章 梅丽莎', '第四章 占卜',
+        '第五章 仪式', '第六章 非凡者', '第七章 黑荆棘', '第八章 灰雾之上',
+        '第九章 塔罗聚会', '第一百零二章 占卜', '第十一章 序列魔药', '第十二章 廷根夜巡',
+      ],
+      b6: [
+        '第一章 泥瓶巷', '第二章 槐荫晨露', '第三章 本命瓷', '第四章 剑气长城',
+        '第五章 岁除夜雨', '第六章 笼中雀', '第七章 齐静春', '第八章 春风吹',
+        '第九章 老龙城', '第十章 倒悬山', '第十一章 问拳', '第十二章 骊珠洞天',
+      ],
+    };
+
+    function getNovelTitlesForBook(book) {
+      const b = book || (typeof getActiveBook === 'function' ? getActiveBook('novel') : null);
+      if (b && b.id && BOOK_CUSTOM_DIR_TITLES[b.id]) return BOOK_CUSTOM_DIR_TITLES[b.id];
+      return NOVEL_DIR_TITLES;
+    }
+
+    const LOCAL_EPUB_TOC_NODES = [
+      { id: 'preface', parentId: null, level: 1, kind: 'target', hasChildren: false, title: '序言 · 昆仑纪年' },
+      { id: 'v1', parentId: null, level: 1, kind: 'group', hasChildren: true, title: '第一卷 · 昆仑雪落' },
+      { id: 'v1-c1', parentId: 'v1', level: 2, kind: 'target', hasChildren: true, title: '第一章 昆仑雪落' },
+      { id: 'v1-c1-s1', parentId: 'v1-c1', level: 3, kind: 'target', hasChildren: false, title: '1.1 旧录残卷' },
+      { id: 'v1-c1-s2', parentId: 'v1-c1', level: 3, kind: 'target', hasChildren: false, title: '1.2 青崖问路' },
+      { id: 'v1-c2', parentId: 'v1', level: 2, kind: 'target', hasChildren: true, title: '第二章 大泽雾起' },
+      { id: 'v1-c2-s1', parentId: 'v1-c2', level: 3, kind: 'target', hasChildren: false, title: '2.1 禹碑拓影' },
+      { id: 'v1-c2-s2', parentId: 'v1-c2', level: 3, kind: 'target', hasChildren: true, title: '2.2 玄圃古道' },
+      { id: 'v1-c2-s2-1', parentId: 'v1-c2-s2', level: 4, kind: 'target', hasChildren: false, title: '2.2.1 赤水寒潭注记' },
+      { id: 'v1-c2-s2-2', parentId: 'v1-c2-s2', level: 4, kind: 'target', hasChildren: false, title: '2.2.2 青鸟衔信考' },
+      { id: 'v1-disabled', parentId: 'v1', level: 2, kind: 'disabled', hasChildren: false, title: '插图索引（本版未收录）' },
+      { id: 'v2', parentId: null, level: 1, kind: 'group', hasChildren: true, title: '第二卷 · 归墟海境' },
+      { id: 'v2-c1', parentId: 'v2', level: 2, kind: 'target', hasChildren: true, title: '第三章 瑶池石阶' },
+      { id: 'v2-c1-s1', parentId: 'v2-c1', level: 3, kind: 'target', hasChildren: false, title: '3.1 山海图志' },
+      { id: 'v2-c1-s2', parentId: 'v2-c1', level: 3, kind: 'target', hasChildren: false, title: '3.2 钟山烛影' },
+      { id: 'v2-c2', parentId: 'v2', level: 2, kind: 'target', hasChildren: false, title: '第四章 归墟听潮' },
+      { id: 'v2-c3', parentId: 'v2', level: 2, kind: 'target', hasChildren: false, title: '第五章 古玉秘境' },
+      { id: 'app', parentId: null, level: 1, kind: 'group', hasChildren: true, title: '附录 · 山海舆图考据' },
+      { id: 'app-1', parentId: 'app', level: 2, kind: 'target', hasChildren: false, title: '跋 · 沧溟遗篇' },
+    ];
+
+    function isNovelLocalTreeMode() {
+      return state.novelDirStructure === 'localTree';
+    }
+
+    function getLocalTocAncestors(nodeId) {
+      const byId = new Map(LOCAL_EPUB_TOC_NODES.map(n => [n.id, n]));
+      const res = [];
+      let cur = byId.get(nodeId);
+      while (cur && cur.parentId) {
+        res.push(cur.parentId);
+        cur = byId.get(cur.parentId);
+      }
+      return res;
+    }
+
+    function getLocalTocReadableDescendantCount(nodeId) {
+      let count = 0;
+      const childrenByParent = new Map();
+      LOCAL_EPUB_TOC_NODES.forEach(n => {
+        const key = n.parentId || '__root__';
+        if (!childrenByParent.has(key)) childrenByParent.set(key, []);
+        childrenByParent.get(key).push(n);
+      });
+      const walk = (pid) => {
+        const list = childrenByParent.get(pid) || [];
+        list.forEach(child => {
+          if (child.kind === 'target') count += 1;
+          walk(child.id);
+        });
+      };
+      walk(nodeId);
+      return count;
+    }
+
+    function hasActiveDescendant(nodeId) {
+      return getLocalTocAncestors(state.novelLocalCurId).includes(nodeId);
+    }
+
+    function getVisibleLocalTocNodes(query, reversed) {
+      const q = (query || '').trim().toLowerCase();
+      const collapsed = state.novelDirCollapsed || {};
+      const childrenByParent = new Map();
+      LOCAL_EPUB_TOC_NODES.forEach(n => {
+        const key = n.parentId || '__root__';
+        if (!childrenByParent.has(key)) childrenByParent.set(key, []);
+        childrenByParent.get(key).push(n);
+      });
+
+      let includedIds = null;
+      if (q) {
+        includedIds = new Set();
+        LOCAL_EPUB_TOC_NODES.forEach(n => {
+          if (n.title.toLowerCase().includes(q)) {
+            includedIds.add(n.id);
+            getLocalTocAncestors(n.id).forEach(aid => includedIds.add(aid));
+          }
+        });
+      }
+
+      const out = [];
+      const walk = (pid) => {
+        let siblings = (childrenByParent.get(pid) || []).slice();
+        if (reversed) siblings.reverse();
+        siblings.forEach(node => {
+          if (includedIds && !includedIds.has(node.id)) return;
+          out.push(node);
+          if (node.hasChildren && (q || !collapsed[node.id])) {
+            walk(node.id);
+          }
+        });
+      };
+      walk('__root__');
+      return out;
+    }
+
+    function getLocalTocReadableList() {
+      return LOCAL_EPUB_TOC_NODES.filter(n => n.kind === 'target');
+    }
+
+    function getActiveLocalTocMeta() {
+      const readable = getLocalTocReadableList();
+      const idx = Math.max(0, readable.findIndex(n => n.id === state.novelLocalCurId));
+      return {
+        node: readable[idx] || readable[0],
+        ordinal: idx + 1,
+        total: readable.length,
+      };
     }
 
     const NOVEL_DIR_TITLES = [
@@ -5330,11 +5810,12 @@
     const NOVEL_TTS_LANGUAGES = ['简体中文 (zh-CN)', '普通话·粤语混合', 'English (US)'];
     const NOVEL_TTS_RATE_PRESETS = [0.50, 0.75, 1.00, 1.25, 1.50];
 
-    function getNovelChapter(idx) {
-      const clamped = Math.max(0, Math.min(NOVEL_DIR_TITLES.length - 1, parseInt(idx, 10) || 0));
-      if (NOVEL_CHAPTERS[clamped]) return NOVEL_CHAPTERS[clamped];
-      const title = NOVEL_DIR_TITLES[clamped];
-      const pct = Math.min(100, Math.max(3, Math.round(((clamped + 1) / NOVEL_DIR_TITLES.length) * 100)));
+    function getNovelChapter(idx, book) {
+      const titles = getNovelTitlesForBook(book);
+      const clamped = Math.max(0, Math.min(titles.length - 1, parseInt(idx, 10) || 0));
+      if (titles === NOVEL_DIR_TITLES && NOVEL_CHAPTERS[clamped]) return NOVEL_CHAPTERS[clamped];
+      const title = titles[clamped] || titles[0];
+      const pct = Math.min(100, Math.max(3, Math.round(((clamped + 1) / titles.length) * 100)));
       return {
         title,
         pct,
@@ -5379,10 +5860,14 @@
       const book = getActiveBook('novel');
       const isEdge = state.edgeStressMode === 'edge';
       const activeCand = (state.sourceSwitchCandidates || []).find(c => c.id === state.sourceSwitchSelected);
+      const localMeta = isNovelLocalTreeMode() ? getActiveLocalTocMeta() : null;
+      const baseTitle = localMeta ? localMeta.node.title : curCh.title;
       return {
         bookTitle: book.displayTitle,
         sourceName: book.src === '本地' ? book.sourceName : (book.sourceName || (activeCand ? activeCand.name : '66书吧')),
-        chTitle: isEdge ? `${curCh.title}：远道而来的云岚宗秘使与萧家退婚风波（精校注释卷）` : curCh.title,
+        chTitle: isEdge ? `${baseTitle}：远道而来的云岚宗秘使与萧家退婚风波（精校注释卷）` : baseTitle,
+        ordinalText: localMeta ? `第 ${localMeta.ordinal} / ${localMeta.total} 节` : `第 ${state.novelChapterIdx + 1} / 1663 章`,
+        totalLabel: localMeta ? `共 ${localMeta.total} 节` : '共 1663 章',
       };
     }
 
@@ -5453,20 +5938,99 @@
 
     function renderNovelDirListMarkup() {
       const q = (state.novelDirSearch || '').trim().toLowerCase();
-      let list = NOVEL_DIR_TITLES
+      if (isNovelLocalTreeMode()) {
+        const visible = getVisibleLocalTocNodes(q, state.novelDirReversed);
+        if (visible.length === 0) {
+          return `<div class="py-8 text-center text-[13px]" style="color:var(--rd-ctrl-muted);">未找到匹配的章节</div>`;
+        }
+        const collapsedMap = state.novelDirCollapsed || {};
+        return visible.map((node, pos) => {
+          const indentDepth = Math.min(3, Math.max(0, node.level - 1));
+          const indentPx = indentDepth * 12;
+          let guideHtml = '';
+          for (let d = 1; d <= indentDepth; d += 1) {
+            guideHtml += `<div class="absolute top-0 bottom-0 w-px pointer-events-none" style="left:${10 + (d - 1) * 12 + 4}px;background:var(--rd-ctrl-line);opacity:0.55;"></div>`;
+          }
+          const isCur = node.kind === 'target' && node.id === state.novelLocalCurId;
+          const isCollapsed = Boolean(collapsedMap[node.id]) && !q;
+          const descCount = node.hasChildren ? getLocalTocReadableDescendantCount(node.id) : 0;
+          const containsActive = isCollapsed && hasActiveDescendant(node.id);
+
+          if (node.kind === 'group') {
+            return `
+              <button type="button" onclick="toggleNovelDirNode('${node.id}')" class="w-full min-h-[40px] py-2 px-2.5 rounded-[9px] flex items-center justify-between gap-2 relative text-left rd-pressable ${pos > 0 ? 'mt-1.5' : ''}" style="background:var(--rd-ctrl-soft);color:var(--rd-ctrl-ink);">
+                ${guideHtml}
+                <span class="text-[13px] font-semibold leading-[1.35] truncate" style="padding-left:${indentPx}px;">${node.title}</span>
+                <span class="flex items-center gap-1.5 shrink-0">
+                  ${containsActive ? `<span class="w-1.5 h-1.5 rounded-full" style="background:var(--rd-ctrl-primary);" title="当前阅读章节在此卷内"></span>` : ''}
+                  ${isCollapsed && descCount > 0 ? `<span class="text-[11px] rd-num" style="color:var(--rd-ctrl-muted);">${descCount}</span>` : ''}
+                  <span class="inline-flex transition-transform duration-150" style="color:var(--rd-ctrl-muted);transform:rotate(${isCollapsed ? 0 : 90}deg);">${icon('chevronRight', 15)}</span>
+                </span>
+              </button>
+            `;
+          }
+
+          if (node.kind === 'disabled') {
+            return `
+              <div class="w-full min-h-[38px] py-2 px-2.5 flex items-center justify-between gap-2 relative opacity-50 cursor-not-allowed">
+                ${guideHtml}
+                <span class="text-[12.5px] leading-[1.35] truncate" style="padding-left:${indentPx}px;color:var(--rd-ctrl-muted);">${node.title}</span>
+                <span class="text-[10.5px] shrink-0" style="color:var(--rd-ctrl-subtle);">不可达</span>
+              </div>
+            `;
+          }
+
+          const nextNode = pos + 1 < visible.length ? visible[pos + 1] : null;
+          const nextIsCur = nextNode && nextNode.kind === 'target' && nextNode.id === state.novelLocalCurId;
+          const nextIsGroup = nextNode && nextNode.kind === 'group';
+          const showDivider = !isCur && !nextIsCur && !nextIsGroup && pos < visible.length - 1;
+          const isDeep = node.level >= 3;
+          const titleCls = isDeep ? 'text-[12.5px]' : 'text-[13.5px]';
+          const titleWeight = isCur ? 600 : (node.hasChildren ? 500 : 400);
+          const titleColor = isCur ? 'var(--rd-ctrl-primary)' : (isDeep ? 'var(--rd-ctrl-muted)' : 'var(--rd-ctrl-ink)');
+          return `
+            <div ${isCur ? 'data-current-chapter="true"' : ''} class="w-full ${isDeep ? 'min-h-[40px]' : 'min-h-[43px]'} rounded-[10px] flex items-center relative" style="${isCur ? 'background:var(--rd-ctrl-circle);' : 'background:transparent;'}">
+              ${guideHtml}
+              ${isCur ? `<div class="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full" style="background:var(--rd-ctrl-primary);"></div>` : ''}
+              <button type="button" onclick="selectLocalTocNode('${node.id}')" class="flex-1 min-w-0 min-h-[40px] py-2 pr-2 flex items-center gap-1.5 text-left rd-pressable" style="padding-left:${10 + indentPx + (isCur ? 6 : 0)}px;">
+                ${node.level >= 4 ? `<span class="w-1 h-1 rounded-full shrink-0" style="background:${isCur ? 'var(--rd-ctrl-primary)' : 'var(--rd-ctrl-subtle)'};"></span>` : ''}
+                <span class="${titleCls} leading-[1.35] truncate" style="font-weight:${titleWeight};color:${titleColor};">${node.title}</span>
+                ${isCur ? `<span class="px-1.5 py-0.5 rounded-[6px] text-[11px] font-semibold shrink-0" style="background:var(--rd-ctrl-primary);color:var(--rd-ctrl-on-primary);">在读</span>` : ''}
+              </button>
+              ${node.hasChildren ? `
+                <button type="button" onclick="toggleNovelDirNode('${node.id}')" class="h-9 px-2.5 mr-0.5 rounded-full flex items-center gap-1 shrink-0 rd-pressable" style="color:var(--rd-ctrl-muted);" title="${isCollapsed ? '展开子目录' : '折叠子目录'}">
+                  ${containsActive ? `<span class="w-1.5 h-1.5 rounded-full" style="background:var(--rd-ctrl-primary);"></span>` : ''}
+                  ${isCollapsed && descCount > 0 ? `<span class="text-[11px] rd-num">${descCount}</span>` : ''}
+                  <span class="inline-flex transition-transform duration-150" style="transform:rotate(${isCollapsed ? 0 : 90}deg);">${icon('chevronRight', 15)}</span>
+                </button>
+              ` : ''}
+              ${showDivider ? `<div class="absolute bottom-0 h-[0.5px] pointer-events-none" style="left:${10 + indentPx}px;right:10px;background:var(--rd-ctrl-line);"></div>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+      let list = getNovelTitlesForBook()
         .map((c, i) => ({ c, i }))
         .filter(item => !q || item.c.toLowerCase().includes(q));
       if (state.novelDirReversed) list = list.slice().reverse();
       if (list.length === 0) {
-        return `<div class="py-8 text-center text-[12.5px]" style="color:var(--rd-ctrl-muted);">未找到匹配的章节</div>`;
+        return `<div class="py-8 text-center text-[13px]" style="color:var(--rd-ctrl-muted);">未找到匹配的章节</div>`;
       }
-      return list.map(({ c, i }) => {
+      return list.map(({ c, i }, idx) => {
         const isCur = i === state.novelChapterIdx;
+        const nextIsCur = idx + 1 < list.length && list[idx + 1].i === state.novelChapterIdx;
+        const showDivider = !isCur && !nextIsCur && idx < list.length - 1;
+        const rightBadge = isCur
+          ? `<span class="px-1.5 py-0.5 rounded-[6px] text-[11px] font-semibold shrink-0" style="background:var(--rd-ctrl-primary);color:var(--rd-ctrl-on-primary);">在读</span>`
+          : (i < 5
+            ? `<span class="inline-flex items-center justify-center shrink-0" style="color:var(--rd-ctrl-primary);opacity:0.62;" title="已缓存" aria-label="已缓存">${icon('checkCircle', 14, 'currentColor', 1.7)}</span>`
+            : '');
         return `
-          <button type="button" ${isCur ? 'data-current-chapter="true"' : ''} onclick="selectNovelChapter(${i}, false)" class="w-full px-2.5 h-[38px] rounded-[7px] flex items-center justify-between relative text-left rd-pressable" style="${isCur?'background:var(--rd-ctrl-circle);':'background:transparent;border-bottom:0.5px solid var(--rd-ctrl-line);'}color:${isCur?'var(--rd-ctrl-primary)':'var(--rd-ctrl-ink)'};font-weight:${isCur?600:500};">
-            ${isCur?`<div class="absolute left-1 top-1/2 -translate-y-1/2 w-[3px] h-[18px] rounded-full" style="background:var(--rd-ctrl-primary);"></div>`:''}
-            <span class="text-[11px] truncate pl-1.5">${c}</span>
-            <span class="text-[10px]" style="color:${isCur?'var(--rd-ctrl-primary)':'var(--rd-ctrl-subtle)'};">${isCur?'在读':i<5?'已缓存':''}</span>
+          <button type="button" ${isCur ? 'data-current-chapter="true"' : ''} onclick="selectNovelChapter(${i}, false)" class="w-full min-h-[43px] py-2 px-2.5 rounded-[10px] flex items-center justify-between gap-2 relative text-left rd-pressable" style="${isCur?'background:var(--rd-ctrl-circle);color:var(--rd-ctrl-primary);font-weight:600;':'background:transparent;color:var(--rd-ctrl-ink);font-weight:400;'}">
+            ${isCur?`<div class="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full" style="background:var(--rd-ctrl-primary);"></div>`:''}
+            <span class="text-[13.5px] leading-[1.35] truncate ${isCur ? 'pl-1.5' : ''}">${c}</span>
+            ${rightBadge}
+            ${showDivider ? `<div class="absolute left-2.5 right-2.5 bottom-0 h-[0.5px]" style="background:var(--rd-ctrl-line);"></div>` : ''}
           </button>
         `;
       }).join('');
@@ -5561,7 +6125,7 @@
                         <button type="button" onclick="stepNovelChapter(1)" class="w-8 h-8 rounded-full flex items-center justify-center rd-pressable" style="background:var(--rd-ctrl-soft);color:var(--rd-ctrl-ink);" title="下一章">${icon('chevronRight', 16)}</button>
                       </div>
                       <div class="flex items-center justify-between px-0.5">
-                        <span class="text-[11px] rd-num" style="color:var(--rd-ctrl-muted);">第 ${state.novelChapterIdx + 1} / 1663 章</span>
+                        <span class="text-[11px] rd-num" style="color:var(--rd-ctrl-muted);">${novelMeta.ordinalText}</span>
                         <button id="novel-bookmark-pill" type="button" onclick="toggleNovelBookmark()" class="h-[22px] w-[86px] rounded-full border inline-flex items-center justify-center gap-1 text-[11px] font-medium rd-pressable" style="${isCurrentBookmarked ? 'background:var(--rd-ctrl-circle);border-color:var(--rd-ctrl-primary);color:var(--rd-ctrl-primary);' : 'background:var(--rd-ctrl-soft);border-color:var(--rd-ctrl-line);color:var(--rd-ctrl-ink);'}" title="${isCurrentBookmarked ? '点击移除本章书签' : '点击为本章添加书签'}">
                           <span class="relative inline-flex items-center justify-center w-3 h-3 ${bmTuckCls}">
                             <span class="inline-flex">${icon('bookmark', 12, 'currentColor', 1.85)}</span>
@@ -5573,7 +6137,7 @@
                       <div class="flex items-center gap-2.5">
                         <span id="novel-progress-pct-readout" class="text-[10.5px] rd-num w-7" style="color:var(--rd-ctrl-muted);">${state.novelProgressPct}%</span>
                         <input type="range" min="0" max="100" value="${state.novelProgressPct}" style="--val:${state.novelProgressPct}%;" oninput="setNovelProgressSlider(this.value, this)" onchange="commitNovelProgressSlider(this.value)" class="flex-1 rd-progress-slider" />
-                        <span class="text-[10.5px] rd-num shrink-0" style="color:var(--rd-ctrl-muted);">共 1663 章</span>
+                        <span class="text-[10.5px] rd-num shrink-0" style="color:var(--rd-ctrl-muted);">${novelMeta.totalLabel}</span>
                       </div>
                     </div>
                   `;
@@ -5678,7 +6242,7 @@
                     const sel = state.novelPaper === tp.id;
                     return `<button type="button" onclick="selectNovelPaper('${tp.id}','${tp.scheme}')" class="flex flex-col items-center gap-1 rd-pressable">
                       <div class="w-full h-[24px] rounded-[8px] transition-all" style="background:${tp.swatch || tp.bg};border:${sel?'2px solid var(--rd-ctrl-primary)':'1px solid var(--rd-ctrl-line)'};box-shadow:${sel?'var(--rd-ctrl-swatch-shadow)':'none'};"></div>
-                      <span class="text-[10px] leading-none" style="color:${sel?'var(--rd-ctrl-primary)':'var(--rd-ctrl-muted)'};font-weight:${sel?600:400};">${tp.name}</span>
+                      <span class="text-[11px] leading-none" style="color:${sel?'var(--rd-ctrl-primary)':'var(--rd-ctrl-muted)'};font-weight:${sel?600:400};">${tp.name}</span>
                     </button>`;
                   }).join('')}
                 </div>
@@ -5702,7 +6266,7 @@
                     ${[['覆盖','flipCover'],['滑动','flipSlide'],['仿真','flipCurl'],['滚动','flipScroll'],['无动画','flipNone']].map(([f,ic]) => {
                       const sel = state.novelFlipMode === f;
                       return `<button type="button" onclick="state.novelFlipMode='${f}';render()" class="h-[48px] rounded-[10px] border flex flex-col items-center justify-center gap-1 rd-pressable" style="${sel?'background:var(--rd-ctrl-primary);color:var(--rd-ctrl-on-primary);border-color:var(--rd-ctrl-primary);':'background:var(--rd-ctrl-soft);color:var(--rd-ctrl-ink);border-color:var(--rd-ctrl-line);'}">
-                        ${icon(ic, 15)}<span class="text-[10px] leading-none font-medium">${f}</span>
+                        ${icon(ic, 15)}<span class="text-[11px] leading-none font-medium">${f}</span>
                       </button>`;
                     }).join('')}
                   </div>
@@ -5736,15 +6300,24 @@
               ? 'anim-ctrl-module'
               : (state.novelCtrlAnim === 'module-prev' ? 'anim-ctrl-module-back' : '')));
 
+        const phoneBottomOffset = state.systemNavBarMode !== 'threeKey' ? 'bottom-[22px]' : 'bottom-3';
         const dockPosCls = state.device === 'tablet'
           ? (state.wideDockAlign === 'left'
             ? 'bottom-3 left-4 w-[356px]'
             : (state.wideDockAlign === 'right' ? 'bottom-3 right-4 w-[356px]' : 'bottom-3 left-0 right-0 mx-auto w-[356px]'))
-          : 'bottom-3 left-3 right-3';
+          : `${phoneBottomOffset} left-3 right-3`;
 
-        floatingControlBar = `
-          <div class="absolute ${dockPosCls} z-20 rounded-[24px] border flex flex-col rd-glass-heavy rd-client-frosted-panel ${dockAnimCls}" style="height:330px;background:var(--rd-ctrl-shell);border-color:var(--rd-ctrl-line);box-shadow:var(--rd-e3-shadow);">
-            ${grabberTarget ? `
+        const dockMods = [
+          ['autoPage', 'fastFwd', '翻页', "setNovelModule('autoPage')"],
+          ['tts', 'headphones', '朗读', "setNovelModule('tts')"],
+          ['appearance', 'palette', '界面', "setNovelModule('appearance')"],
+          ['settings', 'settings', '设置', "setNovelModule('settings')"],
+        ];
+        const isPillDock = state.novelDockStyle === 'pill';
+        const hasGrabber = Boolean(state.novelShowGrabber);
+        const dockHeightPx = (isPillDock ? 314 : 330) - (hasGrabber ? 0 : 12);
+        const grabberHtml = hasGrabber
+          ? (grabberTarget ? `
               <button type="button" onclick="setNovelSheet('${grabberTarget}')" class="pt-2.5 pb-2.5 w-full flex justify-center shrink-0 rd-pressable" title="点击展开全部配置">
                 <div class="w-9 h-[4px] rounded-full" style="background:var(--rd-ctrl-handle);"></div>
               </button>
@@ -5752,29 +6325,47 @@
               <div class="pt-2.5 pb-2.5 flex justify-center shrink-0">
                 <div class="w-9 h-[4px] rounded-full" style="background:var(--rd-ctrl-handle);"></div>
               </div>
-            `}
-
-            <div class="shrink-0 overflow-hidden ${middleAnimCls}">${middleHtml}</div>
-
-            <!-- Iconic 78px Circular Module Dock: 100% Inline 330px Controls (翻页 / 朗读 / 界面 / 设置) -->
+            `)
+          : `<div class="h-3 shrink-0"></div>`;
+        const bottomDockHtml = isPillDock
+          ? `
+            <!-- Real-App Sliding Pill Track (ReaderControlModuleNavigation.ets) -->
+            <div class="mx-3 mt-2.5 h-[62px] rounded-[16px] border p-1 grid grid-cols-4 items-center gap-0.5 shrink-0 relative" style="background:var(--rd-ctrl-card-solid);border-color:var(--rd-ctrl-line);">
+              ${dockMods.map(([id, ic, lb, expr]) => {
+                const active = mod === id;
+                return `
+                  <button type="button" onclick="${expr}" class="h-full rounded-[12px] flex flex-col items-center justify-center gap-1 rd-pressable transition-colors" style="${active ? 'background:var(--rd-ctrl-circle);border:1px solid var(--rd-primary-border);' : 'background:transparent;border:1px solid transparent;'}">
+                    ${icon(ic, 20, active ? 'var(--rd-ctrl-primary)' : 'var(--rd-ctrl-ink)', 1.75)}
+                    <span class="text-[11px] leading-none ${active ? 'font-bold' : 'font-medium'}" style="color:${active ? 'var(--rd-ctrl-primary)' : 'var(--rd-ctrl-ink)'};">${lb}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `
+          : `
+            <!-- Refined 42vp Circular Module Dock (翻页 / 朗读 / 界面 / 设置) -->
             <div class="mx-3 mt-2.5 h-[78px] rounded-[16px] border px-1.5 grid grid-cols-4 items-center shrink-0" style="background:var(--rd-ctrl-card-solid);border-color:var(--rd-ctrl-line);">
-              ${[
-                ['autoPage', 'fastFwd', '翻页', "setNovelModule('autoPage')"],
-                ['tts', 'headphones', '朗读', "setNovelModule('tts')"],
-                ['appearance', 'palette', '界面', "setNovelModule('appearance')"],
-                ['settings', 'settings', '设置', "setNovelModule('settings')"],
-              ].map(([id, ic, lb, expr]) => {
+              ${dockMods.map(([id, ic, lb, expr]) => {
                 const active = mod === id;
                 return `
                   <button type="button" onclick="${expr}" class="h-[64px] flex flex-col items-center justify-center gap-1 rd-pressable">
                     <div class="w-[42px] h-[42px] rounded-full flex items-center justify-center transition-colors" style="${active?'background:var(--rd-ctrl-primary);color:var(--rd-ctrl-on-primary);':'background:var(--rd-ctrl-circle);color:var(--rd-ctrl-primary);'}">
                       ${icon(ic, 20, active ? 'var(--rd-ctrl-on-primary)' : 'var(--rd-ctrl-primary)', 1.75)}
                     </div>
-                    <span class="text-[10.5px] leading-none font-semibold" style="color:${active?'var(--rd-ctrl-primary)':'var(--rd-ctrl-ink)'};">${lb}</span>
+                    <span class="text-[11px] leading-none font-semibold" style="color:${active?'var(--rd-ctrl-primary)':'var(--rd-ctrl-ink)'};">${lb}</span>
                   </button>
                 `;
               }).join('')}
             </div>
+          `;
+
+        floatingControlBar = `
+          <div class="absolute ${dockPosCls} z-20 rounded-[24px] border flex flex-col rd-glass-heavy rd-client-frosted-panel ${dockAnimCls}" style="height:${dockHeightPx}px;background:var(--rd-ctrl-shell);border-color:var(--rd-ctrl-line);box-shadow:var(--rd-e3-shadow);">
+            ${grabberHtml}
+
+            <div class="shrink-0 overflow-hidden ${middleAnimCls}">${middleHtml}</div>
+
+            ${bottomDockHtml}
           </div>
         `;
       }
@@ -5834,50 +6425,75 @@
 
         if (activeSheet === 'directory') {
           const bms = state.novelBookmarks || [];
+          const isCurBm = bms.some(b => b.chIdx === state.novelChapterIdx);
+          const localTree = isNovelLocalTreeMode();
+          const localMeta = localTree ? getActiveLocalTocMeta() : null;
+          const chapterTabCount = localTree ? localMeta.total : 1663;
+          const capsuleTitle = localTree ? localMeta.node.title : curCh.title;
+          const capsuleProgress = localTree ? `${localMeta.ordinal}/${localMeta.total}` : `${state.novelChapterIdx + 1}/1663`;
+          const isDirGesturePhone = state.device !== 'tablet' && state.systemNavBarMode !== 'threeKey';
+          const dirListPb = isDirGesturePhone ? 'pb-[98px]' : 'pb-[80px]';
+          const dirBarBoxCls = isDirGesturePhone ? 'pb-[26px] pt-8' : 'pb-3.5 pt-7';
+          const dirBarGradient = `linear-gradient(to top, var(--rd-ctrl-shell) 0%, var(--rd-ctrl-shell) ${isDirGesturePhone ? '44%' : '32%'}, transparent 100%)`;
           body = `
-            <div class="grid grid-cols-2 h-[38px] p-[3px] gap-1 rounded-[12px] mb-2 shrink-0 border" style="background:var(--rd-ctrl-soft);border-color:var(--rd-ctrl-line);">
-              ${[['chapters','章节 (1663)'],['bookmarks',`书签 (${bms.length})`]].map(([k,l]) => `
-                <button type="button" onclick="state.novelDirTab='${k}';render()" class="h-full rounded-[9px] text-[12px] ${state.novelDirTab===k?'font-semibold':'font-medium'} rd-pressable" style="${state.novelDirTab===k?'background:var(--rd-ctrl-card-solid);color:var(--rd-ctrl-primary);box-shadow:0 1px 4px rgba(0,0,0,0.08);':'color:var(--rd-ctrl-muted);'}">${l}</button>
-              `).join('')}
+            <div id="novel-dir-fixed-hdr" class="-mx-4 px-4 pb-2.5 border-b relative z-10 shrink-0 transition-shadow duration-150" style="background:var(--rd-ctrl-shell);border-color:var(--rd-ctrl-line);">
+              <div class="grid grid-cols-2 h-[38px] p-[3px] gap-1 rounded-[12px] border" style="background:var(--rd-ctrl-soft);border-color:var(--rd-ctrl-line);">
+                ${[['chapters',`章节 (${chapterTabCount})`],['bookmarks',`书签 (${bms.length})`]].map(([k,l]) => `
+                  <button type="button" onclick="state.novelDirTab='${k}';render()" class="h-full rounded-[9px] text-[12.5px] ${state.novelDirTab===k?'font-semibold':'font-medium'} rd-pressable" style="${state.novelDirTab===k?'background:var(--rd-ctrl-card-solid);color:var(--rd-ctrl-primary);box-shadow:0 1px 4px rgba(0,0,0,0.08);':'color:var(--rd-ctrl-muted);'}">${l}</button>
+                `).join('')}
+              </div>
+              ${state.novelDirTab === 'chapters' ? `
+                <div class="flex items-center gap-2 mt-2">
+                  <div class="flex-1 min-w-0 h-9 rounded-full px-3 flex items-center gap-2 border" style="background:var(--rd-ctrl-field);border-color:var(--rd-ctrl-line);">
+                    <span style="color:var(--rd-ctrl-muted);">${icon('search', 14)}</span>
+                    <input id="novel-dir-search-input" type="text" value="${escapeAttr(state.novelDirSearch)}" oninput="onNovelDirSearchInput(this.value)" placeholder="搜索章节名称…" class="flex-1 min-w-0 h-full bg-transparent text-[13px] outline-none" style="color:var(--rd-ctrl-ink);" />
+                    <button id="novel-dir-search-clear" type="button" onclick="state.novelDirSearch='';render()" class="w-5 h-5 rounded-full items-center justify-center shrink-0 rd-pressable" style="display:${state.novelDirSearch?'inline-flex':'none'};background:var(--rd-ctrl-handle);color:var(--rd-ctrl-on-primary);">${icon('close', 10)}</button>
+                  </div>
+                  <button type="button" onclick="state.novelDirReversed=!state.novelDirReversed;render()" class="h-9 px-3 rounded-full border flex items-center gap-1.5 text-[12px] shrink-0 rd-pressable" style="background:${state.novelDirReversed?'var(--rd-ctrl-circle)':'var(--rd-ctrl-card-solid)'};border-color:${state.novelDirReversed?'var(--rd-ctrl-primary)':'var(--rd-ctrl-line)'};color:${state.novelDirReversed?'var(--rd-ctrl-primary)':'var(--rd-ctrl-ink)'};font-weight:${state.novelDirReversed?600:500};" title="切换正倒序">
+                    ${icon('sort', 14)}<span>${state.novelDirReversed ? '倒序' : '正序'}</span>
+                  </button>
+                </div>
+              ` : ''}
             </div>
             ${state.novelDirTab === 'chapters' ? `
-              <div class="flex items-center gap-1.5 mb-1.5 shrink-0">
-                <div class="flex-1 min-w-0 h-[30px] rounded-full px-2.5 flex items-center gap-1.5 border" style="background:var(--rd-ctrl-card-solid);border-color:var(--rd-ctrl-line);">
-                  <span style="color:var(--rd-ctrl-muted);">${icon('search', 13)}</span>
-                  <input id="novel-dir-search-input" type="text" value="${escapeAttr(state.novelDirSearch)}" oninput="onNovelDirSearchInput(this.value)" placeholder="搜索章节名称…" class="flex-1 min-w-0 h-full bg-transparent text-[11.5px] outline-none" style="color:var(--rd-ctrl-ink);" />
-                  <button id="novel-dir-search-clear" type="button" onclick="state.novelDirSearch='';render()" class="w-4 h-4 rounded-full items-center justify-center shrink-0 rd-pressable" style="display:${state.novelDirSearch?'inline-flex':'none'};background:var(--rd-ctrl-handle);color:var(--rd-ctrl-on-primary);">${icon('close', 10)}</button>
-                </div>
-                <div class="flex items-center gap-1 shrink-0">
-                  <button type="button" onclick="locateNovelDirCurrent()" class="w-[28px] h-[28px] rounded-full border flex items-center justify-center rd-pressable" style="background:var(--rd-ctrl-card-solid);border-color:var(--rd-ctrl-line);color:var(--rd-ctrl-primary);" title="定位当前">${icon('locate', 13.5)}</button>
-                  <button type="button" onclick="scrollListContainer('novel-dir-list','top')" class="w-[28px] h-[28px] rounded-full border flex items-center justify-center rd-pressable" style="background:var(--rd-ctrl-card-solid);border-color:var(--rd-ctrl-line);color:var(--rd-ctrl-primary);" title="跳到顶部">${icon('toTop', 13.5)}</button>
-                  <button type="button" onclick="scrollListContainer('novel-dir-list','bottom')" class="w-[28px] h-[28px] rounded-full border flex items-center justify-center rd-pressable" style="background:var(--rd-ctrl-card-solid);border-color:var(--rd-ctrl-line);color:var(--rd-ctrl-primary);" title="跳到底部">${icon('toBottom', 13.5)}</button>
-                  <button type="button" onclick="state.novelDirReversed=!state.novelDirReversed;render()" class="w-[28px] h-[28px] rounded-full border flex items-center justify-center rd-pressable" style="background:${state.novelDirReversed?'var(--rd-ctrl-circle)':'var(--rd-ctrl-card-solid)'};border-color:${state.novelDirReversed?'var(--rd-ctrl-primary)':'var(--rd-ctrl-line)'};color:var(--rd-ctrl-primary);" title="正倒序">${icon('sort', 13.5)}</button>
-                </div>
-              </div>
-              <div id="novel-dir-list" class="space-y-0 overflow-y-auto rd-scroll flex-1">
+              <div id="novel-dir-list" class="-mx-4 px-4 pt-1 ${dirListPb} overflow-y-auto rd-scroll flex-1 min-h-0">
                 ${renderNovelDirListMarkup()}
               </div>
-              <div class="h-[38px] -mx-1 px-3 mt-1 border-t flex items-center gap-2 shrink-0" style="background:var(--rd-ctrl-soft);border-color:var(--rd-ctrl-line);">
-                <span class="text-[10px] shrink-0" style="color:var(--rd-ctrl-muted);">当前章节</span>
-                <span class="text-[11px] font-semibold truncate flex-1" style="color:var(--rd-ctrl-ink);">${curCh.title}</span>
-                <span class="text-[10px] rd-num shrink-0" style="color:var(--rd-ctrl-muted);">${state.novelChapterIdx + 1} / 1663</span>
+              <div class="absolute bottom-0 left-0 right-0 px-3.5 ${dirBarBoxCls} z-20 pointer-events-none" style="background:${dirBarGradient};">
+                <div class="pointer-events-auto p-1.5 rounded-full border flex items-center gap-1.5 rd-glass-heavy" style="background:var(--rd-ctrl-card-solid);border-color:var(--rd-ctrl-line);box-shadow:var(--rd-float-shadow);">
+                  <button type="button" onclick="locateNovelDirCurrent()" class="flex-1 min-w-0 h-9 px-3 rounded-full flex items-center gap-1.5 text-left rd-pressable" style="background:var(--rd-ctrl-circle);color:var(--rd-ctrl-primary);">
+                    ${icon('locate', 14)}
+                    <span class="text-[12px] font-semibold truncate flex-1">${capsuleTitle}</span>
+                    <span class="text-[11px] rd-num shrink-0 opacity-75">${capsuleProgress}</span>
+                  </button>
+                  <button type="button" onclick="scrollListContainer('novel-dir-list','top')" class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 rd-pressable" style="background:var(--rd-ctrl-soft);color:var(--rd-ctrl-ink);" title="跳到顶部">${icon('toTop', 15)}</button>
+                  <button type="button" onclick="scrollListContainer('novel-dir-list','bottom')" class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 rd-pressable" style="background:var(--rd-ctrl-soft);color:var(--rd-ctrl-ink);" title="跳到底部">${icon('toBottom', 15)}</button>
+                </div>
               </div>
             ` : `
-              <div class="space-y-0 overflow-y-auto rd-scroll flex-1">
+              <div id="novel-bm-list" class="-mx-4 px-4 pt-1 ${dirListPb} space-y-0 overflow-y-auto rd-scroll flex-1 min-h-0">
                 ${bms.length === 0 ? `
-                  <div class="p-6 text-center text-[12px] rounded-[12px] border" style="background:var(--rd-ctrl-card-solid);border-color:var(--rd-ctrl-line);color:var(--rd-ctrl-muted);">暂无书签，可在控制栏一键添加或沉浸阅读下拉添加</div>
+                  <div class="mt-3 p-6 text-center text-[13px] rounded-[14px] border" style="background:var(--rd-ctrl-card-solid);border-color:var(--rd-ctrl-line);color:var(--rd-ctrl-muted);">暂无书签，点击底部按钮或控制栏可添加</div>
                 ` : bms.map(b => `
-                  <button type="button" onclick="jumpNovelBookmark(${b.chIdx}, ${Math.round(b.pct)})" class="w-full min-h-[68px] py-[9px] px-2.5 text-left rd-pressable" style="border-bottom:0.5px solid var(--rd-ctrl-line);">
+                  <button type="button" onclick="jumpNovelBookmark(${b.chIdx}, ${Math.round(b.pct)})" class="w-full min-h-[72px] py-2.5 px-2.5 text-left rd-pressable" style="border-bottom:0.5px solid var(--rd-ctrl-line);">
                     <div class="flex items-center justify-between gap-2">
-                      <span class="text-[11px] font-medium truncate" style="color:var(--rd-ctrl-ink);">${b.title}</span>
-                      <span class="text-[9.5px] rd-num shrink-0" style="color:var(--rd-ctrl-muted);">${b.pct}%</span>
+                      <span class="text-[13px] font-medium truncate" style="color:var(--rd-ctrl-ink);">${b.title}</span>
+                      <span class="text-[11px] rd-num shrink-0" style="color:var(--rd-ctrl-muted);">${b.pct}%</span>
                     </div>
-                    <div class="flex items-stretch gap-2 mt-1">
-                      <div class="w-[1.5px] rounded-full shrink-0" style="background:var(--rd-ctrl-accent);"></div>
-                      <div class="text-[10px] leading-[15px] line-clamp-2 flex-1 min-w-0" style="color:var(--rd-ctrl-muted);">${b.excerpt}</div>
+                    <div class="flex items-stretch gap-2 mt-1.5">
+                      <div class="w-[2px] rounded-full shrink-0" style="background:var(--rd-ctrl-accent);"></div>
+                      <div class="text-[11.5px] leading-[17px] line-clamp-2 flex-1 min-w-0" style="color:var(--rd-ctrl-muted);">${b.excerpt}</div>
                     </div>
                   </button>
                 `).join('')}
+              </div>
+              <div class="absolute bottom-0 left-0 right-0 px-3.5 ${dirBarBoxCls} z-20 pointer-events-none" style="background:${dirBarGradient};">
+                <div class="pointer-events-auto p-1.5 rounded-full border flex items-center rd-glass-heavy" style="background:var(--rd-ctrl-card-solid);border-color:var(--rd-ctrl-line);box-shadow:var(--rd-float-shadow);">
+                  <button type="button" onclick="toggleNovelBookmark()" class="w-full h-9 px-4 rounded-full flex items-center justify-center gap-1.5 text-[12.5px] font-semibold rd-pressable" style="${isCurBm?'background:var(--rd-ctrl-circle);color:var(--rd-ctrl-primary);':'background:var(--rd-ctrl-primary);color:var(--rd-ctrl-on-primary);'}">
+                    ${icon(isCurBm ? 'bookmarkFill' : 'bookmark', 14)}
+                    <span>${isCurBm ? '已收藏当前页书签 · 点击移除' : '添加当前页书签'}</span>
+                  </button>
+                </div>
               </div>
             `}
           `;
@@ -6279,9 +6895,10 @@
         const sheetBackdropCls = isTablet
           ? (isSideSheet ? 'flex justify-end items-stretch p-3' : 'flex items-center justify-center p-5')
           : 'flex items-end';
+        const sheetPadBottom = activeSheet === 'directory' ? 'pb-0' : (isTablet ? 'pb-4' : (state.systemNavBarMode !== 'threeKey' ? 'pb-7' : 'pb-5'));
         const sheetCardCls = isTablet
-          ? (isSideSheet ? 'w-[348px] h-full rounded-[22px] p-4 border' : 'w-[420px] max-h-[86%] rounded-[22px] p-4 border overflow-hidden')
-          : 'w-full rounded-t-[24px] px-4 pb-5 border-t';
+          ? (isSideSheet ? `relative w-[348px] h-full rounded-[22px] px-4 pt-4 ${sheetPadBottom} border overflow-hidden` : 'relative w-[420px] max-h-[86%] rounded-[22px] p-4 border overflow-hidden')
+          : `relative w-full rounded-t-[24px] px-4 ${sheetPadBottom} border-t overflow-hidden`;
         const sheetCardStyle = isTablet
           ? 'background:var(--rd-ctrl-shell);border-color:var(--rd-ctrl-line);box-shadow:var(--rd-e3-shadow);'
           : `${isCompactSheet ? 'max-height:78%;' : 'height:78%;'}background:var(--rd-ctrl-shell);border-color:var(--rd-ctrl-line);box-shadow:var(--rd-e3-shadow);`;
@@ -6293,7 +6910,7 @@
                   <div class="w-9 h-[4px] rounded-full" style="background:var(--rd-ctrl-handle);"></div>
                 </div>
               ` : ''}
-              <div class="flex items-center justify-between mb-3 shrink-0">
+              <div class="flex items-center justify-between ${activeSheet === 'directory' ? 'mb-2.5' : 'mb-3'} shrink-0">
                 <span class="text-[18px] font-semibold" style="color:var(--rd-ctrl-ink);">${sheetTitles[activeSheet]}</span>
                 <button type="button" onclick="setNovelSheet('none')" class="w-8 h-8 rounded-full flex items-center justify-center rd-pressable" style="background:var(--rd-ctrl-soft);color:var(--rd-ctrl-muted);" title="关闭">${icon('close', 16)}</button>
               </div>
@@ -6314,7 +6931,7 @@
       const capLabel = state.novelSession === 'autoPage' ? '自动翻页' : '朗读';
       const capShadow = paper.scheme === 'night' ? '0 3px 10px rgba(0, 0, 0, 0.34)' : '0 3px 8px rgba(70, 52, 35, 0.08)';
       const capLeading = state.novelSession === 'autoPage'
-        ? `<span class="w-4 h-4 rounded-full inline-flex items-center justify-center shrink-0 text-[9.5px] font-semibold rd-num" style="background:var(--rd-ctrl-primary);color:var(--rd-ctrl-on-primary);"><span id="novel-capsule-countdown">${Math.max(0, Math.trunc(state.novelAutoRem))}</span></span>`
+        ? `<span class="w-4 h-4 rounded-full inline-flex items-center justify-center shrink-0 text-[11px] font-semibold rd-num" style="background:var(--rd-ctrl-primary);color:var(--rd-ctrl-on-primary);"><span id="novel-capsule-countdown">${Math.max(0, Math.trunc(state.novelAutoRem))}</span></span>`
         : `<span class="w-4 h-4 inline-flex items-center justify-center shrink-0" style="color:var(--rd-ctrl-primary);">${icon('headphones', 11, 'currentColor', 1.8)}</span>`;
       const capsule = hasActiveCapsule ? `
         <button type="button" id="novel-session-capsule" onclick="event.stopPropagation();toggleNovelPlayback('${state.novelSession}')" title="${isCapPlaying ? '暂停' : '继续'}${capLabel}" class="h-[24px] rounded-[12px] pl-[5px] pr-[4px] ${state.novelSession==='autoPage'?'min-w-[96px]':'min-w-[94px]'} border inline-flex items-center justify-between gap-[5px] cursor-pointer rd-pressable shrink-0 rd-client-frosted-bar ${capsuleAnimCls}" style="background:var(--rd-ctrl-card-solid);border-color:var(--rd-ctrl-line);color:var(--rd-ctrl-ink);box-shadow:${capShadow};font-family:var(--rd-sans);letter-spacing:0;line-height:1;">
@@ -6349,7 +6966,7 @@
           </div>
         </div>
         <div class="max-w-[680px] mx-auto w-full min-h-[24px] flex items-center justify-between text-[11px] pt-2 rd-num" style="color:${paper.meta};font-family:var(--rd-sans);">
-          <span>第 ${state.novelChapterIdx * 2 + 1} 页 · ${curCh.title}</span>
+          <span>第 ${state.novelChapterIdx * 2 + 1} 页 · ${novelMeta.chTitle}</span>
           <div class="flex items-center gap-2"><span>第 ${state.novelChapterIdx * 2 + 2} 页 · <span id="novel-footer-progress">${state.novelProgressPct}%</span></span>${hasActiveCapsule ? capsule : '<span>· 12:50 · 100%</span>'}</div>
         </div>
       ` : `
@@ -6358,7 +6975,7 @@
             ${curCh.paras.map((p, idx) => renderNovelPara(p, idx === 1 && highlightBody)).join('')}
           </div>
           <div class="min-h-[24px] flex items-center justify-between text-[11px] pt-2 rd-num" style="color:${paper.meta};font-family:var(--rd-sans);">
-            <span><span id="novel-footer-progress">${state.novelProgressPct}%</span> · 第 ${state.novelChapterIdx + 1} / 1663 章</span>
+            <span><span id="novel-footer-progress">${state.novelProgressPct}%</span> · ${novelMeta.ordinalText}</span>
             ${hasActiveCapsule ? capsule : '<span>12:50 · 100%</span>'}
           </div>
         </div>
@@ -6413,19 +7030,42 @@
     function renderMangaDirListMarkup() {
       const q = (state.mangaDirSearch || '').trim().toLowerCase();
       let list = MANGA_CHAPTERS
-        .map((c, idx) => ({ c, idx }))
+        .map((c, idx) => ({ c, idx, vol: idx < 4 ? '第一卷 · 乌坦城篇' : '第二卷 · 魔兽山脉篇' }))
         .filter(item => !q || item.c.toLowerCase().includes(q));
       if (state.mangaDirReversed) list = list.slice().reverse();
       if (list.length === 0) {
-        return `<div class="py-8 text-center text-[12.5px]" style="color:var(--rd-muted);">未找到匹配的章节</div>`;
+        return `<div class="py-8 text-center text-[13px]" style="color:var(--rd-muted);">未找到匹配的章节</div>`;
       }
-      return list.map(({ c, idx }) => {
+      if (state.mangaDirViewMode === 'grid') {
+        return `<div class="grid grid-cols-3 gap-2 pt-2">
+          ${list.map(({ c, idx }) => {
+            const cur = idx === state.mangaChapterIdx;
+            const num = c.split(' ')[0];
+            return `<button type="button" ${cur ? 'data-current-chapter="true"' : ''} onclick="selectMangaChapter(${idx})" class="h-[44px] px-2 rounded-[10px] border flex items-center justify-center text-[13px] rd-num rd-pressable" style="${cur ? 'background:var(--rd-primary-soft);border-color:var(--rd-primary-border);color:var(--rd-primary);font-weight:600;' : 'background:var(--rd-sunken);border-color:var(--rd-line);color:var(--rd-ink);'}">${num}</button>`;
+          }).join('')}
+        </div>`;
+      }
+      let lastVol = '';
+      return list.map(({ c, idx, vol }, pos) => {
         const cur = idx === state.mangaChapterIdx;
-        return `
-          <button type="button" ${cur ? 'data-current-chapter="true"' : ''} onclick="selectMangaChapter(${idx})" class="w-full h-12 px-3 rounded-[12px] flex items-center justify-between relative text-left rd-pressable shrink-0" style="background:${cur?'var(--rd-primary-soft)':'var(--rd-sunken)'};color:${cur?'var(--rd-primary)':'var(--rd-ink)'};font-weight:${cur?600:400};">
-            ${cur?`<div class="absolute left-0 top-2.5 bottom-2.5 w-[3px] rounded-r-full" style="background:var(--rd-primary);"></div>`:''}
-            <span class="text-[14px] truncate">${c}</span>
-            <span class="flex items-center gap-2 text-[12px] shrink-0">${cur?'正在读':''}${icon('download', 15)}</span>
+        const header = state.mangaDirGrouped && vol !== lastVol ? (() => {
+          lastVol = vol;
+          return `<div class="min-h-[30px] px-2.5 pt-2.5 pb-1 text-[11.5px] font-semibold flex items-center justify-between" style="color:var(--rd-muted);"><span>${vol}</span></div>`;
+        })() : '';
+        const nextItem = pos + 1 < list.length ? list[pos + 1] : null;
+        const nextIsCur = nextItem && nextItem.idx === state.mangaChapterIdx;
+        const nextStartsGroup = state.mangaDirGrouped && nextItem && nextItem.vol !== vol;
+        const showDivider = !cur && !nextIsCur && !nextStartsGroup && pos < list.length - 1;
+        const cached = idx < 4;
+        const statusIcon = cached
+          ? `<span class="inline-flex items-center justify-center shrink-0" style="color:var(--rd-primary);opacity:0.65;" title="已缓存" aria-label="已缓存">${icon('checkCircle', 14, 'currentColor', 1.7)}</span>`
+          : `<span class="inline-flex items-center justify-center shrink-0" style="color:var(--rd-subtle);" title="未缓存">${icon('download', 14)}</span>`;
+        return `${header}
+          <button type="button" ${cur ? 'data-current-chapter="true"' : ''} onclick="selectMangaChapter(${idx})" class="w-full min-h-[43px] py-2 px-2.5 rounded-[10px] flex items-center justify-between gap-2 relative text-left rd-pressable shrink-0" style="${cur?'background:var(--rd-primary-soft);color:var(--rd-primary);font-weight:600;':'background:transparent;color:var(--rd-ink);font-weight:400;'}">
+            ${cur?`<div class="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full" style="background:var(--rd-primary);"></div>`:''}
+            <span class="text-[13.5px] leading-[1.35] truncate ${cur ? 'pl-1.5' : ''}">${c}</span>
+            <span class="flex items-center gap-2 shrink-0">${cur?`<span class="px-1.5 py-0.5 rounded-[6px] text-[11px] font-semibold" style="background:var(--rd-primary);color:var(--rd-on-primary);">在读</span>`:''}${statusIcon}</span>
+            ${showDivider ? `<div class="absolute left-2.5 right-2.5 bottom-0 h-[0.5px]" style="background:var(--rd-line);"></div>` : ''}
           </button>
         `;
       }).join('');
@@ -6447,22 +7087,37 @@
         const sheetTitles = { directory: '章节目录', mode: '阅读方式', settings: '漫画阅读设置' };
         let body = '';
         if (state.mangaSub === 'directory') {
+          const isMangaGesturePhone = state.device !== 'tablet' && state.systemNavBarMode !== 'threeKey';
+          const mDirListPb = isMangaGesturePhone ? 'pb-[98px]' : 'pb-[80px]';
+          const mDirBarBoxCls = isMangaGesturePhone ? 'pb-[26px] pt-8' : 'pb-3.5 pt-7';
+          const mDirBarGradient = `linear-gradient(to top, var(--rd-elevated) 0%, var(--rd-elevated) ${isMangaGesturePhone ? '44%' : '32%'}, transparent 100%)`;
           body = `
-            <div class="h-9 rounded-full px-3 flex items-center gap-2 mb-3 shrink-0" style="background:var(--rd-sunken);">
-              <span style="color:var(--rd-muted);">${icon('search', 15)}</span>
-              <input id="manga-dir-search-input" type="text" value="${escapeAttr(state.mangaDirSearch)}" oninput="onMangaDirSearchInput(this.value)" placeholder="搜索话名或序号…" class="flex-1 min-w-0 h-full bg-transparent text-[13px] outline-none" style="color:var(--rd-ink);" />
-              <button id="manga-dir-search-clear" type="button" onclick="state.mangaDirSearch='';render()" class="w-5 h-5 rounded-full items-center justify-center shrink-0 rd-pressable" style="display:${state.mangaDirSearch?'inline-flex':'none'};background:var(--rd-line-strong);color:var(--rd-elevated);">${icon('close', 11)}</button>
-            </div>
-            <div class="flex items-center justify-between text-[12px] mb-2 shrink-0 gap-2" style="color:var(--rd-muted);">
-              <button type="button" onclick="locateMangaDirCurrent()" class="flex items-center gap-1 font-medium rd-pressable" style="color:var(--rd-primary);">${icon('locate', 14)}<span>定位当前话</span></button>
+            <div id="manga-dir-fixed-hdr" class="-mx-4 px-4 pb-2.5 border-b relative z-10 shrink-0 transition-shadow duration-150" style="background:var(--rd-elevated);border-color:var(--rd-line);">
               <div class="flex items-center gap-2">
-                <button type="button" onclick="scrollListContainer('manga-dir-list','top')" class="inline-flex items-center gap-0.5 font-medium rd-pressable" style="color:var(--rd-ink);">${icon('toTop', 13)}<span>顶部</span></button>
-                <button type="button" onclick="scrollListContainer('manga-dir-list','bottom')" class="inline-flex items-center gap-0.5 font-medium rd-pressable" style="color:var(--rd-ink);">${icon('toBottom', 13)}<span>底部</span></button>
-                <button type="button" onclick="state.mangaDirReversed=!state.mangaDirReversed;render()" class="font-medium rd-pressable" style="color:${state.mangaDirReversed?'var(--rd-primary)':'var(--rd-muted)'};">${state.mangaDirReversed?'倒序 ↓↑':'正序 ↑↓'}</button>
+                <div class="flex-1 min-w-0 h-9 rounded-full px-3 flex items-center gap-2 border" style="background:var(--rd-sunken);border-color:var(--rd-line);">
+                  <span style="color:var(--rd-muted);">${icon('search', 14)}</span>
+                  <input id="manga-dir-search-input" type="text" value="${escapeAttr(state.mangaDirSearch)}" oninput="onMangaDirSearchInput(this.value)" placeholder="搜索话名或序号…" class="flex-1 min-w-0 h-full bg-transparent text-[13px] outline-none" style="color:var(--rd-ink);" />
+                  <button id="manga-dir-search-clear" type="button" onclick="state.mangaDirSearch='';render()" class="w-5 h-5 rounded-full items-center justify-center shrink-0 rd-pressable" style="display:${state.mangaDirSearch?'inline-flex':'none'};background:var(--rd-line-strong);color:var(--rd-elevated);">${icon('close', 11)}</button>
+                </div>
+                <button type="button" onclick="state.mangaDirViewMode=state.mangaDirViewMode==='list'?'grid':'list';render()" class="w-9 h-9 rounded-full border flex items-center justify-center shrink-0 rd-pressable" style="background:var(--rd-surface);border-color:var(--rd-line);color:var(--rd-primary);" title="${state.mangaDirViewMode==='list'?'切换宫格视图':'切换列表视图'}">${icon(state.mangaDirViewMode==='list'?'grid':'list', 15)}</button>
+                <button type="button" onclick="state.mangaDirReversed=!state.mangaDirReversed;render()" class="h-9 px-3 rounded-full border flex items-center gap-1.5 text-[12px] shrink-0 rd-pressable" style="background:${state.mangaDirReversed?'var(--rd-primary-soft)':'var(--rd-surface)'};border-color:${state.mangaDirReversed?'var(--rd-primary-border)':'var(--rd-line)'};color:${state.mangaDirReversed?'var(--rd-primary)':'var(--rd-ink)'};font-weight:${state.mangaDirReversed?600:500};" title="切换正倒序">
+                  ${icon('sort', 14)}<span>${state.mangaDirReversed ? '倒序' : '正序'}</span>
+                </button>
               </div>
             </div>
-            <div id="manga-dir-list" class="space-y-1.5 flex-1 min-h-0 overflow-y-auto rd-scroll">
+            <div id="manga-dir-list" class="-mx-4 px-4 pt-1 ${mDirListPb} flex-1 min-h-0 overflow-y-auto rd-scroll">
               ${renderMangaDirListMarkup()}
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 px-3.5 ${mDirBarBoxCls} z-20 pointer-events-none" style="background:${mDirBarGradient};">
+              <div class="pointer-events-auto p-1.5 rounded-full border flex items-center gap-1.5 rd-glass-heavy" style="background:var(--rd-float-bg);border-color:var(--rd-float-border);box-shadow:var(--rd-float-shadow);">
+                <button type="button" onclick="locateMangaDirCurrent()" class="flex-1 min-w-0 h-9 px-3 rounded-full flex items-center gap-1.5 text-left rd-pressable" style="background:var(--rd-primary-soft);color:var(--rd-primary);">
+                  ${icon('locate', 14)}
+                  <span class="text-[12px] font-semibold truncate flex-1">${curChTitle}</span>
+                  <span class="text-[11px] rd-num shrink-0 opacity-75">${state.mangaChapterIdx + 1}/${MANGA_CHAPTERS.length}</span>
+                </button>
+                <button type="button" onclick="scrollListContainer('manga-dir-list','top')" class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 rd-pressable" style="background:var(--rd-sunken);color:var(--rd-ink);" title="跳到顶部">${icon('toTop', 15)}</button>
+                <button type="button" onclick="scrollListContainer('manga-dir-list','bottom')" class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 rd-pressable" style="background:var(--rd-sunken);color:var(--rd-ink);" title="跳到底部">${icon('toBottom', 15)}</button>
+              </div>
             </div>
           `;
         } else if (state.mangaSub === 'mode') {
@@ -6518,15 +7173,16 @@
         const mangaSheetBackdrop = isTablet
           ? (isMangaSideSheet ? 'flex justify-end items-stretch p-3' : 'flex items-center justify-center p-5')
           : 'flex items-end';
+        const mangaPhoneNonDirPb = state.systemNavBarMode !== 'threeKey' ? 'pb-7' : 'pb-6';
         const mangaSheetCard = isTablet
-          ? (isMangaSideSheet ? 'w-[336px] h-full rounded-[22px] p-4 border flex flex-col' : 'w-[400px] rounded-[22px] p-5 border flex flex-col')
-          : 'w-full rounded-t-[24px] p-4 pb-6 border-t flex flex-col';
+          ? (isMangaSideSheet ? `relative w-[336px] h-full rounded-[22px] px-4 pt-4 ${state.mangaSub==='directory'?'pb-0':'pb-4'} border flex flex-col overflow-hidden` : 'relative w-[400px] rounded-[22px] p-5 border flex flex-col overflow-hidden')
+          : `relative w-full rounded-t-[24px] px-4 pt-4 ${state.mangaSub==='directory'?'pb-0':mangaPhoneNonDirPb} border-t flex flex-col overflow-hidden`;
         const mangaSheetStyle = `${isMangaDirPhone ? 'height:78%;' : ''}background:var(--rd-elevated);border-color:var(--rd-line);box-shadow:var(--rd-e3-shadow);`;
         sheet = `
           <div onclick="setMangaSub('controls')" class="absolute inset-0 z-30 rd-modal-scrim ${mangaSheetBackdrop}" style="background:var(--rd-scrim);">
             <div onclick="event.stopPropagation()" class="${mangaSheetCard} rd-client-frosted-sheet ${mangaSheetCls}" style="${mangaSheetStyle}">
               ${!isTablet ? `<div class="w-9 h-1 rounded-full mx-auto mb-3 shrink-0" style="background:var(--rd-line-strong);"></div>` : ''}
-              <div class="flex items-center justify-between mb-3.5 shrink-0">
+              <div class="flex items-center justify-between ${state.mangaSub==='directory'?'mb-2.5':'mb-3.5'} shrink-0">
                 <div class="text-[18px] font-semibold" style="color:var(--rd-ink);">${sheetTitles[state.mangaSub]}</div>
                 <button type="button" onclick="setMangaSub('controls')" class="w-8 h-8 rounded-full flex items-center justify-center rd-pressable" style="background:var(--rd-sunken);color:var(--rd-muted);">${icon('close', 16)}</button>
               </div>
@@ -6548,7 +7204,7 @@
                 ${[
                   ['bookOpen', '漫画详情', "state.mangaSub='controls';setScreen('detail')"],
                   ['refresh', '重新加载本话', "refreshMangaChapter()"],
-                  ['download', '下载本话 / 全书', "state.mangaSub='controls';setScreen('downloads')"],
+                  ['download', '下载本话 / 全书', "state.mangaSub='controls';state.mangaDownloadOpen=true;render()"],
                 ].map(([ico, lbl, act], idx) => `
                   <button type="button" onclick="${act}" class="w-full h-11 px-3.5 flex items-center gap-2.5 text-[13.5px] font-medium text-left rd-pressable" style="${idx>0?'border-top:1px solid var(--rd-line);':''}color:var(--rd-ink);">
                     <span style="color:var(--rd-primary);">${icon(ico, 16)}</span><span>${lbl}</span>
@@ -6556,6 +7212,31 @@
                 `).join('')}
               </div>
             </div>
+          </div>
+        </div>
+      ` : '';
+
+      const mangaDownloadSheet = state.mangaDownloadOpen ? `
+        <div onclick="state.mangaDownloadOpen=false;render()" class="absolute inset-0 z-30 rd-modal-scrim flex ${state.device==='tablet'?'items-center justify-center p-5':'items-end'}" style="background:var(--rd-scrim);">
+          <div onclick="event.stopPropagation()" class="${state.device==='tablet'?'w-[380px] rounded-[22px] p-5 border':`w-full rounded-t-[24px] p-4 ${isPhoneGestureNav()?'pb-7':'pb-6'} border-t`} rd-client-frosted-sheet" style="background:var(--rd-elevated);border-color:var(--rd-line);box-shadow:var(--rd-e3-shadow);">
+            ${state.device!=='tablet' ? `<div class="w-9 h-1 rounded-full mx-auto mb-3" style="background:var(--rd-line-strong);"></div>` : ''}
+            <div class="flex items-center justify-between mb-3">
+              <div class="text-[18px] font-semibold" style="color:var(--rd-ink);">缓存漫画章节</div>
+              <button type="button" onclick="state.mangaDownloadOpen=false;render()" class="w-8 h-8 rounded-full flex items-center justify-center rd-pressable" style="background:var(--rd-sunken);color:var(--rd-muted);">${icon('close', 16)}</button>
+            </div>
+            <div class="rounded-[14px] border overflow-hidden mb-3" style="background:var(--rd-surface);border-color:var(--rd-line);">
+              ${[['current', '仅缓存当前话', curChTitle], ['fromCurrent', '从当前话往后缓存', `共 ${Math.max(1, MANGA_CHAPTERS.length - state.mangaChapterIdx)} 话`], ['all', '缓存全书已更新章节', `共 ${MANGA_CHAPTERS.length} 话`]].map(([rk, rl, rs], idx) => {
+                const act = state.mangaDownloadRange === rk;
+                return `<button type="button" onclick="state.mangaDownloadRange='${rk}';render()" class="w-full px-3.5 min-h-[52px] py-2 flex items-center justify-between text-left rd-pressable" style="${idx>0?'border-top:1px solid var(--rd-line);':''}">
+                  <div>
+                    <div class="text-[14.5px] font-medium" style="color:${act?'var(--rd-primary)':'var(--rd-ink)'};">${rl}</div>
+                    <div class="text-[12px] rd-num" style="color:var(--rd-muted);">${rs}</div>
+                  </div>
+                  ${act ? `<span style="color:var(--rd-primary);">${icon('check', 16)}</span>` : ''}
+                </button>`;
+              }).join('')}
+            </div>
+            <button type="button" onclick="state.mangaDownloadOpen=false;showReaderToast('manga','已加入离线下载队列')" class="w-full h-11 rounded-full text-[14px] font-semibold rd-pressable" style="background:var(--rd-primary);color:var(--rd-on-primary);">开始缓存</button>
           </div>
         </div>
       ` : '';
@@ -6581,33 +7262,33 @@
       return `
         <div class="flex-1 flex flex-col overflow-hidden relative" style="background:var(--rd-canvas);">
           ${!mangaHidden ? renderFloatingTopBar(
-            `<button type="button" onclick="state.mangaSub='controls';navBack('bookshelf')" class="w-9 h-9 rounded-full flex items-center justify-center rd-pressable" style="color:var(--rd-ink);">${icon('arrowLeft', 19)}</button>`,
+            `<button type="button" onclick="state.mangaSub='controls';navBack('bookshelf')" class="w-9 h-9 rounded-full flex items-center justify-center rd-pressable" style="color:var(--rd-ink);">${icon('arrowLeft', 20)}</button>`,
             mangaBookTitle,
             `<button type="button" onclick="state.mangaSub='controls';openSourceSwitch('manga')" class="h-8 pl-2 pr-2.5 rounded-full border text-[12px] leading-none font-medium inline-flex items-center justify-center gap-[3px] whitespace-nowrap rd-pressable" style="background:var(--rd-surface);border-color:var(--rd-line);color:var(--rd-ink);">${icon('swap', 15, 'currentColor', 1.65)}<span class="leading-none">换源</span></button>
-             <button type="button" onclick="setMangaSub(state.mangaSub==='more'?'controls':'more')" class="w-8 h-8 rounded-full flex items-center justify-center rd-pressable" style="${state.mangaSub==='more'?'background:var(--rd-primary-soft);color:var(--rd-primary);':'color:var(--rd-ink);'}">${icon('moreH', 18)}</button>`,
+             <button type="button" onclick="setMangaSub(state.mangaSub==='more'?'controls':'more')" class="w-9 h-9 rounded-full flex items-center justify-center rd-pressable" style="${state.mangaSub==='more'?'background:var(--rd-primary-soft);color:var(--rd-primary);':'color:var(--rd-ink);'}">${icon('moreH', 19)}</button>`,
             mangaSubline,
             true,
             mangaTopAnimCls,
-            { forcePill: true }
+            { forcePill: true, leftAligned: true }
           ) : ''}
 
           <div onclick="if(state.mangaSub==='more'){setMangaSub('controls');}else if(state.mangaCtrlMode==='hidden'){setMangaCtrlMode('open');}else{setMangaCtrlMode('hidden');}" class="flex-1 overflow-hidden relative cursor-pointer">
             <div id="manga-art-canvas" class="w-full h-full" style="filter:${mangaBrightFilter};">${mangaPageArt()}</div>
             ${mangaHidden ? (state.mangaPageNum ? `
-              <div class="absolute bottom-3 left-3 z-10 px-2.5 py-1 rounded-full border text-[11px] font-medium rd-num pointer-events-none" style="background:var(--rd-veil-bg);border-color:var(--rd-veil-border);color:var(--rd-ink);">
+              <div class="absolute ${isPhoneGestureNav() ? 'bottom-[24px]' : 'bottom-3'} left-3 z-10 px-2.5 py-1 rounded-full border text-[11px] font-medium rd-num pointer-events-none" style="background:var(--rd-veil-bg);border-color:var(--rd-veil-border);color:var(--rd-ink);">
                 第 ${mangaChName.split(' ')[0] || '06'} 话 · <span id="manga-page-hidden-readout">${state.mangaPage}</span> / 24
               </div>
             ` : '') : (state.mangaSub === 'pullEnd' ? (() => {
               const nextMangaIdx = state.mangaChapterIdx + 1;
               const nextMangaCh = MANGA_CHAPTERS[nextMangaIdx];
               return `
-              <button type="button" onclick="event.stopPropagation();${nextMangaCh ? `selectMangaChapter(${nextMangaIdx})` : "setMangaSub('controls');showReaderToast('manga','已是最新一话')"}" class="w-full absolute bottom-0 left-0 right-0 h-14 flex items-center justify-center gap-2 border-t z-10 rd-pressable" style="background:var(--rd-glass-heavy);border-color:var(--rd-line);color:var(--rd-primary);">
+              <button type="button" onclick="event.stopPropagation();${nextMangaCh ? `selectMangaChapter(${nextMangaIdx})` : "setMangaSub('controls');showReaderToast('manga','已是最新一话')"}" class="w-full absolute bottom-0 left-0 right-0 ${isPhoneGestureNav() ? 'h-[66px] pb-[18px]' : 'h-14'} flex items-center justify-center gap-2 border-t z-10 rd-pressable" style="background:var(--rd-glass-heavy);border-color:var(--rd-line);color:var(--rd-primary);">
                 ${icon('locate', 15)}
                 <span class="text-[13px] font-medium">${nextMangaCh ? `点击进入下一话：${nextMangaCh}` : '已读至最新一话 · 返回继续'}</span>
               </button>
             `;
             })() : `
-              <div onclick="event.stopPropagation()" class="absolute bottom-4 ${mangaDockPosCls} z-20 rounded-[22px] border p-3 rd-glass-heavy rd-client-frosted-panel ${mangaDockAnimCls}" style="background:var(--rd-float-bg);border-color:var(--rd-float-border);box-shadow:var(--rd-float-shadow);">
+              <div onclick="event.stopPropagation()" class="absolute ${isPhoneGestureNav() ? 'bottom-[24px]' : 'bottom-4'} ${mangaDockPosCls} z-20 rounded-[22px] border p-3 rd-glass-heavy rd-client-frosted-panel ${mangaDockAnimCls}" style="background:var(--rd-float-bg);border-color:var(--rd-float-border);box-shadow:var(--rd-float-shadow);">
                 <div class="flex items-center gap-3 px-1">
                   <input id="manga-page-slider" type="range" min="1" max="24" value="${state.mangaPage}" style="--val:${mangaPagePct}%;" oninput="setMangaPageSlider(this.value, this)" class="flex-1 rd-slider"/>
                   <span id="manga-page-readout" class="text-[12px] font-medium rd-num shrink-0" style="color:var(--rd-muted);">${state.mangaPage} / 24 页</span>
@@ -6623,6 +7304,7 @@
             `)}
           </div>
           ${mangaMorePopover}
+          ${mangaDownloadSheet}
           ${mangaToastBanner}
           ${sheet}
         </div>
@@ -6681,7 +7363,7 @@
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-1.5 min-w-0">
                   <span class="text-[14px] font-semibold truncate" style="color:var(--rd-ink);">${c.name}</span>
-                  <span class="px-1.5 py-[1px] rounded-[4px] text-[10px] font-bold shrink-0" style="background:var(--rd-primary);color:var(--rd-on-primary);">当前</span>
+                  <span class="px-1.5 py-[1px] rounded-[6px] text-[11px] font-bold shrink-0" style="background:var(--rd-primary);color:var(--rd-on-primary);">当前</span>
                 </div>
                 <div class="text-[12px] truncate mt-0.5" style="color:var(--rd-muted);">${c.ch}</div>
               </div>
@@ -6732,7 +7414,7 @@
 
       return `
         <div onclick="closeSourceSwitch()" class="absolute inset-0 z-30 rd-modal-scrim ${isTablet ? 'flex justify-end items-stretch p-3' : 'flex items-end'}" style="background:var(--rd-scrim);">
-          <div onclick="event.stopPropagation()" class="${isTablet ? 'w-[376px] h-full rounded-[22px] px-4 pt-3 pb-4 border' : 'w-full rounded-t-[24px] px-4 pt-2 pb-6 border-t min-h-[340px] max-h-[82%]'} rd-client-frosted-sheet ${ssAnimCls} flex flex-col overflow-hidden" style="background:var(--rd-elevated);border-color:var(--rd-line);box-shadow:var(--rd-e3-shadow);">
+          <div onclick="event.stopPropagation()" class="${isTablet ? 'w-[376px] h-full rounded-[22px] px-4 pt-3 pb-4 border' : `w-full rounded-t-[24px] px-4 pt-2 ${isPhoneGestureNav()?'pb-7':'pb-6'} border-t min-h-[340px] max-h-[82%]`} rd-client-frosted-sheet ${ssAnimCls} flex flex-col overflow-hidden" style="background:var(--rd-elevated);border-color:var(--rd-line);box-shadow:var(--rd-e3-shadow);">
             ${!isTablet ? `<div class="w-[34px] h-1 rounded-full mx-auto mb-2 shrink-0" style="background:var(--rd-line-strong);"></div>` : ''}
 
             <!-- Integrated Cover Hero: 70x98 cover + Title/Author/CurrentChapter + embedded Search -->
@@ -6743,15 +7425,15 @@
                   <div class="flex items-start gap-1.5 min-w-0">
                     <div class="text-[16px] font-bold leading-[21px] line-clamp-2 flex-1 min-w-0" style="color:var(--rd-ink);">${bookTitle}</div>
                     ${discovering ? `
-                      <button type="button" onclick="stopSourceSwitchDiscovery()" class="h-[26px] px-2 rounded-[8px] text-[11.5px] font-semibold flex items-center gap-1 shrink-0 rd-pressable" style="background:var(--rd-warning-soft);color:var(--rd-warning);">
-                        ${icon('close', 11)}<span>停止</span>
+                      <button type="button" onclick="stopSourceSwitchDiscovery()" class="h-8 px-3 rounded-full text-[12px] font-semibold flex items-center gap-1 shrink-0 rd-pressable" style="background:var(--rd-warning-soft);color:var(--rd-warning);">
+                        ${icon('close', 12)}<span>停止</span>
                       </button>
                     ` : `
-                      <button type="button" onclick="startSourceSwitchDiscovery()" class="h-[26px] px-2 rounded-[8px] text-[11.5px] font-semibold flex items-center gap-1 shrink-0 rd-pressable" style="background:var(--rd-primary-soft);color:var(--rd-primary);">
-                        ${icon('refresh', 11)}<span>重查</span>
+                      <button type="button" onclick="startSourceSwitchDiscovery()" class="h-8 px-3 rounded-full text-[12px] font-semibold flex items-center gap-1 shrink-0 rd-pressable" style="background:var(--rd-primary-soft);color:var(--rd-primary);">
+                        ${icon('refresh', 12)}<span>重查</span>
                       </button>
                     `}
-                    <button type="button" onclick="closeSourceSwitch()" aria-label="关闭更换书源" class="w-[26px] h-[26px] rounded-full flex items-center justify-center shrink-0 rd-pressable" style="color:var(--rd-ink);">${icon('close', 16)}</button>
+                    <button type="button" onclick="closeSourceSwitch()" aria-label="关闭更换书源" class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 rd-pressable" style="color:var(--rd-ink);">${icon('close', 17)}</button>
                   </div>
                   <div class="text-[12px] leading-[17px] truncate" style="color:var(--rd-muted);">${bookAuthor}</div>
                   <div class="text-[11.5px] leading-[16px] truncate opacity-85" style="color:var(--rd-muted);">当前章节：${curChSummary}</div>
@@ -6759,7 +7441,7 @@
                 <div class="h-8 rounded-full border px-2.5 flex items-center gap-1.5" style="background:var(--rd-sunken);border-color:var(--rd-line);">
                   <span style="color:var(--rd-muted);">${icon('search', 13)}</span>
                   <input id="source-switch-search-input" type="text" value="${escapeAttr(searchQ)}" oninput="onSourceSwitchSearchInput(this.value)" placeholder="筛选书源名或最新章节…" class="flex-1 min-w-0 bg-transparent text-[12.5px] outline-none" style="color:var(--rd-ink);" />
-                  <button id="source-switch-search-clear" type="button" onclick="clearSourceSwitchSearch()" class="w-4 h-4 rounded-full items-center justify-center text-[10px] rd-pressable" style="display:${searchQ ? 'inline-flex' : 'none'};background:var(--rd-surface);color:var(--rd-muted);">${icon('close', 10)}</button>
+                  <button id="source-switch-search-clear" type="button" onclick="clearSourceSwitchSearch()" class="w-4 h-4 rounded-full items-center justify-center rd-pressable" style="display:${searchQ ? 'inline-flex' : 'none'};background:var(--rd-surface);color:var(--rd-muted);">${icon('close', 10)}</button>
                 </div>
               </div>
             </div>
@@ -6806,9 +7488,12 @@
     function getFilteredDownloadItems() {
       const q = (state.downloadSearch || '').trim().toLowerCase();
       const tf = state.downloadTypeFilter || 'all';
+      const sf = state.downloadStatusFilter || 'all';
       return (state.downloadItems || []).filter(d => {
         if (tf === 'novel' && d.tp !== '小说') return false;
         if (tf === 'manga' && d.tp !== '漫画') return false;
+        if (sf === 'downloading' && d.status !== 'downloading' && d.status !== 'paused') return false;
+        if (sf === 'downloaded' && d.status !== 'done') return false;
         return !q || d.t.toLowerCase().includes(q) || d.tp.toLowerCase().includes(q) || d.d.toLowerCase().includes(q);
       });
     }
@@ -6856,7 +7541,7 @@
                 <div class="h-full rounded-full" style="width:${d.pct}%;background:${isErr?'var(--rd-danger)':'var(--rd-primary)'};"></div>
               </div>
             </div>
-            <button type="button" onclick="event.stopPropagation();handleDownloadAction('${d.id}')" class="h-7 px-3 rounded-full text-[11px] font-semibold shrink-0 rd-pressable" style="${isErr?'background:var(--rd-danger-soft);color:var(--rd-danger);':isDownloading?'background:var(--rd-primary);color:var(--rd-on-primary);':'background:var(--rd-primary-soft);color:var(--rd-primary);'}">${actLabel}</button>
+            <button type="button" onclick="event.stopPropagation();handleDownloadAction('${d.id}')" class="h-8 px-3.5 rounded-full text-[12px] font-semibold shrink-0 rd-pressable" style="${isErr?'background:var(--rd-danger-soft);color:var(--rd-danger);':isDownloading?'background:var(--rd-primary);color:var(--rd-on-primary);':'background:var(--rd-primary-soft);color:var(--rd-primary);'}">${actLabel}</button>
           </div>
         `;
       }).join('');
@@ -6973,12 +7658,14 @@
         pop: 'anim-page-pop',
         reduced: 'anim-page-reduced',
       }[state.widePaneAnim] || '';
+      const wideRail = isWideRailActive();
       const hideBottomNav = (activePane === 'downloads' && state.downloadSub === 'select')
         || (activePane === 'sources' && state.sourceBatchMode);
-      const railMaxH = hideBottomNav ? 'max-h-[calc(100%-24px)]' : 'max-h-[calc(100%-108px)]';
+      const railMaxH = (hideBottomNav || wideRail) ? 'max-h-[calc(100%-24px)]' : 'max-h-[calc(100%-108px)]';
+      const railMarginL = wideRail ? 'ml-[106px]' : 'ml-3.5';
       return `
         <div class="flex-1 flex overflow-hidden relative" style="background:var(--rd-canvas);">
-          <div class="${collapsed ? 'w-[56px]' : 'w-[172px]'} shrink-0 my-3 ml-3.5 mr-2.5 rounded-[14px] border ${railMaxH} overflow-y-auto rd-scroll self-start select-none" style="background:var(--rd-surface);border-color:var(--rd-line);box-shadow:var(--rd-e1-shadow);">
+          <div class="${collapsed ? 'w-[56px]' : 'w-[172px]'} shrink-0 my-3 ${railMarginL} mr-2.5 rounded-[14px] border ${railMaxH} overflow-y-auto rd-scroll self-start select-none" style="background:var(--rd-surface);border-color:var(--rd-line);box-shadow:var(--rd-e1-shadow);">
             <div class="h-11 px-2.5 flex items-center justify-between border-b sticky top-0 z-10" style="background:var(--rd-surface);border-color:var(--rd-line);">
               ${!collapsed ? `<span class="pl-0.5 text-[16px] font-semibold truncate" style="color:var(--rd-ink);">设置</span>` : ''}
               <button type="button" onclick="toggleWideSettingsCollapsed()" class="w-8 h-8 rounded-[9px] flex items-center justify-center shrink-0 ${collapsed ? 'mx-auto' : 'ml-auto'} rd-pressable" style="background:var(--rd-primary-soft);color:var(--rd-primary);" title="${collapsed ? '展开设置栏' : '收起设置栏'}">
@@ -7002,7 +7689,7 @@
               </div>
             `).join('')}
           </div>
-          <div class="rd-tablet-pane-card flex-1 min-w-0 mt-3 ${hideBottomNav ? 'mb-3' : 'mb-[92px]'} mr-3.5 rounded-[20px] border overflow-hidden flex flex-col relative" style="background:var(--rd-canvas);border-color:var(--rd-line-strong);box-shadow:var(--rd-e1-shadow);">
+          <div class="rd-tablet-pane-card flex-1 min-w-0 mt-3 ${(hideBottomNav || wideRail) ? 'mb-3' : 'mb-[92px]'} mr-3.5 rounded-[20px] border overflow-hidden flex flex-col relative" style="background:var(--rd-canvas);border-color:var(--rd-line-strong);box-shadow:var(--rd-e1-shadow);">
             <div class="flex-1 flex flex-col overflow-hidden relative ${paneCls}">
               ${rightContentHtml}
             </div>
@@ -7064,7 +7751,7 @@
           );
 
       const dlBatchBottom = isSelect ? `
-        <div class="absolute bottom-0 left-0 right-0 p-3 pt-6 z-20 pointer-events-none" style="background:linear-gradient(to top, var(--rd-canvas) 68%, transparent);">
+        <div class="absolute bottom-0 left-0 right-0 px-3 pt-6 ${isPhoneGestureNav() ? 'pb-[26px]' : 'pb-3'} z-20 pointer-events-none" style="background:linear-gradient(to top, var(--rd-canvas) 0%, var(--rd-canvas) ${isPhoneGestureNav() ? '44%' : '34%'}, transparent 100%);">
           <div class="pointer-events-auto max-w-[340px] mx-auto rounded-full border p-2 flex items-center justify-around rd-client-frosted-bar" style="background:var(--rd-float-bg);border-color:var(--rd-float-border);box-shadow:var(--rd-float-shadow);">
             <button type="button" onclick="runDownloadBatchAction('pause')" class="flex flex-col items-center gap-0.5 px-3 py-1 text-[12px] font-medium rd-pressable" style="color:var(--rd-ink);">
               ${icon('pause', 18)}<span>暂停所选</span>
@@ -7092,14 +7779,19 @@
                 </div>
                 <button type="button" onclick="setDownloadSub('books')" class="h-8 px-3 rounded-full text-[12px] font-medium shrink-0 rd-pressable" style="background:var(--rd-primary-soft);color:var(--rd-primary);">返回列表</button>
               </div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${[['current', '当前章节'], ['fromCurrent', '从当前往后'], ['all', '全部章节']].map(([rk, rl]) => `
+                  <button type="button" onclick="showAppToast('已选择：${rl}')" class="h-8 px-3 rounded-full text-[12px] font-medium border rd-pressable" style="background:var(--rd-surface);color:var(--rd-ink);border-color:var(--rd-line);">${rl}</button>
+                `).join('')}
+              </div>
               <div class="rounded-[14px] border overflow-hidden" style="background:var(--rd-surface);border-color:var(--rd-line);">
                 ${chapterRows.map(([t,st,c,canRetry],i) => `
                   <div class="px-3.5 h-12 flex items-center justify-between" style="${i>0?'border-top:1px solid var(--rd-line);':''}">
                     <span class="text-[13px] truncate pr-2" style="color:var(--rd-ink);">${t}</span>
                     ${canRetry ? `
-                      <button type="button" onclick="retryDownloadChapter()" class="px-2.5 h-7 rounded-full text-[11px] font-semibold flex items-center shrink-0 rd-pressable" style="background:var(--rd-danger-soft);color:var(--rd-danger);">${st}</button>
+                      <button type="button" onclick="retryDownloadChapter()" class="px-3 h-8 rounded-full text-[11.5px] font-semibold flex items-center shrink-0 rd-pressable" style="background:var(--rd-danger-soft);color:var(--rd-danger);">${st}</button>
                     ` : `
-                      <span class="px-2.5 h-7 rounded-full text-[11px] font-medium flex items-center shrink-0" style="background:var(--rd-${c==='primary'?'primary-soft':c==='muted'?'sunken':c+'-soft'});color:var(--rd-${c==='muted'?'muted':c});">${st}</span>
+                      <span class="px-3 h-8 rounded-full text-[11.5px] font-medium flex items-center shrink-0" style="background:var(--rd-${c==='primary'?'primary-soft':c==='muted'?'sunken':c+'-soft'});color:var(--rd-${c==='muted'?'muted':c});">${st}</span>
                     `}
                   </div>
                 `).join('')}
@@ -7110,11 +7802,19 @@
                 <input id="downloads-search-input" type="text" value="${escapeAttr(state.downloadSearch)}" oninput="onDownloadSearchInput(this.value)" placeholder="筛选书籍或来源…" class="flex-1 min-w-0 h-full bg-transparent text-[13px] outline-none" style="color:var(--rd-ink);" />
                 <button id="downloads-search-clear" type="button" onclick="state.downloadSearch='';render()" class="w-5 h-5 rounded-full items-center justify-center shrink-0 rd-pressable" style="display:${state.downloadSearch?'inline-flex':'none'};background:var(--rd-line-strong);color:var(--rd-elevated);">${icon('close', 11)}</button>
               </div>
-              <div class="flex items-center gap-1.5">
-                ${[['all', '全部'], ['manga', '漫画'], ['novel', '小说']].map(([fk, fl]) => {
-                  const act = (state.downloadTypeFilter || 'all') === fk;
-                  return `<button type="button" onclick="state.downloadTypeFilter='${fk}';render()" class="h-8 px-3.5 rounded-full text-[12px] font-medium border rd-pressable" style="${act ? 'background:var(--rd-primary);color:var(--rd-on-primary);border-color:var(--rd-primary);' : 'background:var(--rd-surface);color:var(--rd-ink);border-color:var(--rd-line);'}">${fl}</button>`;
-                }).join('')}
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5">
+                  ${[['all', '全部'], ['manga', '漫画'], ['novel', '小说']].map(([fk, fl]) => {
+                    const act = (state.downloadTypeFilter || 'all') === fk;
+                    return `<button type="button" onclick="state.downloadTypeFilter='${fk}';render()" class="h-8 px-3.5 rounded-full text-[12px] font-medium border rd-pressable" style="${act ? 'background:var(--rd-primary);color:var(--rd-on-primary);border-color:var(--rd-primary);' : 'background:var(--rd-surface);color:var(--rd-ink);border-color:var(--rd-line);'}">${fl}</button>`;
+                  }).join('')}
+                </div>
+                <div class="flex items-center gap-1.5">
+                  ${[['all', '全部状态'], ['downloading', '下载中'], ['downloaded', '已下载']].map(([sk, sl]) => {
+                    const act = (state.downloadStatusFilter || 'all') === sk;
+                    return `<button type="button" onclick="state.downloadStatusFilter='${sk}';render()" class="h-8 px-2.5 rounded-full text-[11.5px] font-medium border rd-pressable" style="${act ? 'background:var(--rd-primary-soft);color:var(--rd-primary);border-color:var(--rd-primary-border);' : 'background:var(--rd-surface);color:var(--rd-muted);border-color:var(--rd-line);'}">${sl}</button>`;
+                  }).join('')}
+                </div>
               </div>
               <div id="downloads-list-region" class="${isTablet ? 'grid grid-cols-2 gap-2.5' : 'space-y-2.5'}">
                 ${renderDownloadsListMarkup()}
@@ -7160,7 +7860,7 @@
           </div>
         ` : `
           <div onclick="toggleDownloadStorage(false)" class="absolute inset-0 z-30 rd-modal-scrim flex items-end" style="background:var(--rd-scrim);">
-            <div onclick="event.stopPropagation()" class="w-full rounded-t-[24px] p-4 pb-6 rd-client-frosted-sheet ${dlSheetCls} border-t" style="background:var(--rd-elevated);border-color:var(--rd-line);box-shadow:var(--rd-e3-shadow);">
+            <div onclick="event.stopPropagation()" class="w-full rounded-t-[24px] p-4 ${isPhoneGestureNav() ? 'pb-7' : 'pb-6'} rd-client-frosted-sheet ${dlSheetCls} border-t" style="background:var(--rd-elevated);border-color:var(--rd-line);box-shadow:var(--rd-e3-shadow);">
               <div class="w-9 h-1 rounded-full mx-auto mb-3" style="background:var(--rd-line-strong);"></div>
               ${storageBodyHtml}
             </div>
@@ -7287,6 +7987,10 @@
                 ${renderToggle(Boolean(state.settingsTapBottomScrollTop), "state.settingsTapBottomScrollTop=!state.settingsTapBottomScrollTop;render()")}
               </div>
               ${isTablet ? `
+                <div class="px-3.5 h-[52px] py-2.5 flex items-center justify-between border-t" style="border-color:var(--rd-line);">
+                  <span class="text-[15px] font-medium" style="color:var(--rd-ink);">宽屏使用侧边导航</span>
+                  ${renderToggle(Boolean(state.wideNavigationRail), "state.wideNavigationRail=!state.wideNavigationRail;render()")}
+                </div>
                 <div class="px-3.5 h-[52px] py-2.5 flex items-center justify-between gap-2 border-t" style="border-color:var(--rd-line);">
                   <span class="text-[15px] font-medium truncate" style="color:var(--rd-ink);">宽屏控制栏默认位置</span>
                   <div class="grid grid-cols-3 w-[132px] p-0.5 rounded-[12px] shrink-0" style="background:var(--rd-segment-track);box-shadow:var(--rd-segment-track-shadow);">
@@ -7310,6 +8014,11 @@
                   </div>
                 </div>
               ` : ''}
+              <div class="px-3.5 h-[52px] py-2.5 flex items-center justify-between border-t" style="border-color:var(--rd-line);">
+                <span class="text-[15px] font-medium" style="color:var(--rd-ink);">锁屏隐藏朗读书名</span>
+                ${renderToggle(Boolean(state.settingsHideTtsTitleOnLockScreen), "state.settingsHideTtsTitleOnLockScreen=!state.settingsHideTtsTitleOnLockScreen;render()")}
+              </div>
+
             </div>
           </div>
 
@@ -7470,10 +8179,10 @@
           <div>
             <div class="text-[12px] font-medium mb-1.5 px-1" style="color:var(--rd-muted);">版本与构建</div>
             <div class="rounded-[14px] border overflow-hidden" style="background:var(--rd-surface);border-color:var(--rd-line);">
-              <div class="px-3.5 h-[52px] flex items-center justify-between">
+              <button type="button" onclick="tapAboutVersionRow()" class="w-full px-3.5 h-[52px] flex items-center justify-between text-left rd-pressable">
                 <span class="text-[15px] font-medium" style="color:var(--rd-ink);">版本号</span>
                 <span class="text-[13px] rd-num" style="color:var(--rd-muted);">0.4.0 (Build 20261201)</span>
-              </div>
+              </button>
               <div class="px-3.5 py-2.5 border-t space-y-1 text-[12px] rd-num" style="border-color:var(--rd-line);color:var(--rd-muted);">
                 <div>版本代码：40001 · 包名：io.reader.minliny</div>
                 <div>设计规范：墨纸青松 2.0（Paper &amp; Pine）</div>
@@ -7494,6 +8203,64 @@
               </button>
             </div>
           </div>
+
+          ${state.devModeUnlocked ? `
+            <div>
+              <div class="text-[12px] font-medium mb-1.5 px-1" style="color:var(--rd-muted);">开发工具</div>
+              <div class="rounded-[14px] border overflow-hidden" style="background:var(--rd-surface);border-color:var(--rd-line);">
+                <button type="button" onclick="setSettingsSub('developer')" class="w-full px-3.5 h-[52px] flex items-center justify-between text-left rd-pressable">
+                  <span class="text-[15px] font-medium" style="color:var(--rd-ink);">开发者模式</span>
+                  <span style="color:var(--rd-muted);">${icon('chevronRight', 16)}</span>
+                </button>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      const developerBodyHtml = `
+        <div class="flex-1 overflow-y-auto rd-scroll ${padCls} space-y-4">
+          <div>
+            <div class="text-[12px] font-medium mb-1.5 px-1" style="color:var(--rd-muted);">开发工具</div>
+            <div class="rounded-[14px] border overflow-hidden" style="background:var(--rd-surface);border-color:var(--rd-line);">
+              <button type="button" onclick="setSettingsSub('messagePreview')" class="w-full px-3.5 h-[52px] flex items-center justify-between text-left rd-pressable">
+                <span class="text-[15px] font-medium" style="color:var(--rd-ink);">消息预览</span>
+                <span style="color:var(--rd-muted);">${icon('chevronRight', 16)}</span>
+              </button>
+              <div class="px-3.5 h-[52px] py-2.5 flex items-center justify-between border-t" style="border-color:var(--rd-line);">
+                <span class="text-[15px] font-medium" style="color:var(--rd-ink);">显示组件边界</span>
+                ${renderToggle(Boolean(state.devShowBounds), "state.devShowBounds=!state.devShowBounds;render()")}
+              </div>
+              <button type="button" onclick="state.devModeUnlocked=false;state.devShowBounds=false;state.devVersionTapCount=0;setSettingsSub('about');showAppToast('已关闭并隐藏开发者模式')" class="w-full px-3.5 h-[52px] border-t flex items-center justify-between text-left rd-pressable" style="border-color:var(--rd-line);">
+                <span class="text-[15px] font-medium" style="color:var(--rd-danger);">关闭并隐藏开发者模式</span>
+                <span style="color:var(--rd-muted);">${icon('chevronRight', 16)}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const messagePreviewBodyHtml = `
+        <div class="flex-1 overflow-y-auto rd-scroll ${padCls} space-y-4">
+          <div>
+            <div class="text-[12px] font-medium mb-1.5 px-1" style="color:var(--rd-muted);">统一消息分类样例（3 类）</div>
+            <div class="space-y-2.5">
+              <div class="p-3.5 rounded-[14px] border space-y-1.5" style="background:var(--rd-surface);border-color:var(--rd-line);">
+                <div class="text-[13px] font-semibold" style="color:var(--rd-ink);">1. 短反馈（ReaderTransientFeedback）</div>
+                <button type="button" onclick="showAppToast('短反馈样例：书架偏好已保存')" class="h-8 px-3.5 rounded-full text-[12px] font-medium rd-pressable" style="background:var(--rd-primary-soft);color:var(--rd-primary);">触发顶部轻提示</button>
+              </div>
+              <div class="p-3.5 rounded-[14px] border space-y-2" style="background:var(--rd-warning-soft);border-color:var(--rd-line);">
+                <div class="text-[13px] font-semibold" style="color:var(--rd-warning);">2. 未决/恢复提示（ReaderRecoveryNotice）</div>
+                <div class="text-[12px]" style="color:var(--rd-ink);">外观设置保存尚未确认，当前选择已保留。</div>
+                <button type="button" onclick="showAppToast('已触发原写入核对')" class="h-8 px-3 rounded-full text-[12px] font-semibold rd-pressable" style="background:var(--rd-surface);color:var(--rd-primary);">立即核对</button>
+              </div>
+              <div class="p-4 rounded-[14px] border text-center space-y-1.5" style="background:var(--rd-surface);border-color:var(--rd-line);">
+                <div class="text-[14px] font-semibold" style="color:var(--rd-ink);">3. 页面状态（ReaderPageState）</div>
+                <div class="text-[12px]" style="color:var(--rd-muted);">暂无可用内容，点击下方操作重试或切换条件</div>
+                <button type="button" onclick="showAppToast('已触发页面状态重试')" class="h-8 px-3.5 rounded-full text-[12px] font-medium rd-pressable" style="background:var(--rd-primary);color:var(--rd-on-primary);">重试加载</button>
+              </div>
+            </div>
+          </div>
         </div>
       `;
 
@@ -7503,6 +8270,8 @@
         rules: ['规则与订阅', rulesBodyHtml],
         backup: ['备份与恢复', backupBodyHtml],
         about: ['关于 Reader', aboutBodyHtml],
+        developer: ['开发者模式', developerBodyHtml],
+        messagePreview: ['消息预览', messagePreviewBodyHtml],
       };
 
       const hasExternalParent = (state.navStack || []).some(e => !['settings', 'sources', 'downloads'].includes(e.screenId));
@@ -7534,7 +8303,7 @@
         <div class="flex-1 flex overflow-hidden relative">
           <div class="flex-1 flex flex-col overflow-hidden relative">
             ${renderFloatingTopBar('<span></span>', '设置', '<span></span>', '', true, '', { isHome: true })}
-            <div class="flex-1 overflow-y-auto rd-scroll px-4 pt-[72px] pb-32 space-y-4">
+            <div class="flex-1 overflow-y-auto rd-scroll ${isWideRailActive() ? 'pl-[104px] pr-5 pb-8' : 'px-4 pb-32'} pt-[72px] space-y-4">
               ${SETTINGS_NAV_GROUPS.map(grp => `
                 <div>
                   <div class="text-[12px] font-medium mb-1.5 px-1" style="color:var(--rd-muted);">${grp.label}</div>
@@ -7643,7 +8412,7 @@
                 <!-- Refined unified format badges -->
                 <div class="flex items-center gap-1.5 flex-wrap justify-center">
                   ${['TXT','EPUB','MOBI','AZW3'].map((fmt, i) => `
-                    <span class="px-2 py-0.5 rounded-[6px] text-[10px] font-semibold border" style="${i<2?'background:var(--rd-primary-soft);color:var(--rd-primary);border-color:var(--rd-primary-border);':'background:var(--rd-surface);color:var(--rd-muted);border-color:var(--rd-line);'}">${fmt}</span>
+                    <span class="px-2 py-0.5 rounded-[6px] text-[11px] font-semibold border" style="${i<2?'background:var(--rd-primary-soft);color:var(--rd-primary);border-color:var(--rd-primary-border);':'background:var(--rd-surface);color:var(--rd-muted);border-color:var(--rd-line);'}">${fmt}</span>
                   `).join('')}
                 </div>
               </div>
@@ -7828,6 +8597,13 @@
               <button type="button" onclick="state.novelSheet='none';state.novelTopMenuOpen=false;state.novelSession='none';state.novelTtsStatus='idle';state.novelAutoStatus='idle';setNovelCtrlMode('hidden')" class="${btnCls(state.novelSheet==='none' && state.novelCtrlMode==='hidden' && state.novelSession==='none')}">沉浸隐藏</button>
             </div>
             <div class="flex items-center gap-1.5 flex-wrap pt-2 border-t border-[var(--border)]">
+              <span class="text-[11px] font-semibold text-[var(--muted-foreground)] shrink-0">控制栏对比试验：</span>
+              <button type="button" onclick="state.novelDockStyle='pill';state.novelCtrlMode='open';state.novelSheet='none';render()" class="${btnCls(state.novelDockStyle==='pill')}">底栏：现行滑轨</button>
+              <button type="button" onclick="state.novelDockStyle='circles';state.novelCtrlMode='open';state.novelSheet='none';render()" class="${btnCls(state.novelDockStyle==='circles')}">底栏：42vp圆钮(优化)</button>
+              <button type="button" onclick="state.novelShowGrabber=true;state.novelCtrlMode='open';state.novelSheet='none';render()" class="${btnCls(Boolean(state.novelShowGrabber))}">顶部小横条：保留</button>
+              <button type="button" onclick="state.novelShowGrabber=false;state.novelCtrlMode='open';state.novelSheet='none';render()" class="${btnCls(!state.novelShowGrabber)}">顶部小横条：删除</button>
+            </div>
+            <div class="flex items-center gap-1.5 flex-wrap pt-2 border-t border-[var(--border)]">
               <span class="text-[11px] font-semibold text-[var(--muted-foreground)] shrink-0">78% 同风格独立抽屉 &amp; 克制顶栏菜单：</span>
               <button type="button" onclick="setNovelSheet('none');toggleNovelTopMenu(false)" class="${btnCls(state.novelSheet==='none' && !state.novelTopMenuOpen)}">关闭弹窗</button>
               <button type="button" onclick="state.novelSheet='none';state.novelCtrlMode='open';toggleNovelTopMenu()" class="${btnCls(state.novelSheet==='none' && state.novelTopMenuOpen)}">顶栏 ··· 菜单</button>
@@ -7835,6 +8611,9 @@
                 const act = state.novelSheet === sk;
                 return `<button type="button" onclick="setNovelSheet('${sk}')" class="${btnCls(act)}">${lbl}</button>`;
               }).join('')}
+              <span class="text-[11px] font-semibold text-[var(--muted-foreground)] shrink-0 ml-1">目录结构：</span>
+              <button type="button" onclick="setNovelDirStructure('flat', true)" class="${btnCls(state.novelDirStructure!=='localTree')}">单层网文</button>
+              <button type="button" onclick="setNovelDirStructure('localTree', true)" class="${btnCls(state.novelDirStructure==='localTree')}">本地多层 EPUB</button>
             </div>
           </div>
         `;
@@ -7861,6 +8640,14 @@
             ['初始历史', "state.searchSub='initial';render()", () => state.searchSub==='initial'],
             ['搜索结果', "state.searchSub='results';render()", () => state.searchSub==='results'],
             ['无可用书源', "state.searchSub='empty';render()", () => state.searchSub==='empty'],
+          ],
+        },
+        directory: {
+          title: '完整目录结构',
+          items: [
+            ['单层网文', "setNovelDirStructure('flat', false)", () => state.novelDirStructure!=='localTree'],
+            ['本地多层 EPUB', "setNovelDirStructure('localTree', false)", () => state.novelDirStructure==='localTree'],
+            ['定位当前', "locateDirCurrent()", () => false],
           ],
         },
         manga: {
@@ -7899,10 +8686,23 @@
 
       const cfg = map[state.screenId];
       if (!cfg) return '';
+      const showBottomNavCompare = state.screenId === 'bookshelf' || state.screenId === 'settings';
       return `
-        <div class="w-full max-w-[680px] rounded-2xl border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 mb-3 flex items-center gap-2 flex-wrap">
-          <span class="text-[11px] font-semibold text-[var(--muted-foreground)] shrink-0">${cfg.title}：</span>
-          ${cfg.items.map(([lbl, act, isAct]) => `<button type="button" onclick="${act}" class="${btnCls(isAct())}">${lbl}</button>`).join('')}
+        <div class="w-full max-w-[680px] rounded-2xl border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 mb-3 space-y-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-[11px] font-semibold text-[var(--muted-foreground)] shrink-0">${cfg.title}：</span>
+            ${cfg.items.map(([lbl, act, isAct]) => `<button type="button" onclick="${act}" class="${btnCls(isAct())}">${lbl}</button>`).join('')}
+          </div>
+          ${showBottomNavCompare ? `
+            <div class="flex items-center gap-2 flex-wrap pt-2 border-t border-[var(--border)]">
+              <span class="text-[11px] font-semibold text-[var(--muted-foreground)] shrink-0">底栏方案：</span>
+              <button type="button" onclick="state.bottomNavVariant='slim';render()" class="${btnCls(state.bottomNavVariant!=='legacy')}">方案A (184×58)</button>
+              <button type="button" onclick="state.bottomNavVariant='legacy';render()" class="${btnCls(state.bottomNavVariant==='legacy')}">现行 (196×68)</button>
+              <span class="text-[11px] font-semibold text-[var(--muted-foreground)] shrink-0 ml-1">原生选区：</span>
+              <button type="button" onclick="state.bottomNavNativePill='native';render()" class="${btnCls(state.bottomNavNativePill!=='solid')}">原生现行</button>
+              <button type="button" onclick="state.bottomNavNativePill='solid';render()" class="${btnCls(state.bottomNavNativePill==='solid')}">实心青松</button>
+            </div>
+          ` : ''}
         </div>
       `;
     }
@@ -7924,6 +8724,19 @@
             <span class="font-semibold text-[var(--muted-foreground)]">渲染模式:</span>
             ${[['quality', '效果优先'], ['performance', '性能优先']].map(([k, lbl]) => `
               <button type="button" onclick="setRenderMode('${k}')" class="px-2.5 py-1 rounded-lg font-medium border transition-colors ${state.renderMode===k ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)]'}">${lbl}</button>
+            `).join('')}
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <span class="font-semibold text-[var(--muted-foreground)]">层次对比(Req3):</span>
+            ${[[false, '现行'], [true, '保风格增强']].map(([val, lbl]) => `
+              <button type="button" onclick="state.contrastEnhancePreview=${val};render()" class="px-2.5 py-1 rounded-lg font-medium border transition-colors ${state.contrastEnhancePreview===val ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)]'}">${lbl}</button>
+            `).join('')}
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-semibold text-[var(--muted-foreground)]">系统底栏:</span>
+            ${[['gesture', '手势小白条'], ['threeKey', '三键导航']].map(([k, lbl]) => `
+              <button type="button" onclick="state.systemNavBarMode='${k}';render()" class="px-2.5 py-1 rounded-lg font-medium border transition-colors ${(state.systemNavBarMode||'gesture')===k ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)]'}">${lbl}</button>
             `).join('')}
           </div>
           ${state.device === 'tablet' ? `
@@ -7967,6 +8780,18 @@
       const homeBarLine = activePaper ? activePaper.meta : 'var(--rd-line-strong)';
       const hasSourceModal = state.screenId === 'sources' && Boolean(state.sourceModal);
       const hasLiveOverlay = Boolean(state.activeSourceSwitch || state.activeModal || hasSourceModal);
+      const isGestureNav = state.systemNavBarMode !== 'threeKey';
+      const novelSheetOpen = state.screenId === 'novel' && state.novelCtrlMode !== 'hidden' && (state.novelSheet !== 'none' || state.novelTopMenuOpen);
+      const appElevatedSheetOpen = (state.screenId === 'manga' && state.mangaCtrlMode !== 'hidden' && (['directory', 'mode', 'settings'].includes(state.mangaSub) || Boolean(state.mangaDownloadOpen)))
+        || Boolean(state.activeSourceSwitch)
+        || state.screenId === 'sourceSwitch'
+        || (state.screenId === 'bookshelf' && state.shelfOverlay === 'bookActions')
+        || (state.screenId === 'detail' && Boolean(state.detailMoreOpen))
+        || (state.screenId === 'downloads' && (Boolean(state.downloadStorageOpen) || state.downloadSub === 'storage'));
+      const homeBarColor = novelSheetOpen ? 'var(--rd-ctrl-handle)' : (appElevatedSheetOpen ? 'var(--rd-line-strong)' : homeBarLine);
+      const threeKeyBg = novelSheetOpen ? 'var(--rd-ctrl-shell)' : (appElevatedSheetOpen ? 'var(--rd-elevated)' : statusBg);
+      const threeKeyInk = novelSheetOpen ? 'var(--rd-ctrl-muted)' : (appElevatedSheetOpen ? 'var(--rd-muted)' : statusInk);
+      const threeKeyBorder = novelSheetOpen ? 'var(--rd-ctrl-line)' : 'var(--rd-line)';
 
       return `
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -8001,7 +8826,7 @@
             ${renderStudioStateBar()}
             ${wideCompareBar}
             <div class="device-shell ${state.device==='tablet'?'tablet-mode':''}" style="width:min(100%, ${devWidth});height:${devHeight};">
-              <div class="device-screen rd-scope ${reduced ? 'rd-motion-reduced' : ''}" data-rd-theme="${state.theme}" data-rd-chrome="${state.nativeChrome ? 'native' : 'classic'}" data-rd-render="${state.renderMode}" data-rd-font-scale="${state.edgeStressMode==='largeFont'?'large':'normal'}" style="--rd-motion-mul:${mul};">
+              <div class="device-screen rd-scope ${reduced ? 'rd-motion-reduced' : ''}" data-rd-theme="${state.theme}" data-rd-chrome="${state.nativeChrome ? 'native' : 'classic'}" data-rd-render="${state.renderMode}" data-rd-contrast="${state.contrastEnhancePreview ? 'enhanced' : 'current'}" data-rd-dev-bounds="${state.devShowBounds ? 'true' : 'false'}" data-rd-font-scale="${state.edgeStressMode==='largeFont'?'large':'normal'}" style="--rd-motion-mul:${mul};">
                 <!-- Simulated HarmonyOS Status Bar -->
                 <div id="device-status-bar" class="h-7 px-6 flex items-center justify-between text-[11px] font-semibold shrink-0 select-none transition-colors" style="background:${statusBg};color:${statusInk};">
                   <span class="rd-num">09:41</span>
@@ -8021,11 +8846,19 @@
                   ${state.appToast ? `
                     <div class="absolute top-16 left-0 right-0 mx-auto w-fit z-50 px-3.5 py-1.5 rounded-full text-[12px] font-medium anim-toast-down pointer-events-none whitespace-nowrap" style="background:var(--rd-primary);color:var(--rd-on-primary);box-shadow:var(--rd-e3-shadow);">${escHtml(state.appToast)}</div>
                   ` : ''}
+                  ${isGestureNav ? `
+                    <div class="absolute bottom-0 left-0 right-0 h-[20px] flex items-end justify-center pb-[5px] pointer-events-none select-none z-[60]">
+                      <div class="w-28 h-[4px] rounded-full transition-colors" style="background:${homeBarColor};opacity:0.82;"></div>
+                    </div>
+                  ` : ''}
                 </div>
-                <!-- Simulated Home Indicator -->
-                <div class="h-4 flex items-center justify-center shrink-0 select-none" style="background:${statusBg};">
-                  <div class="w-28 h-1 rounded-full" style="background:${homeBarLine};"></div>
-                </div>
+                ${!isGestureNav ? `
+                  <div class="h-[34px] px-10 flex items-center justify-around shrink-0 select-none border-t transition-colors" style="background:${threeKeyBg};border-color:${threeKeyBorder};color:${threeKeyInk};">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.75;"><polygon points="15 5 6 12 15 19 15 5"/></svg>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="opacity:0.75;"><circle cx="12" cy="12" r="7"/></svg>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="opacity:0.75;"><rect x="5" y="5" width="14" height="14" rx="2.5"/></svg>
+                  </div>
+                ` : ''}
               </div>
             </div>
             <div class="mt-3 flex flex-wrap items-center justify-center gap-2 text-[11px]">
@@ -9148,7 +9981,8 @@
       });
     }
     window.selectNovelChapter = (idx, openScreen = false) => {
-      const clamped = Math.max(0, Math.min(NOVEL_DIR_TITLES.length - 1, parseInt(idx, 10) || 0));
+      const titles = getNovelTitlesForBook();
+      const clamped = Math.max(0, Math.min(titles.length - 1, parseInt(idx, 10) || 0));
       state.novelChapterIdx = clamped;
       state.novelProgressPct = getNovelChapter(clamped).pct;
       state.novelAutoRem = state.novelAutoSec;
@@ -9249,7 +10083,8 @@
     window.commitNovelProgressSlider = (val) => {
       const pct = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
       state.novelProgressPct = pct;
-      const bIdx = Math.min(NOVEL_DIR_TITLES.length - 1, Math.floor((pct / 100) * NOVEL_DIR_TITLES.length));
+      const titles = getNovelTitlesForBook();
+      const bIdx = Math.min(titles.length - 1, Math.floor((pct / 100) * titles.length));
       state.novelChapterIdx = Math.max(0, bIdx);
       syncActiveBookProgress('novel');
       render();
@@ -9273,7 +10108,8 @@
       render();
     };
     window.jumpNovelBookmark = (chIdx, pct) => {
-      state.novelChapterIdx = Math.max(0, Math.min(NOVEL_DIR_TITLES.length - 1, parseInt(chIdx, 10) || 0));
+      const titles = getNovelTitlesForBook();
+      state.novelChapterIdx = Math.max(0, Math.min(titles.length - 1, parseInt(chIdx, 10) || 0));
       const ch = getNovelChapter(state.novelChapterIdx);
       state.novelProgressPct = pct !== undefined ? pct : ch.pct;
       syncActiveBookProgress('novel');
@@ -9281,7 +10117,8 @@
       showReaderToast('novel', '已跳转书签：' + ch.title);
     };
     window.jumpNovelSearchHit = (chIdx) => {
-      state.novelChapterIdx = Math.max(0, Math.min(NOVEL_DIR_TITLES.length - 1, parseInt(chIdx, 10) || 0));
+      const titles = getNovelTitlesForBook();
+      state.novelChapterIdx = Math.max(0, Math.min(titles.length - 1, parseInt(chIdx, 10) || 0));
       const ch = getNovelChapter(state.novelChapterIdx);
       state.novelProgressPct = ch.pct;
       syncActiveBookProgress('novel');
@@ -9434,7 +10271,9 @@
         state.shelfBooks = books.filter(b => b.id !== state.bookActionsBookId);
         if (state.shelfSelected) delete state.shelfSelected[state.bookActionsBookId];
         state.bookActionsBookId = '';
-        if (state.currentBookId && !state.shelfBooks.some(b => b.id === state.currentBookId) && state.shelfBooks[0]) {
+        if (target && (state.modalReturnScreen === 'novel' || state.modalReturnScreen === 'detail')) {
+          state.detailPreviewBook = Object.assign({}, target);
+        } else if (state.currentBookId && !state.shelfBooks.some(b => b.id === state.currentBookId) && state.shelfBooks[0]) {
           selectActiveBook(state.shelfBooks[0]);
         }
         dismissModalAfterConfirm('已将《' + ((target && target.title) || '书籍') + '》移出书架');
@@ -9839,12 +10678,30 @@
       state.searchFilter = fk;
       render();
     };
+
+    window.tapAboutVersionRow = () => {
+      if (state.devModeUnlocked) {
+        showAppToast('开发者模式已开启');
+        return;
+      }
+      state.devVersionTapCount = (state.devVersionTapCount || 0) + 1;
+      const left = 5 - state.devVersionTapCount;
+      if (left <= 0) {
+        state.devModeUnlocked = true;
+        showAppToast('开发者模式入口已解锁');
+        render();
+      } else {
+        showAppToast(`再点击 ${left} 次解锁开发者模式`);
+      }
+    };
     window.submitSearchPageQuery = (keyword) => {
-      const q = String(keyword || '').trim() || '斗破苍穹';
+      const q = String(keyword !== undefined ? keyword : (state.searchQuery || '')).trim();
       state.searchQuery = q;
-      state.shelfSearchHistory = [q, ...state.shelfSearchHistory.filter(x => x !== q)].slice(0, 6);
+      if (q) {
+        state.shelfSearchHistory = [q, ...state.shelfSearchHistory.filter(x => x !== q)].slice(0, 6);
+      }
       state.searchFilter = 'all';
-      state.searchSub = 'results';
+      state.searchSub = q ? 'results' : 'initial';
       render();
     };
     window.adjustNovelBrightnessRail = (e) => {
@@ -9887,7 +10744,22 @@
       showReaderToast('manga', '已重新加载本话画面');
     };
     window.stepNovelChapter = (delta) => {
-      const len = NOVEL_DIR_TITLES.length;
+      if (isNovelLocalTreeMode()) {
+        const readable = getLocalTocReadableList();
+        if (readable.length > 0) {
+          const curIdx = Math.max(0, readable.findIndex(n => n.id === state.novelLocalCurId));
+          const nextNode = readable[(curIdx + delta + readable.length) % readable.length];
+          if (nextNode) {
+            state.novelLocalCurId = nextNode.id;
+            state.novelProgressPct = Math.max(5, Math.min(98, Math.round(((readable.indexOf(nextNode) + 1) / readable.length) * 100)));
+          }
+        }
+        state.novelAutoRem = state.novelAutoSec;
+        syncActiveBookProgress('novel');
+        render();
+        return;
+      }
+      const len = getNovelTitlesForBook().length;
       state.novelChapterIdx = (state.novelChapterIdx + delta + len) % len;
       state.novelProgressPct = getNovelChapter(state.novelChapterIdx).pct;
       state.novelAutoRem = state.novelAutoSec;
@@ -10079,15 +10951,66 @@
       const clearEl = document.getElementById('dir-search-clear');
       if (clearEl && clearEl.style) clearEl.style.display = val ? 'inline-flex' : 'none';
     };
+    window.setNovelDirStructure = (mode, openSheet) => {
+      const targetMode = mode === 'localTree' ? 'localTree' : 'flat';
+      const curBook = getActiveBook('novel');
+      if (targetMode === 'localTree' && curBook.src !== '本地') {
+        selectActiveBook('b3');
+      } else if (targetMode === 'flat' && curBook.src === '本地') {
+        selectActiveBook('b1');
+      }
+      state.novelDirStructure = targetMode;
+      state.novelDirSearch = '';
+      state.dirSearch = '';
+      if (openSheet) {
+        state.novelCtrlMode = 'open';
+        state.novelSheet = 'directory';
+        state.novelDirTab = 'chapters';
+      }
+      render();
+    };
+    window.toggleDetailPreviewGroup = (groupId) => {
+      if (!state.detailPreviewCollapsed || typeof state.detailPreviewCollapsed !== 'object') {
+        state.detailPreviewCollapsed = {};
+      }
+      state.detailPreviewCollapsed[groupId] = !state.detailPreviewCollapsed[groupId];
+      render();
+    };
+    window.toggleFullDirNode = (nodeId) => {
+      if (!state.novelDirCollapsed || typeof state.novelDirCollapsed !== 'object') state.novelDirCollapsed = {};
+      state.novelDirCollapsed[nodeId] = !state.novelDirCollapsed[nodeId];
+      const listEl = document.getElementById('dir-list-region');
+      if (listEl) listEl.innerHTML = renderDirectoryListMarkup();
+      else render();
+    };
+    window.selectFullDirLocalNode = (nodeId) => {
+      const node = LOCAL_EPUB_TOC_NODES.find(n => n.id === nodeId);
+      if (!node || node.kind !== 'target') return;
+      if (getActiveBook('novel').src !== '本地') selectActiveBook('b3');
+      state.novelLocalCurId = nodeId;
+      state.novelDirStructure = 'localTree';
+      state.novelSheet = 'none';
+      setScreen('novel');
+      showReaderToast('novel', '已切换至 ' + node.title);
+    };
     window.locateDirCurrent = () => {
       state.dirSearch = '';
       state.dirReversed = false;
       const book = getActiveBook();
       const isManga = book.target === 'manga';
-      const curTitle = isManga
-        ? `第 ${MANGA_CHAPTERS[Math.min(state.mangaChapterIdx, MANGA_CHAPTERS.length - 1)] || MANGA_CHAPTERS[0]}`
-        : getNovelChapter(state.novelChapterIdx).title;
-      showAppToast('已定位在读：' + curTitle);
+      if (!isManga && isNovelLocalTreeMode()) {
+        if (!state.novelDirCollapsed || typeof state.novelDirCollapsed !== 'object') state.novelDirCollapsed = {};
+        getLocalTocAncestors(state.novelLocalCurId).forEach(aid => {
+          delete state.novelDirCollapsed[aid];
+        });
+        const meta = getActiveLocalTocMeta();
+        showAppToast('已定位在读：' + meta.node.title);
+      } else {
+        const curTitle = isManga
+          ? `第 ${MANGA_CHAPTERS[Math.min(state.mangaChapterIdx, MANGA_CHAPTERS.length - 1)] || MANGA_CHAPTERS[0]}`
+          : getNovelChapter(state.novelChapterIdx).title;
+        showAppToast('已定位在读：' + curTitle);
+      }
       const listEl = document.getElementById('dir-list-region');
       const curEl = listEl && typeof listEl.querySelector === 'function' ? listEl.querySelector('[data-current-chapter="true"]') : null;
       if (curEl && typeof curEl.scrollIntoView === 'function') {
@@ -10101,11 +11024,33 @@
       const clrEl = document.getElementById('novel-dir-search-clear');
       if (clrEl && clrEl.style) clrEl.style.display = val ? 'inline-flex' : 'none';
     };
+    window.toggleNovelDirNode = (nodeId) => {
+      if (!state.novelDirCollapsed || typeof state.novelDirCollapsed !== 'object') state.novelDirCollapsed = {};
+      state.novelDirCollapsed[nodeId] = !state.novelDirCollapsed[nodeId];
+      const listEl = document.getElementById('novel-dir-list');
+      if (listEl) listEl.innerHTML = renderNovelDirListMarkup();
+      else render();
+    };
+    window.selectLocalTocNode = (nodeId) => {
+      const node = LOCAL_EPUB_TOC_NODES.find(n => n.id === nodeId);
+      if (!node || node.kind !== 'target') return;
+      state.novelLocalCurId = nodeId;
+      showReaderToast('novel', '已切换至 ' + node.title);
+    };
     window.locateNovelDirCurrent = () => {
       state.novelDirSearch = '';
       state.novelDirReversed = false;
-      const ch = getNovelChapter(state.novelChapterIdx).title;
-      showReaderToast('novel', '已定位在读：' + ch);
+      if (isNovelLocalTreeMode()) {
+        if (!state.novelDirCollapsed || typeof state.novelDirCollapsed !== 'object') state.novelDirCollapsed = {};
+        getLocalTocAncestors(state.novelLocalCurId).forEach(aid => {
+          delete state.novelDirCollapsed[aid];
+        });
+        const meta = getActiveLocalTocMeta();
+        showReaderToast('novel', '已定位在读：' + meta.node.title);
+      } else {
+        const ch = getNovelChapter(state.novelChapterIdx).title;
+        showReaderToast('novel', '已定位在读：' + ch);
+      }
       const listEl = document.getElementById('novel-dir-list');
       const curEl = listEl && typeof listEl.querySelector === 'function' ? listEl.querySelector('[data-current-chapter="true"]') : null;
       if (curEl && typeof curEl.scrollIntoView === 'function') {
@@ -10385,10 +11330,31 @@
       syncStatus();
     }
 
+    function bindDirScrollShadows() {
+      const isNight = state.theme === 'night';
+      const shadowVal = isNight ? '0 6px 16px -6px rgba(0,0,0,0.48)' : '0 6px 14px -6px rgba(29,27,24,0.16)';
+      [
+        ['dir-list-region', 'dir-fixed-hdr'],
+        ['novel-dir-list', 'novel-dir-fixed-hdr'],
+        ['novel-bm-list', 'novel-dir-fixed-hdr'],
+        ['manga-dir-list', 'manga-dir-fixed-hdr'],
+      ].forEach(([listId, hdrId]) => {
+        const listEl = document.getElementById(listId);
+        const hdrEl = document.getElementById(hdrId);
+        if (!listEl || !hdrEl) return;
+        const sync = () => {
+          hdrEl.style.boxShadow = listEl.scrollTop > 4 ? shadowVal : 'none';
+        };
+        listEl.addEventListener('scroll', sync, { passive: true });
+        sync();
+      });
+    }
+
     function render() {
+      document.documentElement.dataset.studioTheme = state.theme === 'night' ? 'night' : 'day';
       syncHeaderButtons();
       const main = document.getElementById('studio-main');
-      const scrollIds = ['dir-list-region', 'novel-dir-list', 'manga-dir-list', 'source-switch-list-container'];
+      const scrollIds = ['dir-list-region', 'novel-dir-list', 'novel-bm-list', 'manga-dir-list', 'source-switch-list-container'];
       const savedScrolls = {};
       const sourceScrolls = new Map();
       const sourceInput = document.activeElement?.closest('[data-source-input]');
@@ -10429,6 +11395,7 @@
         lastRenderedScreenId = '';
       }
       bindNativeScrollHeaders();
+      bindDirScrollShadows();
       state.screenTransition = 'none';
       state.tabAnimDir = 'none';
       state.widePaneAnim = 'none';
