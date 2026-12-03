@@ -21,7 +21,7 @@ python3 -m http.server 18427 --directory design/harmonyos-ui-redesign
 - `reader-harmonyos-ui-diverged-draft.html`：**③ 当前错误设计稿**，保留本轮迭代中产生偏离与臆造样式的版本留档（外挂 `56×56` 搜索圆钮、`46vp` 宽松目录、私自添加的 `40×40` 灰圆底按钮、`20px` 卡片圆角及强镜面液态玻璃等），供排查与取舍对照。
 - `reader-harmonyos-ui-redesign.html`：主入口文件，已同步为与 `reader-harmonyos-ui-current-app.html` 一致，避免既有合约索引继续指向偏离版本。
 - `implementation-plan.md`：工程实施参考文档，记录设计约束、组件落位和实施时的核对依据。
-- `demos/reader-bookmark-ribbon-demo.html`：阅读器纸顶丝带书签交互 Demo（对应 `?view=bookmark-ribbon`）。
+- `demos/reader-bookmark-ribbon-demo.html`：阅读器书脊挂签书签交互 Demo（对应 `?view=bookmark-ribbon`）。
 - `demos/reader-bookmark-motion-demo.html`：书签动效对比 Demo（对应 `?view=bookmark-motion`）。
 - `demos/reader-control-refined-demo.html`：阅读器控制栏精修 Demo（对应 `?view=control-refined`）。
 - `demos/reader-control-progress-compare.html`：控制栏进度方案对比 Demo（对应 `?view=control-progress`）。
