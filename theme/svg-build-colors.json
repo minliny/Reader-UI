@@ -1,0 +1,2917 @@
+{
+  "schemaVersion": 1,
+  "iconRoles": {
+    "app.icon.book_detail_back.1F1B17": {
+      "day": {
+        "r": 31,
+        "g": 27,
+        "b": 23,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG book_detail_back; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.book_detail_directory.1F3528": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.bookshelf_compass_active.FFFAF4": {
+      "day": {
+        "r": 255,
+        "g": 250,
+        "b": 244,
+        "a": 1
+      },
+      "night": {
+        "r": 255,
+        "g": 250,
+        "b": 244,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG bookshelf_compass_active; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.bookshelf_compass_outline.756F69": {
+      "day": {
+        "r": 117,
+        "g": 111,
+        "b": 105,
+        "a": 1
+      },
+      "night": {
+        "r": 171,
+        "g": 169,
+        "b": 159,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG bookshelf_compass_outline; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.bookshelf_empty_library.1F1B17": {
+      "day": {
+        "r": 31,
+        "g": 27,
+        "b": 23,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG bookshelf_empty_library; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.bookshelf_filter.756F69": {
+      "day": {
+        "r": 117,
+        "g": 111,
+        "b": 105,
+        "a": 1
+      },
+      "night": {
+        "r": 171,
+        "g": 169,
+        "b": 159,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG bookshelf_filter; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.bookshelf_filter_active.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.bookshelf_grid.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.bookshelf_grid_outline.756F69": {
+      "day": {
+        "r": 117,
+        "g": 111,
+        "b": 105,
+        "a": 1
+      },
+      "night": {
+        "r": 171,
+        "g": 169,
+        "b": 159,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG bookshelf_grid_outline; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.bookshelf_library_active.FFFAF4": {
+      "day": {
+        "r": 250,
+        "g": 247,
+        "b": 240,
+        "a": 1
+      },
+      "night": {
+        "r": 17,
+        "g": 27,
+        "b": 22,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_ON_PRIMARY"
+    },
+    "app.icon.bookshelf_library_outline.756F69": {
+      "day": {
+        "r": 99,
+        "g": 93,
+        "b": 85,
+        "a": 1
+      },
+      "night": {
+        "r": 166,
+        "g": 161,
+        "b": 150,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_MUTED"
+    },
+    "app.icon.bookshelf_list.756F69": {
+      "day": {
+        "r": 117,
+        "g": 111,
+        "b": 105,
+        "a": 1
+      },
+      "night": {
+        "r": 171,
+        "g": 169,
+        "b": 159,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG bookshelf_list; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.bookshelf_list_active.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.bookshelf_more.1F1B17": {
+      "day": {
+        "r": 31,
+        "g": 27,
+        "b": 23,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG bookshelf_more; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.bookshelf_more.F8F4EC": {
+      "day": {
+        "r": 248,
+        "g": 244,
+        "b": 236,
+        "a": 1
+      },
+      "night": {
+        "r": 36,
+        "g": 33,
+        "b": 30,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG bookshelf_more; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.bookshelf_more_batch.1F1B17": {
+      "day": {
+        "r": 31,
+        "g": 27,
+        "b": 23,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG bookshelf_more_batch; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.bookshelf_more_download.1F1B17": {
+      "day": {
+        "r": 31,
+        "g": 27,
+        "b": 23,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG bookshelf_more_download; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.bookshelf_more_import.1F1B17": {
+      "day": {
+        "r": 31,
+        "g": 27,
+        "b": 23,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG bookshelf_more_import; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.bookshelf_more_settings.1F1B17": {
+      "day": {
+        "r": 31,
+        "g": 27,
+        "b": 23,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG bookshelf_more_settings; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.bookshelf_more_update.1F1B17": {
+      "day": {
+        "r": 31,
+        "g": 27,
+        "b": 23,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG bookshelf_more_update; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.bookshelf_multiselect_trash.D7473E": {
+      "day": {
+        "r": 215,
+        "g": 71,
+        "b": 62,
+        "a": 1
+      },
+      "night": {
+        "r": 215,
+        "g": 71,
+        "b": 62,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG bookshelf_multiselect_trash; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.bookshelf_rss_active.FFFAF4": {
+      "day": {
+        "r": 255,
+        "g": 250,
+        "b": 244,
+        "a": 1
+      },
+      "night": {
+        "r": 255,
+        "g": 250,
+        "b": 244,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG bookshelf_rss_active; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.bookshelf_rss_outline.756F69": {
+      "day": {
+        "r": 117,
+        "g": 111,
+        "b": 105,
+        "a": 1
+      },
+      "night": {
+        "r": 171,
+        "g": 169,
+        "b": 159,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG bookshelf_rss_outline; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.bookshelf_search.1F1B17": {
+      "day": {
+        "r": 31,
+        "g": 27,
+        "b": 23,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG bookshelf_search; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.bookshelf_settings.756F69": {
+      "day": {
+        "r": 117,
+        "g": 111,
+        "b": 105,
+        "a": 1
+      },
+      "night": {
+        "r": 171,
+        "g": 169,
+        "b": 159,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG bookshelf_settings; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.bookshelf_settings_active.FFFAF4": {
+      "day": {
+        "r": 250,
+        "g": 247,
+        "b": 240,
+        "a": 1
+      },
+      "night": {
+        "r": 17,
+        "g": 27,
+        "b": 22,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_ON_PRIMARY"
+    },
+    "app.icon.bookshelf_settings_outline.756F69": {
+      "day": {
+        "r": 99,
+        "g": 93,
+        "b": 85,
+        "a": 1
+      },
+      "night": {
+        "r": 166,
+        "g": 161,
+        "b": 150,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_MUTED"
+    },
+    "app.icon.discover_apply.FFFFFF": {
+      "day": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 1
+      },
+      "night": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG discover_apply; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.discover_filter.3F372F": {
+      "day": {
+        "r": 63,
+        "g": 55,
+        "b": 47,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG discover_filter; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.discover_filter_chevron.3F372F": {
+      "day": {
+        "r": 63,
+        "g": 55,
+        "b": 47,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG discover_filter_chevron; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.discover_refresh.1F1B17": {
+      "day": {
+        "r": 31,
+        "g": 27,
+        "b": 23,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG discover_refresh; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.discover_source_chevron.1F1B17": {
+      "day": {
+        "r": 31,
+        "g": 27,
+        "b": 23,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG discover_source_chevron; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.discover_source_stack.1F3528": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "2026-11-24 Paper & Pine 2.0 semantic color alias",
+      "sourceRole": "TOK_PRIMARY_TEXT"
+    },
+    "app.icon.import_cancel.756F69": {
+      "day": {
+        "r": 117,
+        "g": 111,
+        "b": 105,
+        "a": 1
+      },
+      "night": {
+        "r": 186,
+        "g": 173,
+        "b": 156,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG import_cancel; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.import_choose_file.FFFAF4": {
+      "day": {
+        "r": 255,
+        "g": 250,
+        "b": 244,
+        "a": 1
+      },
+      "night": {
+        "r": 255,
+        "g": 250,
+        "b": 244,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG import_choose_file; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.import_doc.756F69": {
+      "day": {
+        "r": 117,
+        "g": 111,
+        "b": 105,
+        "a": 1
+      },
+      "night": {
+        "r": 186,
+        "g": 173,
+        "b": 156,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG import_doc; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.import_done.FFFAF4": {
+      "day": {
+        "r": 255,
+        "g": 250,
+        "b": 244,
+        "a": 1
+      },
+      "night": {
+        "r": 255,
+        "g": 250,
+        "b": 244,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG import_done; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.import_failure.C0392B": {
+      "day": {
+        "r": 192,
+        "g": 57,
+        "b": 43,
+        "a": 1
+      },
+      "night": {
+        "r": 224,
+        "g": 100,
+        "b": 90,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG import_failure; night danger ink adaptation"
+    },
+    "app.icon.import_info.756F69": {
+      "day": {
+        "r": 117,
+        "g": 111,
+        "b": 105,
+        "a": 1
+      },
+      "night": {
+        "r": 186,
+        "g": 173,
+        "b": 156,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG import_info; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.import_refresh.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.import_select_system.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.import_success.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.import_summary.C0392B": {
+      "day": {
+        "r": 192,
+        "g": 57,
+        "b": 43,
+        "a": 1
+      },
+      "night": {
+        "r": 224,
+        "g": 100,
+        "b": 90,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG import_summary; night danger ink adaptation"
+    },
+    "app.icon.importing_halo.E8E2D9": {
+      "day": {
+        "r": 232,
+        "g": 226,
+        "b": 217,
+        "a": 1
+      },
+      "night": {
+        "r": 81,
+        "g": 73,
+        "b": 63,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG importing_halo; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.importing_halo.F8F4EC": {
+      "day": {
+        "r": 248,
+        "g": 244,
+        "b": 236,
+        "a": 1
+      },
+      "night": {
+        "r": 36,
+        "g": 33,
+        "b": 30,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG importing_halo; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.importing_spinner_arc.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.importing_spinner_track.E8E2D9": {
+      "day": {
+        "r": 232,
+        "g": 226,
+        "b": 217,
+        "a": 1
+      },
+      "night": {
+        "r": 81,
+        "g": 73,
+        "b": 63,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG importing_spinner_track; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.rc_autopage.332C25": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; aligned with TOK_GREEN control icons",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.rc_chevron_left.4D463F": {
+      "day": {
+        "r": 77,
+        "g": 70,
+        "b": 63,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG rc_chevron_left; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.rc_chevron_right.4D463F": {
+      "day": {
+        "r": 77,
+        "g": 70,
+        "b": 63,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG rc_chevron_right; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.rc_dots.1F1B17": {
+      "day": {
+        "r": 31,
+        "g": 27,
+        "b": 23,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG rc_dots; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.rc_headphones.2F6373": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.rc_list.2F6373": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.rc_palette.2F6373": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.rc_replace.332C25": {
+      "day": {
+        "r": 51,
+        "g": 44,
+        "b": 37,
+        "a": 1
+      },
+      "night": {
+        "r": 236,
+        "g": 232,
+        "b": 224,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_READ_INK"
+    },
+    "app.icon.rc_search.332C25": {
+      "day": {
+        "r": 51,
+        "g": 44,
+        "b": 37,
+        "a": 1
+      },
+      "night": {
+        "r": 236,
+        "g": 232,
+        "b": 224,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_READ_INK"
+    },
+    "app.icon.rc_settings.2F6373": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.rc_sun.2F6373": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.rc_switch_horizontal.1F1B17": {
+      "day": {
+        "r": 31,
+        "g": 27,
+        "b": 23,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG rc_switch_horizontal; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.reader_appearance_header.332C25": {
+      "day": {
+        "r": 51,
+        "g": 44,
+        "b": 37,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG reader_appearance_header; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.reader_appearance_make_check.2F6373": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.reader_appearance_make_chevron.857C70": {
+      "day": {
+        "r": 133,
+        "g": 124,
+        "b": 112,
+        "a": 1
+      },
+      "night": {
+        "r": 186,
+        "g": 173,
+        "b": 156,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG reader_appearance_make_chevron; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.reader_appearance_nav_active.FFFAF4": {
+      "day": {
+        "r": 250,
+        "g": 247,
+        "b": 240,
+        "a": 1
+      },
+      "night": {
+        "r": 17,
+        "g": 27,
+        "b": 22,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_ON_PRIMARY"
+    },
+    "app.icon.reader_auto_full_chevron_left.2F6373": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.reader_auto_full_chevron_right.2F6373": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.reader_auto_full_clock.1F1B17": {
+      "day": {
+        "r": 31,
+        "g": 27,
+        "b": 23,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG reader_auto_full_clock; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.reader_auto_full_play.FFFAF4": {
+      "day": {
+        "r": 250,
+        "g": 247,
+        "b": 240,
+        "a": 1
+      },
+      "night": {
+        "r": 17,
+        "g": 27,
+        "b": 22,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_ON_PRIMARY"
+    },
+    "app.icon.reader_auto_full_stop.2F6373": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.reader_auto_stop.8C3D36": {
+      "day": {
+        "r": 184,
+        "g": 59,
+        "b": 50,
+        "a": 1
+      },
+      "night": {
+        "r": 224,
+        "g": 100,
+        "b": 90,
+        "a": 1
+      },
+      "provenance": "Paper & Pine 2.0 danger ink for reader_auto_stop; night contrast adaptation"
+    },
+    "app.icon.reader_chevron_down.41484C": {
+      "day": {
+        "r": 65,
+        "g": 72,
+        "b": 76,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG reader_chevron_down; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.reader_chevron_down_primary.2F6373": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.reader_chevron_right.756F69": {
+      "day": {
+        "r": 117,
+        "g": 111,
+        "b": 105,
+        "a": 1
+      },
+      "night": {
+        "r": 186,
+        "g": 173,
+        "b": 156,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG reader_chevron_right; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.reader_control_header_chevron.2F6373": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "sourceRole": "TOK_GREEN",
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved"
+    },
+    "app.icon.reader_control_replace_back.2F6373": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.reader_control_replace_delete.332C25": {
+      "day": {
+        "r": 51,
+        "g": 44,
+        "b": 37,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG reader_control_replace_delete; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.reader_control_replace_edit.332C25": {
+      "day": {
+        "r": 51,
+        "g": 44,
+        "b": 37,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG reader_control_replace_edit; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.reader_control_replace_export.332C25": {
+      "day": {
+        "r": 51,
+        "g": 44,
+        "b": 37,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG reader_control_replace_export; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.reader_control_replace_header.332C25": {
+      "day": {
+        "r": 51,
+        "g": 44,
+        "b": 37,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG reader_control_replace_header; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.reader_control_replace_import.332C25": {
+      "day": {
+        "r": 51,
+        "g": 44,
+        "b": 37,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG reader_control_replace_import; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.reader_directory_back.332C25": {
+      "day": {
+        "r": 51,
+        "g": 44,
+        "b": 37,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG reader_directory_back; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.reader_directory_bottom.2F6373": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.reader_directory_directory.332C25": {
+      "day": {
+        "r": 51,
+        "g": 44,
+        "b": 37,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG reader_directory_directory; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.reader_directory_input_search.5B5046": {
+      "day": {
+        "r": 91,
+        "g": 80,
+        "b": 70,
+        "a": 1
+      },
+      "night": {
+        "r": 186,
+        "g": 173,
+        "b": 156,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG reader_directory_input_search; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.reader_directory_list_active.FFFAF4": {
+      "day": {
+        "r": 250,
+        "g": 247,
+        "b": 240,
+        "a": 1
+      },
+      "night": {
+        "r": 17,
+        "g": 27,
+        "b": 22,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_ON_PRIMARY"
+    },
+    "app.icon.reader_directory_marker_bookmark.5B5046": {
+      "day": {
+        "r": 91,
+        "g": 80,
+        "b": 70,
+        "a": 1
+      },
+      "night": {
+        "r": 166,
+        "g": 161,
+        "b": 150,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_READ_MUTED"
+    },
+    "app.icon.reader_directory_marker_bookmark_active.2F6373": {
+      "day": {
+        "r": 150,
+        "g": 82,
+        "b": 27,
+        "a": 1
+      },
+      "night": {
+        "r": 217,
+        "g": 148,
+        "b": 82,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_ACCENT"
+    },
+    "app.icon.reader_directory_marker_check.2F6373": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.reader_directory_marker_download.5B5046": {
+      "day": {
+        "r": 91,
+        "g": 80,
+        "b": 70,
+        "a": 1
+      },
+      "night": {
+        "r": 166,
+        "g": 161,
+        "b": 150,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_READ_MUTED"
+    },
+    "app.icon.reader_directory_more.332C25": {
+      "day": {
+        "r": 51,
+        "g": 44,
+        "b": 37,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG reader_directory_more; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.reader_directory_search.2F6373": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.reader_directory_sort_ascending.2F6373": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.reader_directory_sort_descending.2F6373": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.reader_directory_switch.332C25": {
+      "day": {
+        "r": 51,
+        "g": 44,
+        "b": 37,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG reader_directory_switch; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.reader_directory_top.2F6373": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.reader_page_bookmark_filled.2F6373": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "sourceRole": "TOK_GREEN",
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved"
+    },
+    "app.icon.reader_quick_back.2F6373": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.reader_replace_close.2F6373": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.reader_replace_manage.FFFAF4": {
+      "day": {
+        "r": 250,
+        "g": 247,
+        "b": 240,
+        "a": 1
+      },
+      "night": {
+        "r": 17,
+        "g": 27,
+        "b": 22,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_ON_PRIMARY"
+    },
+    "app.icon.reader_replace_preview.332C25": {
+      "day": {
+        "r": 51,
+        "g": 44,
+        "b": 37,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG reader_replace_preview; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.reader_session_pause.FFFAF4": {
+      "day": {
+        "r": 255,
+        "g": 250,
+        "b": 244,
+        "a": 1
+      },
+      "night": {
+        "r": 28,
+        "g": 26,
+        "b": 24,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG reader_session_pause; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.reader_session_play.FFFAF4": {
+      "day": {
+        "r": 255,
+        "g": 250,
+        "b": 244,
+        "a": 1
+      },
+      "night": {
+        "r": 28,
+        "g": 26,
+        "b": 24,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG reader_session_play; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.reader_settings_header.332C25": {
+      "day": {
+        "r": 51,
+        "g": 44,
+        "b": 37,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG reader_settings_header; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.reader_settings_nav_active.FFFAF4": {
+      "day": {
+        "r": 250,
+        "g": 247,
+        "b": 240,
+        "a": 1
+      },
+      "night": {
+        "r": 17,
+        "g": 27,
+        "b": 22,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_ON_PRIMARY"
+    },
+    "app.icon.reader_tts_clock.2F6373": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.reader_tts_header.332C25": {
+      "day": {
+        "r": 51,
+        "g": 44,
+        "b": 37,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG reader_tts_header; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.reader_tts_headphones.2F6373": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.reader_tts_make_close.5B5046": {
+      "day": {
+        "r": 91,
+        "g": 80,
+        "b": 70,
+        "a": 1
+      },
+      "night": {
+        "r": 186,
+        "g": 173,
+        "b": 156,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG reader_tts_make_close; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.reader_tts_make_engine_check.2F6373": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.reader_tts_make_engine_check.FFFCF8": {
+      "day": {
+        "r": 250,
+        "g": 247,
+        "b": 240,
+        "a": 1
+      },
+      "night": {
+        "r": 17,
+        "g": 27,
+        "b": 22,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_ON_PRIMARY"
+    },
+    "app.icon.reader_tts_make_minus.2F6373": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.reader_tts_make_next.332C25": {
+      "day": {
+        "r": 51,
+        "g": 44,
+        "b": 37,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG reader_tts_make_next; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.reader_tts_make_next_quick.4D463F": {
+      "day": {
+        "r": 77,
+        "g": 70,
+        "b": 63,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG reader_tts_make_next_quick; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.reader_tts_make_pause.FFFAF4": {
+      "day": {
+        "r": 250,
+        "g": 247,
+        "b": 240,
+        "a": 1
+      },
+      "night": {
+        "r": 17,
+        "g": 27,
+        "b": 22,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_ON_PRIMARY"
+    },
+    "app.icon.reader_tts_make_play.FFFAF4": {
+      "day": {
+        "r": 250,
+        "g": 247,
+        "b": 240,
+        "a": 1
+      },
+      "night": {
+        "r": 17,
+        "g": 27,
+        "b": 22,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_ON_PRIMARY"
+    },
+    "app.icon.reader_tts_make_plus.2F6373": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.reader_tts_make_previous.332C25": {
+      "day": {
+        "r": 51,
+        "g": 44,
+        "b": 37,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG reader_tts_make_previous; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.reader_tts_make_previous_quick.4D463F": {
+      "day": {
+        "r": 77,
+        "g": 70,
+        "b": 63,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG reader_tts_make_previous_quick; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.reader_tts_make_stop.A8543A": {
+      "day": {
+        "r": 184,
+        "g": 59,
+        "b": 50,
+        "a": 1
+      },
+      "night": {
+        "r": 224,
+        "g": 100,
+        "b": 90,
+        "a": 1
+      },
+      "sourceRole": "TOK_TTS_CLAY",
+      "provenance": "Existing Figma SVG reader_tts_make_stop; same path and alpha; bound to TOK_TTS_CLAY for icon and text palette parity"
+    },
+    "app.icon.reader_tts_nav_active.FFFAF4": {
+      "day": {
+        "r": 250,
+        "g": 247,
+        "b": 240,
+        "a": 1
+      },
+      "night": {
+        "r": 17,
+        "g": 27,
+        "b": 22,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_ON_PRIMARY"
+    },
+    "app.icon.reader_tts_next.332C25": {
+      "day": {
+        "r": 51,
+        "g": 44,
+        "b": 37,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG reader_tts_next; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.reader_tts_online_engine.756F69": {
+      "day": {
+        "r": 117,
+        "g": 111,
+        "b": 105,
+        "a": 1
+      },
+      "night": {
+        "r": 186,
+        "g": 173,
+        "b": 156,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG reader_tts_online_engine; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.reader_tts_previous.332C25": {
+      "day": {
+        "r": 51,
+        "g": 44,
+        "b": 37,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG reader_tts_previous; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.reader_tts_rate.2F6373": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.reader_tts_speed_thumb.2F6373": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.reader_tts_speed_thumb.FFFAF4": {
+      "day": {
+        "r": 250,
+        "g": 247,
+        "b": 240,
+        "a": 1
+      },
+      "night": {
+        "r": 17,
+        "g": 27,
+        "b": 22,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_ON_PRIMARY"
+    },
+    "app.icon.reader_tts_stop.FFFAF4": {
+      "day": {
+        "r": 250,
+        "g": 247,
+        "b": 240,
+        "a": 1
+      },
+      "night": {
+        "r": 17,
+        "g": 27,
+        "b": 22,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_ON_PRIMARY"
+    },
+    "app.icon.reader_tts_system_engine.1F3528": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.reader_tts_timer_cycle.2F6373": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "sourceRole": "TOK_GREEN",
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved"
+    },
+    "app.icon.rss_add.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "2026-11-24 Paper & Pine 2.0 semantic color alias",
+      "sourceRole": "TOK_PRIMARY_TEXT"
+    },
+    "app.icon.rss_bookmark.756F69": {
+      "day": {
+        "r": 117,
+        "g": 111,
+        "b": 105,
+        "a": 1
+      },
+      "night": {
+        "r": 186,
+        "g": 173,
+        "b": 156,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG rss_bookmark; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.rss_bookmark_active.1F3528": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "2026-11-24 Paper & Pine 2.0 semantic color alias",
+      "sourceRole": "TOK_PRIMARY_TEXT"
+    },
+    "app.icon.rss_edit.3F372F": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "Paper & Pine 2.0 primary pine ink for rules/edit row icon in day and night"
+    },
+    "app.icon.rss_empty.1F1B17": {
+      "day": {
+        "r": 31,
+        "g": 27,
+        "b": 23,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG rss_empty; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.rss_error.1F1B17": {
+      "day": {
+        "r": 31,
+        "g": 27,
+        "b": 23,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG rss_error; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.rss_external.3F372F": {
+      "day": {
+        "r": 63,
+        "g": 55,
+        "b": 47,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG rss_external; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.rss_filter.3F372F": {
+      "day": {
+        "r": 63,
+        "g": 55,
+        "b": 47,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG rss_filter; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.rss_filter_chevron.3F372F": {
+      "day": {
+        "r": 63,
+        "g": 55,
+        "b": 47,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG rss_filter_chevron; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.rss_item_chevron.1F1B17": {
+      "day": {
+        "r": 31,
+        "g": 27,
+        "b": 23,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG rss_item_chevron; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.rss_link.3F372F": {
+      "day": {
+        "r": 63,
+        "g": 55,
+        "b": 47,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG rss_link; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.rss_manage.756F69": {
+      "day": {
+        "r": 117,
+        "g": 111,
+        "b": 105,
+        "a": 1
+      },
+      "night": {
+        "r": 186,
+        "g": 173,
+        "b": 156,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG rss_manage; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.rss_manage_delete.AB2E28": {
+      "day": {
+        "r": 184,
+        "g": 59,
+        "b": 50,
+        "a": 1
+      },
+      "night": {
+        "r": 224,
+        "g": 100,
+        "b": 90,
+        "a": 1
+      },
+      "sourceRole": "TOK_DANGER",
+      "provenance": "RSS management delete icon follows the destructive action palette; original geometry and opacity preserved"
+    },
+    "app.icon.rss_manage_edit.1F1B17": {
+      "day": {
+        "r": 31,
+        "g": 27,
+        "b": 23,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG rss_manage_edit; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.rss_manage_view_all.1F1B17": {
+      "day": {
+        "r": 31,
+        "g": 27,
+        "b": 23,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG rss_manage_view_all; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.rss_refresh.1F3528": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "2026-11-24 Paper & Pine 2.0 semantic color alias",
+      "sourceRole": "TOK_PRIMARY_TEXT"
+    },
+    "app.icon.rss_source.1F3528": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "2026-11-24 Paper & Pine 2.0 semantic color alias",
+      "sourceRole": "TOK_PRIMARY_TEXT"
+    },
+    "app.icon.rss_view_all.1F3528": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "2026-11-24 Paper & Pine 2.0 semantic color alias",
+      "sourceRole": "TOK_PRIMARY_TEXT"
+    },
+    "app.icon.search_clear.756F69": {
+      "day": {
+        "r": 117,
+        "g": 111,
+        "b": 105,
+        "a": 1
+      },
+      "night": {
+        "r": 186,
+        "g": 173,
+        "b": 156,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG search_clear; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.search_empty.756F69": {
+      "day": {
+        "r": 117,
+        "g": 111,
+        "b": 105,
+        "a": 1
+      },
+      "night": {
+        "r": 186,
+        "g": 173,
+        "b": 156,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG search_empty; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.search_empty.C4BDB0": {
+      "day": {
+        "r": 196,
+        "g": 189,
+        "b": 176,
+        "a": 1
+      },
+      "night": {
+        "r": 116,
+        "g": 107,
+        "b": 96,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG search_empty; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.search_empty.CCC5B8": {
+      "day": {
+        "r": 204,
+        "g": 197,
+        "b": 184,
+        "a": 1
+      },
+      "night": {
+        "r": 107,
+        "g": 98,
+        "b": 88,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG search_empty; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.search_empty.D4CEC2": {
+      "day": {
+        "r": 212,
+        "g": 206,
+        "b": 194,
+        "a": 1
+      },
+      "night": {
+        "r": 93,
+        "g": 85,
+        "b": 75,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG search_empty; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.search_empty.D8D1C4": {
+      "day": {
+        "r": 216,
+        "g": 209,
+        "b": 196,
+        "a": 1
+      },
+      "night": {
+        "r": 81,
+        "g": 74,
+        "b": 64,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG search_empty; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.search_empty.E0D9CC": {
+      "day": {
+        "r": 224,
+        "g": 217,
+        "b": 204,
+        "a": 1
+      },
+      "night": {
+        "r": 70,
+        "g": 62,
+        "b": 53,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG search_empty; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.search_empty.EAE4D8": {
+      "day": {
+        "r": 234,
+        "g": 228,
+        "b": 216,
+        "a": 1
+      },
+      "night": {
+        "r": 62,
+        "g": 55,
+        "b": 48,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG search_empty; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.search_empty.F8F4EC": {
+      "day": {
+        "r": 248,
+        "g": 244,
+        "b": 236,
+        "a": 1
+      },
+      "night": {
+        "r": 36,
+        "g": 33,
+        "b": 30,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG search_empty; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.search_error.756F69": {
+      "day": {
+        "r": 117,
+        "g": 111,
+        "b": 105,
+        "a": 1
+      },
+      "night": {
+        "r": 186,
+        "g": 173,
+        "b": 156,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG search_error; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.search_error.C1C7CD": {
+      "day": {
+        "r": 193,
+        "g": 199,
+        "b": 205,
+        "a": 1
+      },
+      "night": {
+        "r": 92,
+        "g": 96,
+        "b": 101,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG search_error; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.search_error.F0EBE1": {
+      "day": {
+        "r": 240,
+        "g": 235,
+        "b": 225,
+        "a": 1
+      },
+      "night": {
+        "r": 51,
+        "g": 45,
+        "b": 39,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG search_error; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.search_mag.756F69": {
+      "day": {
+        "r": 117,
+        "g": 111,
+        "b": 105,
+        "a": 1
+      },
+      "night": {
+        "r": 186,
+        "g": 173,
+        "b": 156,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG search_mag; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.settings_gen_animation.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.settings_gen_battery.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.settings_gen_cache.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.settings_gen_crash.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.settings_gen_file.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.settings_gen_language.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.settings_gen_navigation.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "sourceRole": "TOK_GREEN",
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved"
+    },
+    "app.icon.settings_gen_notification.756F69": {
+      "day": {
+        "r": 117,
+        "g": 111,
+        "b": 105,
+        "a": 1
+      },
+      "night": {
+        "r": 186,
+        "g": 173,
+        "b": 156,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG settings_gen_notification; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.settings_gen_refresh.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.settings_gen_startup.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.settings_gen_tap_top.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.settings_gen_theme.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.settings_reset_defaults.D62222": {
+      "day": {
+        "r": 184,
+        "g": 59,
+        "b": 50,
+        "a": 1
+      },
+      "night": {
+        "r": 224,
+        "g": 100,
+        "b": 90,
+        "a": 1
+      },
+      "sourceRole": "TOK_DANGER",
+      "provenance": "Existing Figma SVG settings_reset_defaults; same path and alpha; bound to TOK_DANGER for icon and text palette parity"
+    },
+    "app.icon.settings_row_about.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.settings_row_download.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.settings_row_general.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.settings_row_shelf_search.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.settings_row_source.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.settings_row_sync.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "2026-11-24 Paper & Pine 2.0 semantic color alias",
+      "sourceRole": "TOK_PRIMARY_TEXT"
+    },
+    "app.icon.settings_select_check.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.source_add.FFFAF4": {
+      "day": {
+        "r": 250,
+        "g": 247,
+        "b": 240,
+        "a": 1
+      },
+      "night": {
+        "r": 17,
+        "g": 27,
+        "b": 22,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_ON_PRIMARY"
+    },
+    "app.icon.source_group_chevron.5B5046": {
+      "day": {
+        "r": 91,
+        "g": 80,
+        "b": 70,
+        "a": 1
+      },
+      "night": {
+        "r": 186,
+        "g": 173,
+        "b": 156,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG source_group_chevron; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.source_group_folder.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "墨纸青松 2.0 semantic palette; SVG authored paint identity, original geometry and opacity preserved",
+      "sourceRole": "TOK_GREEN"
+    },
+    "app.icon.source_switch_close.332C25": {
+      "day": {
+        "r": 51,
+        "g": 44,
+        "b": 37,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG source_switch_close; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.sync_account.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "2026-11-24 Paper & Pine 2.0 semantic color alias",
+      "sourceRole": "TOK_PRIMARY_TEXT"
+    },
+    "app.icon.sync_backup_password.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "2026-11-24 Paper & Pine 2.0 semantic color alias",
+      "sourceRole": "TOK_PRIMARY_TEXT"
+    },
+    "app.icon.sync_password.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "2026-11-24 Paper & Pine 2.0 semantic color alias",
+      "sourceRole": "TOK_PRIMARY_TEXT"
+    },
+    "app.icon.sync_scope_chevron.41484C": {
+      "day": {
+        "r": 65,
+        "g": 72,
+        "b": 76,
+        "a": 1
+      },
+      "night": {
+        "r": 234,
+        "g": 223,
+        "b": 206,
+        "a": 1
+      },
+      "provenance": "Existing monochrome/state SVG sync_scope_chevron; same path and alpha, §2 App role mapping"
+    },
+    "app.icon.sync_server.2D4A3E": {
+      "day": {
+        "r": 31,
+        "g": 61,
+        "b": 49,
+        "a": 1
+      },
+      "night": {
+        "r": 123,
+        "g": 176,
+        "b": 148,
+        "a": 1
+      },
+      "provenance": "2026-11-24 Paper & Pine 2.0 semantic color alias",
+      "sourceRole": "TOK_PRIMARY_TEXT"
+    }
+  }
+}
