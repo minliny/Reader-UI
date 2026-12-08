@@ -1,7 +1,7 @@
 # Reader 核心语义 Token 与组件视觉状态规范（墨纸青松 2.0）
 
 > [!NOTE]
-> 本文档是从唯一机器权威源（[`theme/registry.json`](../theme/registry.json)、[`theme/design-metrics.json`](../theme/design-metrics.json)、[`theme/icon-registry.json`](../theme/icon-registry.json)、[`design/harmonyos-ui-redesign/implementation-plan.md`](../design/harmonyos-ui-redesign/implementation-plan.md) 与 [`Reader-for-HarmonyOS/docs/message-ui/FRAMEWORK.md`](../../Reader-for-HarmonyOS/docs/message-ui/FRAMEWORK.md)）提炼的跨端视觉速查规范。
+> 本文档是从唯一机器权威源（[`theme/registry.json`](../theme/registry.json)、[`theme/design-metrics.json`](../theme/design-metrics.json)、[`theme/icon-registry.json`](../theme/icon-registry.json)、[`docs/history/harmonyos-ui-redesign-implementation-plan.md`](history/harmonyos-ui-redesign-implementation-plan.md) 与 [`Reader-for-HarmonyOS/docs/message-ui/FRAMEWORK.md`](../../Reader-for-HarmonyOS/docs/message-ui/FRAMEWORK.md)）提炼的跨端视觉速查规范。
 > 本文件**不是**运行时生成输入，也**不记录**任务排期或设备验收状态。所有精确数值发生争议时，以上述机器 JSON 权威源及锁定 HarmonyOS 主线为准。
 
 ---

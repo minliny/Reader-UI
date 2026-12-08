@@ -56,5 +56,5 @@ Android 与 iOS 重建从 `theme/design-metrics.json` 和 `theme/icon-registry.j
 | **语义图标与自定义 SVG** | [`theme/icon-registry.json`](theme/icon-registry.json)、[`theme/icons/`](theme/icons/) | `node scripts/generate-m1-ui.mjs --check` | 生成 Android/iOS `ReaderIconRegistry` |
 | **核心语义 Token 与组件状态矩阵** | [`docs/DESIGN_TOKENS_AND_STATES.md`](docs/DESIGN_TOKENS_AND_STATES.md) | — | 569→27/29 核心色隔离清单、禁用旧色与组件/消息状态规范 |
 | **跨端无障碍验收清单** | [`docs/ACCESSIBILITY_CHECKLIST.md`](docs/ACCESSIBILITY_CHECKLIST.md) | — | HarmonyOS / Android TalkBack / iOS VoiceOver 对比度、命中区、动态字号与减动效清单 |
-| **视觉设计参考与实施指南** | [`design/harmonyos-ui-redesign/README.md`](design/harmonyos-ui-redesign/README.md)、[`implementation-plan.md`](design/harmonyos-ui-redesign/implementation-plan.md) | — | 墨纸青松 2.0 视觉参考稿与分波次工程落位 |
-| **已退役历史档案（非权威）** | [`docs/history/FIGMA_GAP_REGISTER_20260805.md`](docs/history/FIGMA_GAP_REGISTER_20260805.md)、`Reader-for-HarmonyOS/docs/ui-design/cross-platform-reference/` | — | 仅作历史记录；实时 Figma 映射及 2026-10-20 旧 demo 快照均不再约束现行开发 |
+| **视觉设计参考与实施指南** | [`design/harmonyos-ui-redesign/README.md`](design/harmonyos-ui-redesign/README.md)、[`harmonyos-ui-redesign-implementation-plan.md`](docs/history/harmonyos-ui-redesign-implementation-plan.md) | — | 墨纸青松 2.0 视觉参考稿与历史工程落位 |
+| **已退役历史档案（非权威）** | [`docs/history/FIGMA_GAP_REGISTER_20260805.md`](docs/history/FIGMA_GAP_REGISTER_20260805.md)、`Reader-for-HarmonyOS/docs/history/cross-platform-reference/` | — | 仅作历史记录；实时 Figma 映射及 2026-10-20 旧 demo 快照均不再约束现行开发 |
