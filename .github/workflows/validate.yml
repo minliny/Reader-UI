@@ -41,7 +41,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
-        if: ${{ contains(fromJSON('["plugins","theme","m1-ui","plugin-syntax","full"]'), inputs.checks) }}
+        if: ${{ contains(fromJSON('["plugins","contracts","theme","m1-ui","plugin-syntax","full"]'), inputs.checks) }}
         with:
           node-version: 22.23.3
       - name: Locked plugin compiler and generated-entry drift
@@ -64,6 +64,9 @@ jobs:
       - name: Selected contract enums and counts
         if: ${{ inputs.checks == 'contracts' || inputs.checks == 'full' }}
         run: python3 tools/validate.py --checks contracts --rationale "$RATIONALE"
+      - name: Selected manga contract sync self-tests
+        if: ${{ inputs.checks == 'contracts' || inputs.checks == 'full' }}
+        run: node --test tools/sync-manga-contract.test.mjs
       - name: Selected RGBA tokens
         if: ${{ inputs.checks == 'colors' || inputs.checks == 'full' }}
         run: python3 tools/validate.py --checks colors --rationale "$RATIONALE"
