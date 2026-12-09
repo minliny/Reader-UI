@@ -29,7 +29,7 @@ GitHub `UI CI / ui-source-gate` 仅 `workflow_dispatch`，按具名 `checks` 选
 `resourceRef` 是不含签名 URL/Cookie 的资源引用；临时请求只进入会话。
 位置由清单版本、逻辑页和原图归一化坐标组成，显示切片数量不改变页序。
 `ReaderShell.contentKind` 必须来自 Core 类型事实，不能从自由文本题材字段推断。
-`contracts/manga.ts` 是共享 TypeScript 投影的唯一维护输入；在本仓执行 `node tools/sync-manga-contract.mjs --write` 单向生成 HarmonyOS 的 `MangaContracts.ts`，`--check` 只核生成结果。Core schema 继续拥有 wire 合同；`check-manga-contract.mjs` 另核持久图片/进度字段。组合结果类型不因生成副本就声称已由 schema 完整覆盖。产品阶段及未完成项仍只记根待办。
+`contracts/manga.ts` 是共享 TypeScript 投影的唯一维护输入；在本仓执行 `node tools/sync-manga-contract.mjs --write` 单向生成 HarmonyOS 的 `MangaContracts.ts`，`--check` 只核生成结果。Core schema 继续拥有 wire 合同，组合结果类型不因生成副本就声称已由 schema 完整覆盖。产品阶段及未完成项仍只记根待办。
 
 五个组合投影的来源已逐项核对；它们不是五份独立业务算法，也不能直接合并为同一种目录或进度状态：
 
