@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
@@ -22,19 +22,37 @@ export function verifyMangaProjection({ sourcePath = source, targetPath = target
   );
 }
 
-if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+export function writeMangaProjection({
+  sourcePath = source,
+  targetPath = target,
+  requireSiblingRepo = targetPath === target,
+} = {}) {
+  if (requireSiblingRepo) {
+    const commonDir = dirname(targetPath);
+    const siblingRoot = resolve(commonDir, '../../../../..');
+    const siblingEts = resolve(commonDir, '..');
+    if (!existsSync(siblingRoot) || !existsSync(siblingEts)) {
+      throw new Error(
+        `Missing Reader-for-HarmonyOS sibling checkout for manga contract projection: ${siblingRoot}`,
+      );
+    }
+  }
+  const expected = mangaContractProjection(readFileSync(sourcePath, 'utf8'));
+  if (!existsSync(targetPath) || readFileSync(targetPath, 'utf8') !== expected) {
+    mkdirSync(dirname(targetPath), { recursive: true });
+    writeFileSync(targetPath, expected);
+  }
+  verifyMangaProjection({ sourcePath, targetPath });
+}
+
+if (process.argv[1] && pathToFileURL(realpathSync(process.argv[1])).href === import.meta.url) {
   const mode = process.argv[2];
   assert.ok(
     process.argv.length === 3 && ['--check', '--write'].includes(mode),
     'Usage: sync-manga-contract.mjs --check|--write',
   );
   if (mode === '--write') {
-    const expected = mangaContractProjection(readFileSync(source, 'utf8'));
-    if (!existsSync(target) || readFileSync(target, 'utf8') !== expected) {
-      mkdirSync(dirname(target), { recursive: true });
-      writeFileSync(target, expected);
-    }
-    verifyMangaProjection();
+    writeMangaProjection();
   } else {
     verifyMangaProjection();
   }

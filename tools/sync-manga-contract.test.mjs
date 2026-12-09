@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import {
   mangaContractProjection,
   verifyMangaProjection,
+  writeMangaProjection,
 } from './sync-manga-contract.mjs';
 
 const TOOL_PATH = fileURLToPath(new URL('./sync-manga-contract.mjs', import.meta.url));
@@ -99,6 +100,51 @@ test('verifyMangaProjection enforces strict byte + SHA-256 parity including head
     assert.throws(() => verifyMangaProjection({ sourcePath, targetPath }), /stale/);
 
     assert.throws(() => verifyMangaProjection({ sourcePath, targetPath: join(dir, 'Missing.ts') }), /stale/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('writeMangaProjection refuses missing sibling checkout without creating directories', () => {
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'manga-contract-sibling-')));
+  try {
+    const sourcePath = join(dir, 'contracts/manga.ts');
+    mkdirSync(dirname(sourcePath), { recursive: true });
+    writeFileSync(sourcePath, 'export interface Page { readonly url: string; }\n');
+    const missingSibling = join(dir, 'Reader-for-HarmonyOS');
+    const targetPath = join(missingSibling, 'entry/src/main/ets/common/MangaContracts.ts');
+
+    assert.throws(
+      () => writeMangaProjection({ sourcePath, targetPath, requireSiblingRepo: true }),
+      err => err instanceof Error && err.message.endsWith(`Missing Reader-for-HarmonyOS sibling checkout for manga contract projection: ${missingSibling}`),
+    );
+    assert.equal(existsSync(missingSibling), false);
+
+    // Empty Reader-for-HarmonyOS directory without entry/src/main/ets must also fail cleanly.
+    mkdirSync(missingSibling, { recursive: true });
+    assert.throws(
+      () => writeMangaProjection({ sourcePath, targetPath, requireSiblingRepo: true }),
+      err => err instanceof Error && err.message.endsWith(`Missing Reader-for-HarmonyOS sibling checkout for manga contract projection: ${missingSibling}`),
+    );
+    assert.equal(existsSync(join(missingSibling, 'entry')), false);
+
+    // CLI --write in an isolated checkout without a sibling Reader-for-HarmonyOS must exit non-zero and name the sibling root.
+    const isolatedUi = join(dir, 'Reader-UI');
+    mkdirSync(join(isolatedUi, 'tools'), { recursive: true });
+    mkdirSync(join(isolatedUi, 'contracts'), { recursive: true });
+    writeFileSync(join(isolatedUi, 'tools/sync-manga-contract.mjs'), readFileSync(TOOL_PATH, 'utf8'));
+    writeFileSync(join(isolatedUi, 'contracts/manga.ts'), readFileSync(sourcePath, 'utf8'));
+    const cliRes = spawnSync(process.execPath, [join(isolatedUi, 'tools/sync-manga-contract.mjs'), '--write'], {
+      cwd: isolatedUi,
+      encoding: 'utf8',
+    });
+    assert.notEqual(cliRes.status, 0);
+    assert.ok((cliRes.stderr + cliRes.stdout).includes(`Missing Reader-for-HarmonyOS sibling checkout for manga contract projection: ${missingSibling}`));
+    assert.equal(existsSync(join(missingSibling, 'entry')), false);
+
+    mkdirSync(join(missingSibling, 'entry/src/main/ets'), { recursive: true });
+    assert.doesNotThrow(() => writeMangaProjection({ sourcePath, targetPath, requireSiblingRepo: true }));
+    assert.doesNotThrow(() => verifyMangaProjection({ sourcePath, targetPath }));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
