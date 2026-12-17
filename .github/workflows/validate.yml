@@ -41,7 +41,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
-        if: ${{ contains(fromJSON('["plugins","contracts","theme","m1-ui","plugin-syntax","full"]'), inputs.checks) }}
+        if: ${{ contains(fromJSON('["plugins","fonts","contracts","theme","m1-ui","plugin-syntax","full"]'), inputs.checks) }}
         with:
           node-version: 22.23.3
       - name: Locked plugin compiler and generated-entry drift
@@ -60,10 +60,14 @@ jobs:
         run: '"$RUNNER_TEMP/ui-validate/bin/python" scripts/check-assets.py --checks schemas --rationale "$RATIONALE"'
       - name: Selected font integrity and licenses
         if: ${{ inputs.checks == 'fonts' || inputs.checks == 'full' }}
-        run: '"$RUNNER_TEMP/ui-validate/bin/python" scripts/check-assets.py --checks fonts --rationale "$RATIONALE"'
+        run: |
+          "$RUNNER_TEMP/ui-validate/bin/python" scripts/check-assets.py --checks fonts --rationale "$RATIONALE"
+          node --test scripts/sync-fonts.test.mjs
       - name: Selected contract enums and counts
         if: ${{ inputs.checks == 'contracts' || inputs.checks == 'full' }}
-        run: python3 tools/validate.py --checks contracts --rationale "$RATIONALE"
+        run: |
+          python3 tools/validate.py --checks contracts --rationale "$RATIONALE"
+          node --test scripts/check-design-size-contract.test.mjs
       - name: Selected manga contract sync self-tests
         if: ${{ inputs.checks == 'contracts' || inputs.checks == 'full' }}
         run: node --test tools/sync-manga-contract.test.mjs
@@ -75,14 +79,16 @@ jobs:
         run: python3 tools/validate.py --checks plugin-entries --rationale "$RATIONALE"
       - name: Selected generated theme semantics
         if: ${{ inputs.checks == 'theme' || inputs.checks == 'full' }}
-        run: node --test scripts/check-theme.test.mjs
+        run: |
+          node --test scripts/check-theme.test.mjs
+          node scripts/check-theme-tokens.test.mjs
       - name: Selected cross-platform M1 UI generated assets
         if: ${{ inputs.checks == 'm1-ui' || inputs.checks == 'full' }}
         run: |
           node scripts/sync-ui-assets.mjs --check
           node --check reader_ebook_runtime/reader-ebook-dom.js
           node --check reader_ebook_runtime/reader-ebook-runtime.js
-          node --test reader_ebook_runtime/tests/*.test.mjs
+          node --test reader_ebook_runtime/tests/*.test.mjs scripts/check-m1-ui.test.mjs
           python3 reader_ebook_runtime/fixtures/generate-m1-window.py --check
       - name: Selected plugin JavaScript syntax
         if: ${{ inputs.checks == 'plugin-syntax' || inputs.checks == 'full' }}
