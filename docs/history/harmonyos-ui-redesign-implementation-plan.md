@@ -225,7 +225,7 @@ flowchart LR
 
 ### 6.5 换源浮层（Source Switch）
 - **涉及文件**：[SourceSwitchWindow.ets](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/source/ui/SourceSwitchWindow.ets)、[SourceSwitchPanel.ets](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/source/ui/SourceSwitchPanel.ets)、[SourceSwitchProgress.ets](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/source/ui/SourceSwitchProgress.ets)、[ReaderSourceSwitchSurfaces.ets](../../../Reader-for-HarmonyOS/entry/src/main/ets/app/composition/ReaderSourceSwitchSurfaces.ets)、[ReaderSourceSwitchJourney.ets](../../../Reader-for-HarmonyOS/entry/src/main/ets/app/composition/ReaderSourceSwitchJourney.ets)。
-- **关键改造**：
+- **关键改造**（详情页换源成功后去向以文末「2026-12-18 冻结产品裁决修订」为准：详情换源留在详情页刷新状态，由用户显式点击进入阅读；正文/目录换源留在阅读刷新）：
   1. **真实背景透出与动态高度**：浮层叠加在原宿主（书籍详情 / 小说正文 / 漫画正文）之上，背板模糊显示真实底页内容；手机端自适应最大 `82%` 视口高带可滚动列表区域（最小稳态高度避免列表抖动），平板端右侧全高抽屉。
   2. **动态重查与输入防丢焦**：点击右上角「重查」启动全网并发检索时，按到达批次增量追加候选书源并实时更新进度条、已发现计数与「停止」按钮；**不得**在中间批次整页重建导致顶部关键词筛选输入框失去焦点；支持「延迟优先 / 最新章优先」排序与「定位当前」。
 
@@ -237,8 +237,8 @@ flowchart LR
 - **涉及文件**：[LocalReadingExperience.ets](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/LocalReadingExperience.ets)、[ReaderPageGestureState.ts](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/ReaderPageGestureState.ts)、[ReadingSurface.ets](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/ReadingSurface.ets)、[ReaderControlPanel.ets](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/ReaderControlPanel.ets)、[ReaderControlAppearanceContent.ets](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/ReaderControlAppearanceContent.ets)、[ReaderControlAutoPageContent.ets](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/ReaderControlAutoPageContent.ets)、[ReaderSessionCapsule.ets](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/ReaderSessionCapsule.ets)、[ReaderTtsConfigOverlay.ets](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/ReaderTtsConfigOverlay.ets)、[ReaderBookmarkList.ets](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/ReaderBookmarkList.ets)。
 - **关键改造**：
   1. **沉浸阅读顶部清理与「书脊挂签」下拉书签重构**（动效参考 [reader-bookmark-ribbon-demo.html](./demos/reader-bookmark-ribbon-demo.html)）：**移除右上角所有常驻「唤出控制栏」按钮**；完全通过点击/轻触正文呼出控制栏并确保恢复浮层按 `FRAMEWORK.md` 在控制栏开启时退让。重构 [LocalReadingExperience.ets](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/LocalReadingExperience.ets) 与 [ReaderPageGestureState.ts](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/ReaderPageGestureState.ts) 原有的「下拉刷新式」书签交互（去掉硬跳 `↓` 箭头、`bookmarkFeedbackHintFits()` 突现、`16vp` 暗中越阈、半屏线性拖拽与 `0.35→1.0` 干切图片）：改为**书脊挂签模型（`18×28vp` 丝带锚定于顶部书脊、松绿 `#1F3D31` / `#7BB094`）+ 扣除起步死区后从 `0vp` 连续橡皮筋阻尼起滑（`~86vp` 封顶、`46vp` 触发阈值），在 `0→46vp` 同步自书脊垂出并自顶向下浸满（移签时轻提 `8vp` 并自底上退），跨阈给单次轻触觉与 `≤ 1.05x` 克制轻扣，松手后纸页沿 `cubic(0.2, 0, 0, 1)`（`280ms`）上弹顺势夹住丝带且回弹全程保持纸槽、圆角、状态栏暗底与锁定提示文案连续淡出**（减动效态退化为 `120ms` 轻淡入）。
-  2. **356vp 弹性控制岛（min-height: 348vp）与方案 C 章节进度卡**：主控制岛与「自动翻页 / 听书 / 外观 / 设置」统一「墨纸青松 2.0」陶纸 + 深松绿 + 古铜配色；手工滑动**右侧**竖向亮度条时自动取消「自动亮度」高亮；纸张色板选中经 [ReaderThemeHost.ts](../../../Reader-for-HarmonyOS/entry/src/main/ets/app/ReaderThemeHost.ts) 联动更新应用主题、日/夜记忆纸底与漫画底色。底栏 4 圆钮互切按左右物理次序做 `240ms` 横推，**总控 ↔ 子面板**改用 `220ms` 轻纵抬淡切区分层级；朗读波形与自动翻页呼吸点仅在活跃前台可见播放时运行，切后台、锁屏、抽屉遮挡或暂停时立即停帧。主控中区 `106vp` 章节进度卡采用**居中三行紧凑排布**（章节 `< / 标题 / >` + 中腰「第 N / 共 M 章」与一键 `加书签 / 已加书签` 胶囊 + 底部进度条），直接复用 `onTogglePageBookmark`；胶囊采用**固定宽度（`86–88vp` 居中防横向跳宽）**与**自顶向下浸色垂落动效**（加签 `240ms` 顶向下裁剪填色 + 轻微纵垂回稳；去签 `160ms` 自底收退；减动效 `120ms` 淡入；禁止使用社交点赞式外扩圆环光晕）。
-  3. **原版播放会话胶囊（保留形态、仅换松绿主色，380ms 飞展同步起播）**：完整保留原版 [ReaderSessionCapsule.ets](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/ReaderSessionCapsule.ets)（Figma `1164:10275`）与 [ReaderSessionCapsuleModel.ts](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/ReaderSessionCapsuleModel.ts) 的 `24vp` 轻陶纸胶囊几何（`94–96vp × 24vp`、圆角 `12vp`、`44vp` 透明触控区）、页脚右下嵌入位置（替代页脚时钟信息且绝不遮挡正文）、元素排布（自动翻页为左侧 `16vp` 主色倒计时圆徽 + 「自动翻页」 + 右侧 `16vp` 暂停/继续圆钮；朗读为左侧 `11vp` 耳机图标 + 「朗读」 + 右侧 `16vp` 暂停/继续圆钮）以及**整颗点击切换播放/暂停（`onToggle`，暂停态胶囊保持驻留，点击正文区唤出控制栏）**的交互闭环；仅随 Wave A 令牌将 `TOK_READ_PRIMARY` 由旧蓝青 `#2F6373` 切为「墨纸青松 2.0」深松绿 `#1F3D31`（夜间 `#7BB094`），禁止改厚、改实心底色或改为悬浮遮挡正文。收缩动效裁剪 [ReaderSessionLaunchTimeline.ts](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/ReaderSessionLaunchTimeline.ts) 与 [ReaderSessionLaunchPresentation.ts](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/ReaderSessionLaunchPresentation.ts) 为 **`380ms` 利索斜飞并同步展开（`0–220ms` 飞赴页脚、`160–380ms` 重叠展开且在 `t=0ms` 立即起播与开始倒计时）**，废除 `300ms dot.hold` 停顿与 `3.5vp` 模糊虚影。
+  2. **330vp 控制岛与 108vp 章节进度卡自然尺寸基准（详见文末「2026-12-18 冻结产品裁决修订」；`design-size-contract.json` 为权威尺寸源）**：主控制岛与「自动翻页 / 听书 / 外观 / 设置」统一「墨纸青松 2.0」陶纸 + 深松绿 + 古铜配色；手工滑动**右侧**竖向亮度条时自动取消「自动亮度」高亮；纸张色板选中经 [ReaderThemeHost.ts](../../../Reader-for-HarmonyOS/entry/src/main/ets/app/ReaderThemeHost.ts) 联动更新应用主题、日/夜记忆纸底与漫画底色。底栏 4 圆钮互切按左右物理次序做 `240ms` 横推，**总控 ↔ 子面板**改用 `220ms` 轻纵抬淡切区分层级；朗读波形与自动翻页呼吸点仅在活跃前台可见播放时运行，切后台、锁屏、抽屉遮挡或暂停时立即停帧。主控中区 `106vp` 章节进度卡采用**居中三行紧凑排布**（章节 `< / 标题 / >` + 中腰「第 N / 共 M 章」与一键 `加书签 / 已加书签` 胶囊 + 底部进度条），直接复用 `onTogglePageBookmark`；胶囊采用**固定宽度（`86–88vp` 居中防横向跳宽）**与**自顶向下浸色垂落动效**（加签 `240ms` 顶向下裁剪填色 + 轻微纵垂回稳；去签 `160ms` 自底收退；减动效 `120ms` 淡入；禁止使用社交点赞式外扩圆环光晕）。
+  3. **原版播放会话胶囊（保留形态、仅换松绿主色，380ms 两段式先飞缩成圆点再展开，时间轴以文末「2026-12-18 冻结产品裁决修订」为准）**：完整保留原版 [ReaderSessionCapsule.ets](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/ReaderSessionCapsule.ets)（Figma `1164:10275`）与 [ReaderSessionCapsuleModel.ts](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/ReaderSessionCapsuleModel.ts) 的 `24vp` 轻陶纸胶囊几何（`94–96vp × 24vp`、圆角 `12vp`、`44vp` 透明触控区）、页脚右下嵌入位置（替代页脚时钟信息且绝不遮挡正文）、元素排布（自动翻页为左侧 `16vp` 主色倒计时圆徽 + 「自动翻页」 + 右侧 `16vp` 暂停/继续圆钮；朗读为左侧 `11vp` 耳机图标 + 「朗读」 + 右侧 `16vp` 暂停/继续圆钮）以及**整颗点击切换播放/暂停（`onToggle`，暂停态胶囊保持驻留，点击正文区唤出控制栏）**的交互闭环；仅随 Wave A 令牌将 `TOK_READ_PRIMARY` 由旧蓝青 `#2F6373` 切为「墨纸青松 2.0」深松绿 `#1F3D31`（夜间 `#7BB094`），禁止改厚、改实心底色或改为悬浮遮挡正文。收缩动效以 [ReaderSessionLaunchTimeline.ts](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/ReaderSessionLaunchTimeline.ts) 与 [ReaderSessionLaunchPresentation.ts](../../../Reader-for-HarmonyOS/entry/src/main/ets/features/reading/ui/ReaderSessionLaunchPresentation.ts) 的两段式时序实现（`0–220ms` 缩放飞至右下角 `24×24vp` 圆点、`220–380ms` 向左展开为完整胶囊，在 `t=0ms` 立即起播与开始倒计时），废除 `300ms dot.hold` 停顿与 `3.5vp` 模糊虚影。
   4. **宽屏与独立游标**：Tablet 支持「双栏摊开 / 单栏聚焦」切换与控制岛「居中 / 靠右对齐」切换；翻章、滑块拖拽提交、书签/全文搜索跳转后，同步更新对应书籍实体在 Core/书架中的当前章与百分比，切换回其他书籍时完整独立互不污染。
 
 ### 7.2 漫画阅读器（Manga Reader）
@@ -340,3 +340,23 @@ flowchart LR
 
 4. 如遇到需要修改 Reader-Core 协议、现有已审 UI 契约与设计稿冲突、缺失签名/设备授权，或在 Wave F 完成后涉及合并回 main / git push，立即停止并向我确认，不要自行操作或猜测。
 ```
+
+---
+
+## 10. 2026-12-18 冻结产品裁决修订（权威覆盖）
+
+> [!IMPORTANT]
+> 本节为 2026-12-18 经用户最终拍板的权威产品裁决，直接覆盖第 6.5 节与第 7.1 节中对应的历史实现口径（历史正文保留用于审计追溯）。
+
+1. **播放胶囊两段式时间轴（覆盖 §7.1.3 中的 `160–220ms` 重叠条款）**：
+   - 废除 `160–220ms` 强制 `60ms` `overlap` 阶段；
+   - **Phase 1（`0–220ms`）**：从来源播放控件（自动翻页 / 朗读）连续缩放斜飞至页脚右下角目标圆点（`24×24vp`）；
+   - **Phase 2（`220–380ms`）**：到达右下角圆点后再向左展开为完整播放胶囊；
+   - `t=0ms` 业务起播语义不变（由控制状态/事务独立驱动，不延迟播放）。
+2. **详情页换源留详情（补正 §6.5）**：
+   - 从**书籍详情页**发起换源并切换成功后，关闭换源浮层并**停留在书籍详情页**，刷新当前书源名称、目录预览与主操作按钮状态，由用户显式点击「阅读 / 继续阅读」再进入阅读页；
+   - 从**小说正文 / 漫画正文 / 阅读中目录**发起换源，继续停留在阅读态刷新内容与位置。
+3. **阅读控制栏自然尺寸基准（对齐 `design-size-contract.json`）**：
+   - 控制岛快捷态维持 **`330vp`** 外壳高度（预算窗 `326–334vp`）、**`108vp`** 章节进度卡片（预算窗 `104–112vp`）、**`194vp`** 快捷主页左侧自然基准（`76vp` 快捷操作 + `10vp` 间距 + `108vp` 章节卡），**禁止**把章节进度卡片额外拉伸到 `128vp`；
+   - 其余四个二级控制面板（自动翻页 / 朗读 / 界面 / 设置）**不**强锁 `194vp` 或 `192px`，使用统一控制岛外框与内容滚动槽位，并按面板实际可用宽度（而非整窗宽度）排版；
+   - 大字号（`1.3×` / `1.6×` / `2.0×`）下保持生产布局计算与独立验收规则各自的边界一致性（严禁共享计算函数）。

@@ -32,6 +32,28 @@ test('design size contract keeps shipped shelf pill and source footer windows', 
   const footer = rule('sourceManagement', 'sourceManagement.footerButtons');
   assert.deepEqual(footer.height, [42, 46], 'sourceManagement.footerButtons.height');
   assert.equal(footer.severity, 'BLOCK');
+  assert.equal(contract.constants.sourceManagement.footerHeight, 44);
+  assert.ok(
+    contract.constants.sourceManagement.footerHeight >= footer.height[0] &&
+      contract.constants.sourceManagement.footerHeight <= footer.height[1],
+    'constants.sourceManagement.footerHeight must lie within sourceManagement.footerButtons.height',
+  );
+
+  const dock = rule('readerControlQuick', 'readerControl.dockHeight');
+  assert.equal(contract.constants.READER_CONTROL_REGULAR_DOCK_HEIGHT, 330);
+  assert.ok(
+    contract.constants.READER_CONTROL_REGULAR_DOCK_HEIGHT >= dock.height[0] &&
+      contract.constants.READER_CONTROL_REGULAR_DOCK_HEIGHT <= dock.height[1],
+    'READER_CONTROL_REGULAR_DOCK_HEIGHT must lie within readerControl.dockHeight.height',
+  );
+
+  const chapterCard = rule('readerControlQuick', 'readerControl.chapterProgressCard');
+  assert.equal(contract.constants.READER_CONTROL_HOME_CHAPTER_PROGRESS_HEIGHT, 108);
+  assert.ok(
+    contract.constants.READER_CONTROL_HOME_CHAPTER_PROGRESS_HEIGHT >= chapterCard.height[0] &&
+      contract.constants.READER_CONTROL_HOME_CHAPTER_PROGRESS_HEIGHT <= chapterCard.height[1],
+    'READER_CONTROL_HOME_CHAPTER_PROGRESS_HEIGHT must lie within readerControl.chapterProgressCard.height',
+  );
 });
 
 test('shelf rail reference HTML matches contract geometry and the 44vp touch target', () => {
