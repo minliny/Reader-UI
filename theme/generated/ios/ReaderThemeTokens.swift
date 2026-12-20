@@ -1,6 +1,6 @@
 // GENERATED FILE — DO NOT EDIT.
 // Generator: scripts/generate-theme-tokens.mjs
-// Input: theme/registry.json  c54859bece331be98c734f9d3095c66b6d453d8a69a2c8c530db40a86331a333
+// Input: theme/registry.json  2e9a426d2e40ce80abd4e0333b949d65df2a62cbdca58f3dc49b3333747b9269
 // Values are packed ARGB (0xAARRGGBB); SwiftUI converts with Color(.sRGB,
 // red:green:blue:opacity:) helpers below, so no UIKit/SwiftUI import is needed.
 import Foundation
@@ -1250,7 +1250,7 @@ public enum ReaderPaperThemes {
             statusBackground: 0xFF0F1110,
             statusForeground: 0xFFE4DDD0,
             swatch: 0xFF0F1110,
-            selection: 0x33594632,
+            selection: 0x5C8FB8A0,
             paperBack: 0xFF0F1110,
             turnShadow: 0x22000000,
             paperTexture: false,
@@ -1268,7 +1268,7 @@ public enum ReaderPaperThemes {
             statusBackground: 0xFF31271D,
             statusForeground: 0xFFE7D8C8,
             swatch: 0xFF2A231B,
-            selection: 0x33594632,
+            selection: 0x5CD4A56A,
             paperBack: 0xFF31271D,
             turnShadow: 0x22000000,
             paperTexture: false,
@@ -1322,7 +1322,7 @@ public enum ReaderPaperThemes {
             statusBackground: 0xFF202630,
             statusForeground: 0xFFE2DDD5,
             swatch: 0xFF22262E,
-            selection: 0x33594632,
+            selection: 0x6183AFE0,
             paperBack: 0xFF202630,
             turnShadow: 0x22000000,
             paperTexture: true,
@@ -1340,7 +1340,7 @@ public enum ReaderPaperThemes {
             statusBackground: 0xFF1D2D23,
             statusForeground: 0xFFD8E2D2,
             swatch: 0xFF1F2C22,
-            selection: 0x33594632,
+            selection: 0x5C76B88D,
             paperBack: 0xFF1D2D23,
             turnShadow: 0x22000000,
             paperTexture: false,

@@ -1,6 +1,6 @@
 // GENERATED FILE — DO NOT EDIT.
 // Generator: scripts/generate-theme-tokens.mjs
-// Input: theme/registry.json  c54859bece331be98c734f9d3095c66b6d453d8a69a2c8c530db40a86331a333
+// Input: theme/registry.json  2e9a426d2e40ce80abd4e0333b949d65df2a62cbdca58f3dc49b3333747b9269
 // Values are packed ARGB (0xAARRGGBB). Compose consumes them as
 // Color(0xAARRGGBB.toInt()); no Compose dependency is required here.
 package com.reader.core.theme
@@ -473,7 +473,7 @@ public object ReaderPaperThemes {
             statusBackground = 0xFF0F1110L,
             statusForeground = 0xFFE4DDD0L,
             swatch = 0xFF0F1110L,
-            selection = 0x33594632L,
+            selection = 0x5C8FB8A0L,
             paperBack = 0xFF0F1110L,
             turnShadow = 0x22000000L,
             paperTexture = false,
@@ -491,7 +491,7 @@ public object ReaderPaperThemes {
             statusBackground = 0xFF31271DL,
             statusForeground = 0xFFE7D8C8L,
             swatch = 0xFF2A231BL,
-            selection = 0x33594632L,
+            selection = 0x5CD4A56AL,
             paperBack = 0xFF31271DL,
             turnShadow = 0x22000000L,
             paperTexture = false,
@@ -545,7 +545,7 @@ public object ReaderPaperThemes {
             statusBackground = 0xFF202630L,
             statusForeground = 0xFFE2DDD5L,
             swatch = 0xFF22262EL,
-            selection = 0x33594632L,
+            selection = 0x6183AFE0L,
             paperBack = 0xFF202630L,
             turnShadow = 0x22000000L,
             paperTexture = true,
@@ -563,7 +563,7 @@ public object ReaderPaperThemes {
             statusBackground = 0xFF1D2D23L,
             statusForeground = 0xFFD8E2D2L,
             swatch = 0xFF1F2C22L,
-            selection = 0x33594632L,
+            selection = 0x5C76B88DL,
             paperBack = 0xFF1D2D23L,
             turnShadow = 0x22000000L,
             paperTexture = false,

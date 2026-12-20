@@ -1,5 +1,5 @@
 // Generated from Reader-UI/theme/registry.json. Do not edit.
-// SHA256 c54859bece331be98c734f9d3095c66b6d453d8a69a2c8c530db40a86331a333
+// SHA256 2e9a426d2e40ce80abd4e0333b949d65df2a62cbdca58f3dc49b3333747b9269
 export type ReaderThemeScheme = 'day' | 'night';
 export type ReaderAppThemeMode = ReaderThemeScheme | 'system';
 export type ReaderThemeId = "day" | "warm" | "night" | "warmNight" | "paper" | "green" | "paperNight" | "greenNight";
@@ -825,7 +825,7 @@ export const READER_THEME_DEFINITIONS: ReaderThemeDefinition[] = [
     "statusBackground": "#FF0F1110",
     "statusForeground": "#FFE4DDD0",
     "swatch": "#FF0F1110",
-    "selection": "#33594632",
+    "selection": "#5C8FB8A0",
     "paperBack": "#FF0F1110",
     "turnShadow": "#22000000",
     "paperTexture": false,
@@ -843,7 +843,7 @@ export const READER_THEME_DEFINITIONS: ReaderThemeDefinition[] = [
     "statusBackground": "#FF31271D",
     "statusForeground": "#FFE7D8C8",
     "swatch": "#FF2A231B",
-    "selection": "#33594632",
+    "selection": "#5CD4A56A",
     "paperBack": "#FF31271D",
     "turnShadow": "#22000000",
     "paperTexture": false,
@@ -897,7 +897,7 @@ export const READER_THEME_DEFINITIONS: ReaderThemeDefinition[] = [
     "statusBackground": "#FF202630",
     "statusForeground": "#FFE2DDD5",
     "swatch": "#FF22262E",
-    "selection": "#33594632",
+    "selection": "#6183AFE0",
     "paperBack": "#FF202630",
     "turnShadow": "#22000000",
     "paperTexture": true,
@@ -915,7 +915,7 @@ export const READER_THEME_DEFINITIONS: ReaderThemeDefinition[] = [
     "statusBackground": "#FF1D2D23",
     "statusForeground": "#FFD8E2D2",
     "swatch": "#FF1F2C22",
-    "selection": "#33594632",
+    "selection": "#5C76B88D",
     "paperBack": "#FF1D2D23",
     "turnShadow": "#22000000",
     "paperTexture": false,
