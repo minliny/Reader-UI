@@ -6,7 +6,7 @@
     "check:plugins": "node scripts/build-plugins.mjs --check",
     "sync:ui": "node scripts/sync-ui-assets.mjs --write",
     "check:ui": "node scripts/sync-ui-assets.mjs --check",
-    "test": "node --test reader_ebook_runtime/tests/reader-ebook-dom.test.mjs tools/sync-manga-contract.test.mjs scripts/check-design-size-contract.test.mjs scripts/check-theme.test.mjs scripts/check-m1-ui.test.mjs scripts/sync-fonts.test.mjs && node scripts/check-theme-tokens.test.mjs"
+    "test": "node --test reader_ebook_runtime/tests/reader-ebook-dom.test.mjs tools/sync-manga-contract.test.mjs scripts/check-design-size-contract.test.mjs scripts/check-cover-change-contract.test.mjs scripts/check-theme.test.mjs scripts/check-m1-ui.test.mjs scripts/sync-fonts.test.mjs && node scripts/check-theme-tokens.test.mjs"
   },
   "devDependencies": {
     "postcss": "8.5.29",
