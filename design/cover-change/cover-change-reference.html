@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>封面更换 UI 设计稿 v6</title>
+<script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+<style>
+  .rd[data-theme="day"]{--paper:#ECE5D8;--card:#F9F6F0;--elev:#FFFDF9;--ink:#1D1B18;--muted:#635D55;--green:#1F3D31;--onGreen:#FAF7F0;--soft:rgba(31,61,49,.09);--line:rgba(92,79,63,.10);--line2:rgba(92,79,63,.28);--glass:rgba(253,250,244,.97);--accent:#96521B;--danger:#B83B32;--scrim:rgba(31,27,23,.42);--skel:rgba(92,79,63,.09);--skel2:rgba(92,79,63,.18)}
+  .rd[data-theme="night"]{--paper:#0F1110;--card:#1B1F1C;--elev:#272C28;--ink:#ECE8E0;--muted:#A6A196;--green:#7BB094;--onGreen:#0F1110;--soft:rgba(123,176,148,.14);--line:rgba(236,232,224,.09);--line2:rgba(236,232,224,.24);--glass:rgba(34,39,35,.98);--accent:#D99452;--danger:#E0645A;--scrim:rgba(0,0,0,.55);--skel:rgba(236,232,224,.06);--skel2:rgba(236,232,224,.13)}
+  .zoomed{zoom:var(--z,.62)}
+  .phone{width:390px;height:844px;border-radius:44px;position:relative;overflow:hidden;background:var(--paper);color:var(--ink);font-family:"PingFang SC","HarmonyOS Sans SC","Noto Sans SC",system-ui,sans-serif;box-shadow:0 0 0 9px #141414,0 24px 48px rgba(0,0,0,.28);flex:none}
+  .phone button{font-family:inherit;line-height:inherit;cursor:pointer}
+  .sb{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 30px;font-size:15px;font-weight:600}
+  .rd[data-theme="day"]{--hb1:#1F3D31;--hb2:#2A5242;--solid:#FFFDF9;--chrome:#F8F2E8;--chromeLine:rgba(92,79,63,.28);--handle:#B9AD9F;--dscrim:rgba(21,23,21,.38);--pborder:rgba(31,61,49,.28);--field:#E3DACB;--raised:0 2px 8px rgba(63,49,29,.08);--floating:0 2px 8px rgba(63,49,29,.15);--coverSh:0 8px 26px rgba(30,24,18,.14);--glassFill:rgba(255,253,249,.66);--rowLine:rgba(92,79,63,.10)}
+  .rd[data-theme="night"]{--hb1:#111B16;--hb2:#0F1110;--solid:#272C28;--chrome:#242B27;--chromeLine:rgba(236,232,224,.22);--handle:rgba(236,232,224,.28);--dscrim:rgba(0,0,0,.58);--pborder:rgba(123,176,148,.34);--field:#131614;--raised:0 2px 8px rgba(0,0,0,.18);--floating:0 2px 8px rgba(0,0,0,.32);--coverSh:0 8px 26px rgba(0,0,0,.45);--glassFill:rgba(39,44,40,.62);--rowLine:rgba(236,232,224,.09)}
+  .hero-sb .sb{position:relative;z-index:8;color:#FAF7F0}
+  .hbg{position:absolute;left:0;right:0;top:0;z-index:1;background:linear-gradient(155deg,var(--hb1),var(--hb2));overflow:hidden}
+  .hbg .blur{position:absolute;inset:-40px;filter:blur(32px)}
+  .hbg .veil{position:absolute;inset:0;background:rgba(15,17,16,.30)}
+  .chead{position:absolute;top:52px;left:16px;right:16px;height:52px;border-radius:26px;background:var(--chrome);box-shadow:inset 0 0 0 1px var(--chromeLine),var(--raised);display:flex;align-items:center;padding:0 9px;gap:10px;z-index:6}
+  .chead .ib{width:44px;height:44px;display:grid;place-items:center;color:var(--ink);border-radius:999px;cursor:pointer;flex:none}
+  .chead .t{flex:1;text-align:center;font-size:17px;line-height:24px;font-weight:700}
+  .gdisc{position:absolute;top:52px;width:36px;height:36px;border-radius:999px;display:grid;place-items:center;color:#ECE8E0;background:rgba(36,43,39,.55);box-shadow:inset 0 0 0 .75px rgba(255,255,255,.2),0 4px 14px rgba(0,0,0,.28);backdrop-filter:blur(24px) saturate(1.35);-webkit-backdrop-filter:blur(24px) saturate(1.35);z-index:6;cursor:pointer}
+  .hcover{position:absolute;z-index:4;border-radius:14px;box-shadow:var(--coverSh);transition:transform .16s ease,filter .16s ease;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;overflow:hidden}
+  .hcover .cvbox{width:100%;height:100%;aspect-ratio:auto;border-radius:14px}
+  .hcover .cvbox::after{border-radius:14px}
+  .hcover.pressed{transform:scale(.96);filter:brightness(.9)}
+  .finger{position:absolute;width:46px;height:46px;border-radius:999px;background:rgba(255,255,255,.42);box-shadow:0 0 0 6px rgba(255,255,255,.18);left:50%;top:56%;transform:translate(-50%,-50%);z-index:5;pointer-events:none}
+  .paper{position:absolute;left:0;right:0;bottom:0;z-index:2;background:var(--paper);border-radius:28px 28px 0 0;padding:65px 16px 0;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+  .hgrp{display:flex;flex-direction:column;gap:5px;text-align:center}
+  .htitle{font-size:20px;line-height:26px;font-weight:700}
+  .hmeta{font-size:13px;line-height:20px;color:var(--muted)}
+  .dcard{background:var(--card);border-radius:16px;box-shadow:inset 0 0 0 1px var(--line)}
+  .drow{min-height:44px;display:flex;align-items:center;gap:8px;padding:0 12px}
+  .drow .nm{flex:1;font-size:13px;line-height:18px;font-weight:500}
+  .pill{min-height:30px;padding:7px 12px 7px 10px;border-radius:15px;background:var(--soft);color:var(--green);font-size:12px;line-height:16px;font-weight:500;display:flex;align-items:center;gap:4px;box-sizing:border-box}
+  .dsplit{display:flex;align-items:center;border-top:1px solid var(--line)}
+  .dsplit>div{flex:1;min-height:44px;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:12px;line-height:16px}
+  .dsplit>i{width:1px;height:20px;background:var(--line)}
+  .syn{padding-top:2px}
+  .syn b{display:block;font-size:15px;line-height:20px;margin-bottom:6px}
+  .synb{display:flex;gap:10px}
+  .synb i{width:2.5px;border-radius:1.25px;margin:3px 0;background:var(--green);opacity:.36;flex:none}
+  .synb p{margin:0;font-size:13px;line-height:21px;opacity:.86;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .dirh{display:flex;align-items:center;gap:6px;padding:4px 14px 2px;min-height:44px}
+  .dirh b{font-size:14px;line-height:20px}
+  .dirh .c{font-size:12px;color:var(--muted);flex:1}
+  .cdock{position:absolute;left:16px;right:16px;bottom:34px;height:52px;border-radius:26px;background:var(--solid);box-shadow:inset 0 0 0 1px var(--line),var(--floating);padding:4px;display:flex;gap:4px;z-index:6;box-sizing:border-box}
+  .cdock .cpri{flex:1;height:44px;border-radius:22px;background:var(--green);color:var(--onGreen);display:grid;place-items:center;font-size:15px;font-weight:700}
+  .cdock .cshelf{width:44px;height:44px;border-radius:999px;display:grid;place-items:center;color:var(--green);flex:none}
+  .cdock .cshelf.on{background:var(--soft)}
+  .ndock{position:absolute;left:16px;right:16px;bottom:34px;height:44px;display:flex;gap:12px;z-index:6}
+  .glass{background:var(--glassFill);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.35),0 6px 18px rgba(0,0,0,.14);color:var(--green)}
+  .gpri{flex:1;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:700}
+  .gshelf{width:44px;height:44px;border-radius:999px;display:grid;place-items:center;flex:none}
+  .mscrim{position:absolute;inset:0;background:var(--dscrim);z-index:20}
+  .msheet{position:absolute;left:0;right:0;bottom:0;z-index:21;background:var(--elev);border-radius:24px 24px 0 0;padding:0 20px 34px}
+  .mgrip{width:40px;height:5px;border-radius:2.5px;background:var(--handle);margin:12px auto 8px}
+  .mhd{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .mhd .ttl{font-size:24px;line-height:32px;font-weight:700}
+  .mx{width:44px;height:44px;margin-right:-12px;display:grid;place-items:center;color:var(--ink);border-radius:999px;background:none;cursor:pointer}
+  .mrow{min-height:50px;display:flex;align-items:center;gap:12px;padding:4px 0;position:relative;cursor:pointer}
+  .mrow+.mrow::before{content:'';position:absolute;top:0;left:48px;right:0;height:.5px;background:var(--rowLine)}
+  .mic{width:36px;height:36px;border-radius:14px;background:var(--green);color:var(--onGreen);display:grid;place-items:center;flex:none}
+  .mlbl{flex:1;font-size:14px;font-weight:500;line-height:20px}
+  .msec{font-size:12px;line-height:16px;color:var(--muted);text-align:right;max-width:42%}
+  .mrow.off{cursor:default}.mrow.off .mic,.mrow.off .mlbl,.mrow.off .chev{opacity:.4}
+  .mrow.new{background:linear-gradient(90deg,var(--soft),transparent 85%);margin:0 -8px;padding:4px 8px;border-radius:12px}
+  .mrow.new::before{left:56px}
+  .newtag{position:absolute;left:-16px;top:50%;transform:translateY(-50%);width:4px;height:24px;border-radius:2px;background:var(--accent)}
+  .seg{display:inline-flex;border:1px solid var(--border);border-radius:999px;overflow:hidden}
+  .seg button{padding:4px 12px}
+  .scrim{position:absolute;inset:0;background:var(--dscrim);z-index:10}
+  .sheet{position:absolute;left:0;right:0;bottom:0;top:145px;z-index:11;background:var(--glass);border-radius:24px 24px 0 0;display:flex;flex-direction:column;overflow:hidden;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+  .grip{width:40px;height:5px;border-radius:2.5px;background:var(--handle);margin:12px auto 8px;flex:none}
+  .hd{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;flex:none}
+  .ttl{font-size:24px;font-weight:700;line-height:32px}
+  .x{width:44px;height:44px;margin-right:-12px;display:grid;place-items:center;color:var(--ink);border-radius:999px}
+  .sub{padding:0 20px;font-size:12px;color:var(--muted);line-height:17px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .disc{min-height:44px;display:flex;align-items:center;gap:9px;padding:0 20px;margin:4px 0 6px;flex:none}
+  .st{flex:1;min-width:0;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:20px}
+  .st b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+  .st .num{font-variant-numeric:tabular-nums}
+  .act{height:32px;padding:0 12px 0 10px;border-radius:999px;background:var(--soft);color:var(--green);font-size:12px;font-weight:500;display:flex;align-items:center;gap:5px;position:relative;flex:none;white-space:nowrap}
+  .act::after{content:'';position:absolute;left:0;right:0;top:-6px;bottom:-6px}
+  .act.big{height:36px;padding:0 16px;font-size:13px}
+  .body{flex:1;overflow:auto;min-height:0;position:relative}
+  .grid{display:grid;gap:14px 12px;padding:2px 20px 20px}
+  .cell{cursor:pointer;min-width:0;transition:opacity .15s}
+  .cell:active .cvbox{transform:scale(.97)}
+  .cvbox{aspect-ratio:5/7;border-radius:6px;position:relative;overflow:hidden;background:var(--skel);container-type:inline-size;transition:transform .14s}
+  .cvbox::after{content:'';position:absolute;inset:0;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line);pointer-events:none;z-index:2}
+  .cvbox.cur::after{box-shadow:inset 0 0 0 2px var(--green)}
+  .badge{position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:999px;background:var(--green);color:var(--onGreen);display:grid;place-items:center;z-index:3;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+  .lbl{margin-top:6px;font-size:12px;line-height:16.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+  .lbl.cur{color:var(--green);font-weight:500}
+  .lbl .o{color:var(--ink);font-weight:500}
+  .lbl.cur .o{color:var(--green)}
+  .lblskel{height:10px;margin:9px auto 0;width:58%;border-radius:4px;background:var(--skel)}
+  .cv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Songti SC","Noto Serif SC","STSong",serif}
+  .cvt{font-size:16cqw;font-weight:700;writing-mode:vertical-rl;letter-spacing:.12em;line-height:1}
+  .cva{position:absolute;bottom:8cqw;font-size:7.5cqw;opacity:.82;letter-spacing:.05em}
+  .cvs{position:absolute;top:7cqw;font-size:6.5cqw;opacity:.7;letter-spacing:.2em}
+  .cv.v0::before{content:'';position:absolute;inset:6cqw;border:1px solid currentColor;opacity:.35;border-radius:2px}
+  .cv.v1 .cvt{writing-mode:horizontal-tb;padding:4cqw 0;width:100%;text-align:center;background:rgba(0,0,0,.22)}
+  .cv.v2::before{content:'';position:absolute;top:16cqw;width:34cqw;height:34cqw;border-radius:999px;border:1.5px solid currentColor;opacity:.3}
+  .rd[data-theme="day"]{--gen1:#FAF8F2;--gen2:#F4EFE5;--genWm:rgba(31,61,49,.095)}
+  .rd[data-theme="night"]{--gen1:#232825;--gen2:#1F2421;--genWm:rgba(123,176,148,.10)}
+  .gen{position:absolute;inset:0;background:linear-gradient(180deg,var(--gen1),var(--gen2));color:var(--ink);overflow:hidden;font-family:"PingFang SC","Noto Sans SC",sans-serif}
+  .gen::before{content:'';position:absolute;left:0;right:0;top:0;height:3.2cqw;min-height:3px;background:var(--green)}
+  .gen .sp{position:absolute;left:0;top:0;bottom:0;width:7cqw;background:linear-gradient(90deg,rgba(0,0,0,.07),transparent)}
+  .gen .tag{position:absolute;top:10cqw;left:11cqw;font-size:7.5cqw;font-weight:700;letter-spacing:.08em;color:var(--green)}
+  .gen .t{position:absolute;top:22cqw;left:11cqw;right:10cqw;font-size:12.5cqw;line-height:1.25;font-weight:700}
+  .gen .wm{position:absolute;right:-3cqw;bottom:4cqw;font-family:"Songti SC","Noto Serif SC",serif;font-size:60cqw;line-height:1;font-weight:700;color:var(--genWm)}
+  .gen .au{position:absolute;left:11cqw;right:34cqw;bottom:9cqw;font-size:7cqw;color:var(--muted);border-top:1px solid var(--line2);padding-top:3cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .skel{position:absolute;inset:0;background:linear-gradient(100deg,var(--skel) 30%,var(--skel2) 50%,var(--skel) 70%);background-size:300% 100%;animation:sh 1.3s linear infinite}
+  @keyframes sh{from{background-position:100% 0}to{background-position:0 0}}
+  .stat{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--muted);font-size:12px;text-align:center;z-index:1;line-height:1.35}
+  .stat.fail{background:repeating-linear-gradient(135deg,var(--skel) 0 6px,transparent 6px 12px)}
+  .ov{position:absolute;inset:0;background:rgba(0,0,0,.38);display:grid;place-items:center;z-index:4}
+  .spin{width:12px;height:12px;border-radius:999px;border:2px solid var(--line2);border-top-color:var(--green);animation:rot .8s linear infinite;flex:none}
+  .spin.w{width:24px;height:24px;border-width:2.5px;border-color:rgba(255,255,255,.35);border-top-color:#fff}
+  @keyframes rot{to{transform:rotate(360deg)}}
+  .dim .cell:not(.on){opacity:.42;pointer-events:none}
+  .ft{min-height:51px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 12px;flex:none;margin-bottom:22px;gap:8px}
+  .lnk{height:44px;display:flex;align-items:center;gap:6px;padding:0 8px;color:var(--green);font-size:14px;font-weight:500;background:none;white-space:nowrap}
+  .lnk[disabled]{opacity:.4}
+  .hint{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:12px 28px 28px;gap:6px}
+  .ei{width:48px;height:48px;border-radius:999px;background:var(--soft);color:var(--green);display:grid;place-items:center;margin-bottom:6px}
+  .ei.warn{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+  .et{font-size:15px;font-weight:600}
+  .es{font-size:12px;color:var(--muted);line-height:18px}
+  .divider{height:1px;background:var(--line);margin:0 20px 8px}
+  .rd[data-theme="day"]{--tf:#1F3D31;--tfInk:#FAF7F0;--tfBorder:rgba(41,76,62,.16);--tfMark:#E7F1EA;--tfMarkInk:#294C3E;--onP:#FAF7F0}
+  .rd[data-theme="night"]{--tf:#7BB094;--tfInk:#111B16;--tfBorder:#567563;--tfMark:#111B16;--tfMarkInk:#7BB094;--onP:#111B16}
+  .toast{position:absolute;left:15px;right:15px;bottom:98px;z-index:30;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:20px;background:var(--tf);color:var(--tfInk);box-shadow:inset 0 0 0 1px var(--tfBorder),0 10px 28px rgba(0,0,0,.20);font-size:13px;line-height:20px;font-weight:500;max-width:560px}
+  .toast .mk{width:22px;height:22px;border-radius:11px;background:var(--tfMark);color:var(--tfMarkInk);display:grid;place-items:center;flex:none}
+  .toast.error{background:var(--danger);color:var(--onP);box-shadow:0 10px 28px rgba(0,0,0,.20)}
+  .toast.error .mk{background:var(--onP);color:var(--danger)}
+  .dlgs{position:absolute;inset:0;background:var(--scrim);z-index:12;display:grid;place-items:center}
+  .inpf{flex:1;min-width:0;background:transparent;border:0;outline:0;font:inherit;color:inherit;height:100%}
+  .ex{display:flex;gap:6px;margin-top:8px;font-size:12px;color:var(--muted);align-items:center;flex-wrap:wrap}
+  .ex button{padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--green);font-size:12px}
+  .dlg2{width:calc(100% - 32px);max-width:344px;box-sizing:border-box;background:var(--elev);border-radius:22px;padding:19px;box-shadow:0 4px 14px rgba(0,0,0,.2);display:flex;flex-direction:column;gap:12px}
+  .dlg2 .dh{display:flex;align-items:center;justify-content:space-between;font-size:18px;line-height:26px;font-weight:700;margin:-9px -9px 0 0}
+  .dlg2 .frow{display:flex;align-items:center;justify-content:space-between;font-size:13px;line-height:20px;font-weight:500;margin-bottom:-6px}
+  .paste{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:999px;background:var(--soft);color:var(--green);font-size:12px}
+  .ff{height:44px;border-radius:10px;background:var(--field);box-shadow:inset 0 0 0 1px var(--line2);display:flex;align-items:center;padding:0 12px;font-size:13px;overflow:hidden;white-space:nowrap}
+  .ferr{font-size:13px;line-height:21px;color:var(--danger);margin-top:-6px}
+  .dbtn{height:44px;border-radius:999px;background:var(--green);color:var(--onGreen);display:grid;place-items:center;font-size:15px;font-weight:700}
+  .dlg2 .ex{margin-top:-4px}
+  .prev{display:flex;gap:12px;align-items:center;margin-top:12px}
+  .dlg2 .prev{margin-top:0}
+  .prev .cvbox{width:56px;flex:none}
+  .home{position:absolute;bottom:8px;left:50%;width:134px;height:5px;border-radius:3px;background:var(--ink);opacity:.28;transform:translateX(-50%);z-index:40}
+  .fs13 .lbl{font-size:15.6px;line-height:21px}.fs13 .st,.fs13 .hint,.fs13 .sub{font-size:15.6px;line-height:24px}.fs13 .ttl{font-size:31px;line-height:42px}.fs13 .act{font-size:15.6px;height:42px}.fs13 .lnk{font-size:18px}
+  .figcap{max-width:390px}
+  .rd-host{background:var(--background)}
+</style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+<div id="root" class="rd" data-theme="day">
+  <div class="sticky top-0 z-50 bg-[var(--background)] border-b border-[var(--border)] px-4 py-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+    <div class="font-semibold text-sm">封面更换 · UI 设计稿 v6</div>
+    <div class="flex items-center gap-1">
+      <button data-theme-btn="day" class="px-3 py-1 rounded-full border border-[var(--border)]">日间</button>
+      <button data-theme-btn="night" class="px-3 py-1 rounded-full border border-[var(--border)]">夜间</button>
+    </div>
+    <div class="flex items-center gap-1"><span class="text-[var(--muted-foreground)] mr-1">外观</span>
+      <button data-mode-btn="classic" class="px-3 py-1 rounded-full border border-[var(--border)]">经典</button>
+      <button data-mode-btn="native" class="px-3 py-1 rounded-full border border-[var(--border)]">原生</button>
+    </div>
+    <label class="flex items-center gap-2 text-[var(--muted-foreground)]">缩放
+      <input id="zoom" type="range" min="0.4" max="1" step="0.02" value="0.62" class="accent-[var(--primary)]" />
+      <span id="zv" class="tabular-nums text-[var(--foreground)]">62%</span>
+    </label>
+    <div class="text-[var(--muted-foreground)]">画布 390×844 · 墨纸青松 2.0 tokens · 详情页按源码与 VM 截图对齐</div>
+  </div>
+
+  <div class="px-4 py-5 space-y-10 max-w-[1600px]">
+    <section class="space-y-3">
+      <h2 class="text-base font-semibold">0 · 设计取舍（相对上一版方案的调整）</h2>
+      <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-4 text-[13px] leading-relaxed">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"><div class="font-semibold mb-1">「恢复默认」并入网格首格</div>对齐 Legado：网格第 1 格固定为<b>原封面</b>（书源 cover_url，本地书为内嵌或生成封面）。点它就是恢复默认，还能先看到原图长什么样。原方案底栏的「恢复默认封面」按钮去掉了。</div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"><div class="font-semibold mb-1">点按即应用（方案 A）</div>Legado 也是点完直接关闭。误选只要再打开选回「原封面」就行，代价很低，不需要两步确认。抽屉内不做长按大图预览，长按手势只用于详情页打开抽屉。</div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"><div class="font-semibold mb-1">入口：「更多」菜单 + 长按封面</div>封面上不加任何角标。主入口是右上「更多」弹窗中的「更换封面」，紧跟在「更换书源」之后，右侧用灰字提示「也可长按封面」。长按封面作为快捷方式，直接打开封面更换抽屉。不在书架时，菜单项置灰并注明原因（同「编辑书籍分组」），长按只给轻提示。</div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"><div class="font-semibold mb-1">3 列，必要时降为 2 列</div>390 宽（内容宽 350）时单张约 108.7×152.1。按<code>clamp(⌊(内容宽 / fontScale + 12) / 104⌋, 2, 6)</code> 计算，320 宽或字号 1.3 时切到 2 列，平板 720 宽为 6 列。底栏只保留「输入图片链接」，作为一期可选项。</div>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-base font-semibold">A · 书籍详情页入口</h2>
+      <div id="entry" class="flex flex-wrap gap-8 items-start"></div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-base font-semibold">B · 封面更换抽屉：状态稿</h2>
+      <div id="states" class="flex flex-wrap gap-8 items-start"></div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-base font-semibold">C · 适配与尺寸规格</h2>
+      <div class="flex flex-wrap gap-8 items-start">
+        <div id="adapt"></div>
+      <div id="wide" class="flex flex-wrap gap-8 items-start"></div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 text-[13px] max-w-[560px]">
+          <table class="w-full text-left">
+            <thead class="text-[var(--muted-foreground)]"><tr><th class="py-1 pr-3 font-medium">元素</th><th class="py-1 font-medium">规格（vp / fp）</th></tr></thead>
+            <tbody class="[&_td]:py-1 [&_td]:pr-3 [&_tr]:border-t [&_tr]:border-[var(--border)] align-top">
+              <tr><td>抽屉</td><td>顶部预留 145，顶部圆角 24；改为复用 ReaderBottomSheet 底座，左右边距 20（与「更多」弹窗一致，原稿为 16）；遮罩 TOK_SS_DRAWER_SCRIM</td></tr>
+              <tr><td>抓手 / 标题行</td><td>40×5 圆角 2.5，上下边距 12/8（TOK_SS_DRAWER_HANDLE）；标题行高 44，标题 24/700（行高 32）；关闭按钮图标 18（TOK_INK），热区 44</td></tr>
+              <tr><td>书名副标题</td><td>12/400 TOK_MUTED，单行截断（「书名 · 作者」）</td></tr>
+              <tr><td>搜索状态栏</td><td>最小高 44，下间距 6；文字 12/400，数字 500 等宽；操作胶囊可见高 32、热区 44，背景 TOK_PRIMARY_SOFT</td></tr>
+              <tr><td>网格</td><td>左右边距 20，列间距 12，行间距 14；3 列时单张约 108.7×152.1；列数 = clamp(⌊(内容宽 / fontScale + 12) / 104⌋, 2, 6)：手机即 &lt;300 为 2 列，平板抽屉 720 宽为 6 列</td></tr>
+              <tr><td>封面卡</td><td>5:7，圆角 6，1px 描边 TOK_LINE；当前项 2px TOK_GREEN 描边 + 20px 勾选徽章（距右上 6）</td></tr>
+              <tr><td>来源名</td><td>封面下方 6，12/400 单行截断居中；当前项 TOK_GREEN 500；首格标「原封面」</td></tr>
+              <tr><td>底栏</td><td>最小高 51，上边 1px TOK_LINE；「输入图片链接」14/500 热区 44；右侧提示 12 灰字</td></tr>
+              <tr><td>「更多」菜单项</td><td>沿用 bookshelf-book-action 行：行高 50，36 图标底（圆角 14，TOK_GREEN），标签 14/500，分隔线内缩 48；右侧次要文字 12 TOK_MUTED</td></tr>
+              <tr><td>长按封面</td><td>热区就是封面实际绘制区域（窄屏 Hero 约 135×188，宽屏左栏为 0.65 倍）；按下即缩放到 0.96 并稍压暗；500ms 触发，同时给一次轻触感反馈；位移超过约 10vp 或页面开始滚动就取消</td></tr>
+              <tr><td>轻提示</td><td>沿用应用自有 ReaderTransientToast（非系统 promptAction）：左右 15 通栏；成功不提示（3B，封面变化即反馈）；失败（抽屉内置宿主）与未在书架信息提示（详情页宿主）统一距底 98（经典底栏顶 86 + 12，原生底栏与抽屉底栏都更低，同值不遮挡）；圆角 20，内边距 12/14；22 圆形标记 + 13/20 中黑文字；信息提示用 TOK_MESSAGE_FEEDBACK 底，失败用 TOK_DANGER 底；默认 2 秒</td></tr>
+              <tr><td>输入图片链接弹窗</td><td>复用 JSON 导入弹窗（ReaderDialogSurface json-import）：最大宽 344，内边距 19，圆角 22，标题 18/700 + 右上关闭 ×（无「取消」）；输入框复用 form-url（高 44，圆角 10）+ 系统粘贴按钮；仅允许 http(s)://，停输入 500ms 自动预览；校验失败红字位于输入框下方；整行主按钮「应用」仅在预览成功时启用</td></tr>
+              <tr><td>动效</td><td>抽屉进出沿用换源曲线；骨架闪光 1.3s；减少动效设置下关闭闪光、只保留淡入</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-base font-semibold">D · 可交互原型</h2>
+      <p class="text-[13px] text-[var(--muted-foreground)] max-w-[760px]"><b>按住封面约 0.5 秒</b>，或者点右上「···」→「更换封面」，都能打开抽屉。抽屉里候选会流式出现，第 5 个来源模拟裂图，点它可以重试。可以停止、重新搜索、点卡片应用，或点「原封面」恢复。切到「未在书架」可以看置灰和轻提示。搜索时序是模拟数据，实际节奏由 Core 的 Event::Update 驱动。</p>
+      <div class="text-xs flex items-center gap-2"><span class="text-[var(--muted-foreground)]">模拟书籍状态</span><span class="seg"><button id="shelfIn">在书架</button><button id="shelfOut">未在书架</button></span></div>
+      <div id="proto"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+const PAL=[['#2B2A3A','#0E0D14','#E9D9B0'],['#7A1E1E','#2A0A0A','#F3D7A1'],['#E9E2D0','#C9B994','#3A2A16'],['#1E3B4F','#0B1A24','#D8E6EE'],['#4A3B2A','#1F160D','#E8C98A'],['#5B6E5A','#253024','#F1EBDC'],['#D7C3A0','#8C6B3E','#2A1D0E'],['#3B1F4A','#140A1C','#E3C7F0'],['#4B5563','#20262C','#F5F5F4'],['#9A3D2B','#E2B07A','#1B0F08'],['#0F2E2A','#3E7A6B','#EAF4EF'],['#33302B','#151412','#D9C7A0']];
+const ORIG=['#3A3630','#171512','#D9C7A0'];
+const SRC=['青松小说','笔趣阁镜像','69书吧','顶点小说','书海阁','八一中文网','爱下电子书','番茄解析','笔下文学','新笔趣阁','UU看书','大熊猫文学'];
+const P_={close:'<path d="M6 6l12 12M18 6L6 18"/>',swap:'<path d="M5 9h12.5l-3.5-3.5M19 15H6.5l3.5 3.5"/>',check:'<path d="M5.5 12.5l4 4L18.5 7.5"/>',refresh:'<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',warn:'<path d="M12 4.5l8.5 15h-17z"/><path d="M12 10.5v4M12 17.2v.1"/>',broken:'<rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4 15l4-4 3 3M20 14l-3-3-2 2"/><path d="M13 4l-1.5 5 2.5 3-1.5 8"/>',lock:'<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8.5a3 3 0 0 1 6 0V11"/>',back:'<path d="M15 5l-7 7 7 7"/>',more:'<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>',wifi:'<path d="M4 9.5a12 12 0 0 1 16 0M7 13a7.5 7.5 0 0 1 10 0M10 16.5a3 3 0 0 1 4 0"/><path d="M4 4l16 16"/>',src:'<path d="M5 5h14v14H5z"/><path d="M9 9h6M9 12h6M9 15h3"/>',img:'<rect x="4" y="5" width="16" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M5 17l5-5 3 3 2-2 4 4"/>',edit:'<path d="M5 19h4L19 9l-4-4L5 15z"/>',err:'<circle cx="12" cy="12" r="8.5"/><path d="M12 8v5M12 16v.1"/>',tinfo:'<path d="M12 11v6M12 7.5v.1"/>',paste:'<rect x="6" y="4" width="12" height="16" rx="2"/><path d="M9 4h6v3H9z"/>',terr:'<path d="M12 6.5v7M12 17.3v.1"/>',chev:'<path d="M9 6l6 6-6 6"/>',dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',folder:'<path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>',share:'<path d="M12 4v11M8 8l4-4 4 4"/><path d="M6 12v6a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-6"/>',copy:'<rect x="8" y="8" width="11" height="11" rx="2"/><path d="M5 15V6a1 1 0 0 1 1-1h9"/>',book:'<path d="M12 6.5C10 5 7 4.6 4 5v13c3-.4 6 .1 8 1.5 2-1.4 5-1.9 8-1.5V5c-3-.4-6 0-8 1.5zM12 6.5v13"/>',shelfOn:'<path d="M5 4h4v16H5zM10 4h4v16h-4z"/><path d="M15.5 16.5l2 2 4-4"/>',shelfAdd:'<path d="M5 4h4v16H5zM10 4h4v16h-4z"/><path d="M18.5 13v6M15.5 16h6"/>'};
+const genCover=(tag='TXT')=>`<div class="gen"><span class="sp"></span><span class="tag">${tag}</span><span class="t">诡秘之主</span><span class="wm">诡</span><span class="au">爱潜水的乌贼</span></div>`;
+const ic=(n,s=18,w=1.8)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${P_[n]}</svg>`;
+const stopIc='<svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" rx="1.6" fill="currentColor"/></svg>';
+
+function cover(p,v){return `<div class="cv v${v??0}" style="background:linear-gradient(160deg,${p[0]},${p[1]});color:${p[2]}">${v===2?'<div class="cvs">长篇连载</div>':''}<div class="cvt">诡秘之主</div><div class="cva">爱潜水的乌贼</div></div>`}
+function cellHtml(c,i,o){
+  let inner='',lbl='',cls='';
+  const cur=c.current?' cur':'';
+  if(c.k==='orig'||c.k==='gen'){inner=c.k==='gen'?genCover():cover(ORIG,0);lbl=`<div class="lbl${c.current?' cur':''}"><span class="o">原封面</span></div>`}
+  else if(c.k==='ok'){inner=cover(c.p,c.v);lbl=`<div class="lbl${c.current?' cur':''}">${c.src}</div>`}
+  else if(c.k==='loading'){inner=`<div class="skel"></div>${c.decode?`<div class="stat">${ic('lock',16)}<span>解密中</span></div>`:''}`;lbl=`<div class="lbl">${c.src}</div>`}
+  else if(c.k==='fail'){inner=`<div class="stat fail">${ic('broken',22,1.6)}<span>加载失败<br>点按重试</span></div>`;lbl=`<div class="lbl">${c.src}</div>`}
+  else {inner='<div class="skel"></div>';lbl='<div class="lblskel"></div>'}
+  if(o.applying===i&&o.applyVisible!==false){cls=' on';inner+='<div class="ov"><div class="spin w"></div></div>'}
+  const badge=c.current?`<div class="badge">${ic('check',13,2.6)}</div>`:'';
+  return `<div class="cell${cls}" data-act="cell" data-i="${i}"><div class="cvbox${cur}">${inner}${badge}</div>${lbl}</div>`;
+}
+const S={
+  searching:(n,d,t)=>`<span class="spin"></span><span>正在搜索 · 已找到 <b>${n}</b> 张</span><span class="num">${d}/${t} 源</span>`,
+  done:n=>`<span>共找到 <b>${n}</b> 张封面</span>`
+};
+const A={stop:`<button class="act" data-act="stop">${stopIc}停止</button>`,again:`<button class="act" data-act="again">${ic('refresh',14,2)}重新搜索</button>`,retry:`<button class="act" data-act="again">${ic('refresh',14,2)}重试</button>`};
+function sheet(c){
+  const cols=c.cols||3;
+  const grid=`<div class="grid${c.applying!=null&&c.applying>=0&&c.applyVisible!==false?' dim':''}" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${c.cells.map((x,i)=>cellHtml(x,i,c)).join('')}</div>`;
+  return `<div class="scrim" data-act="close"></div>
+  <div class="sheet">
+    <div class="grip"></div>
+    <div class="hd"><div class="ttl">封面更换</div><button class="x" data-act="close" aria-label="关闭">${ic('close',18)}</button></div>
+    <div class="sub">诡秘之主 · 爱潜水的乌贼</div>
+    <div class="disc"><div class="st">${c.status}</div>${c.action?A[c.action]:''}</div>
+    <div class="body">${grid}${c.empty||''}</div>
+    <div class="ft"><button class="lnk" data-act="link" ${c.applying>=0?'disabled':''}>${ic('link',18)}输入图片链接</button><span class="hint">${c.hint??'点按封面即可应用'}</span></div>
+  </div>${c.dialog||''}${c.toast?toastHtml(c.toast,c.toastTone,TOAST_Y):''}`;
+}
+const esc=s=>String(s??'').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+function linkDialog(d,interactive){
+  const st=d.st;
+  const pvText={idle:'输入后自动预览',loading:'<span style="display:inline-flex;align-items:center;gap:6px"><span class="spin"></span>正在加载预览…</span>',ok:'<span style="color:var(--green);font-weight:500">预览成功</span><br>600 × 840 · 应用后替换当前封面',fail:'无法预览',invalid:'无法预览'}[st];
+  const err={invalid:'仅支持 http(s) 图片链接',fail:'图片无法加载，请检查链接是否可以直接访问'}[st];
+  const pv=st==='ok'?cover(d.pal||PAL[9],1):st==='loading'?'<div class="skel"></div>':`<div class="stat${st==='fail'?' fail':''}">${ic(st==='fail'?'broken':'img',20,1.6)}</div>`;
+  const field=interactive?`<input id="urlIn" class="inpf" value="${esc(d.url)}" placeholder="https://example.com/cover.jpg" autocomplete="off" spellcheck="false" inputmode="url">`:(d.url?`<span style="overflow:hidden;text-overflow:ellipsis">${esc(d.url)}</span>`:'<span style="color:var(--muted)">https://example.com/cover.jpg</span>');
+  const can=st==='ok'&&!d.applying;
+  const ex=interactive?`<div class="ex"><span>原型示例</span><button data-act="ex" data-u="https://img.example.com/cover/12345.jpg">有效链接</button><button data-act="ex" data-u="https://img.example.com/404.jpg">无法加载</button><button data-act="ex" data-u="ftp://example.com/a.jpg">非 http</button></div>`:'';
+  return `<div class="dlgs" data-act="dcancel"><div class="dlg2" data-act="noop">
+    <div class="dh"><span>输入图片链接</span><button class="mx" data-act="dcancel" aria-label="关闭">${ic('close',18)}</button></div>
+    <div class="frow"><span>图片链接</span><button class="paste" data-act="paste">${ic('paste',14,2)}粘贴</button></div>
+    <div class="ff">${field}</div>
+    ${err?`<div class="ferr">${err}</div>`:''}${ex}
+    <div class="prev"><div class="cvbox">${pv}</div><div style="color:var(--muted);font-size:12px;line-height:18px">${pvText}</div></div>
+    <div class="dbtn" data-act="${can?'dapply':'noop'}" style="opacity:${can||d.applying?1:.4};cursor:${can?'pointer':'default'}">${d.applying?'<span class="spin w" style="width:18px;height:18px"></span>':'应用'}</div>
+  </div></div>`;
+}
+/* 详情页几何：DetailCoverHeroPolicy 在 390×844、safeTop 44 时的输出（封面 135×188，cap 53）。
+   经典：胶囊顶栏底 safeTop+60，封面 top 118，sheetTop 253；原生：封面 top 60，sheetTop 195。 */
+let MODE='classic';
+const GEO={classic:{top:118,sheet:253},native:{top:60,sheet:195},w:135,h:188};
+function moreGlyph(native){return native
+  ?'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><circle cx="8" cy="8" r="2.1"/><circle cx="16" cy="8" r="2.1"/><circle cx="8" cy="16" r="2.1"/><circle cx="16" cy="16" r="2.1"/></svg>'
+  :'<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><circle cx="5.8" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="18.2" cy="12" r="2.2"/></svg>'}
+function moreSheet(inShelf){
+  const row=(icn,l,o={})=>`<div class="mrow${o.off?' off':''}${o.nw?' new':''}" ${o.act?`data-act="${o.act}"`:''}>${o.nw?'<span class="newtag"></span>':''}<div class="mic">${ic(icn,22,1.9)}</div><div class="mlbl">${l}</div>${o.sec?`<div class="msec">${o.sec}</div>`:''}${o.chev?`<span class="chev" style="color:var(--muted)">${ic('chev',14,2)}</span>`:''}</div>`;
+  return `<div class="mscrim" data-act="mclose"></div><div class="msheet"><div class="mgrip"></div><div class="mhd"><span class="ttl">更多</span><button class="mx" data-act="mclose" aria-label="关闭面板">${ic('close',18)}</button></div>
+  ${row('src','更换书源',{chev:true})}
+  ${row('img','更换封面',{nw:true,chev:true,act:inShelf?'mcover':'',off:!inShelf,sec:inShelf?'也可长按封面':'加入书架后可更换封面'})}
+  ${row('dl','缓存与下载',{chev:true})}
+  ${row('folder','编辑书籍分组',{chev:true,off:!inShelf,sec:inShelf?'':'加入书架后可分组'})}
+  ${row('share','分享书籍信息')}
+  ${row('copy','复制书籍信息')}</div>`;
+}
+function detail(o={}){
+  const m=o.mode||MODE, nat=m==='native', g=GEO[m], pal=o.pal||ORIG, inShelf=o.inShelf!==false, v=o.v??0;
+  const header=nat
+    ?`<div class="gdisc" style="left:16px">${ic('back',18,2.2)}</div><div class="gdisc" data-act="more" style="right:16px">${moreGlyph(true)}</div>`
+    :`<div class="chead"><div class="ib">${ic('back',24,2)}</div><div class="t">书籍详情</div><div class="ib" data-act="more">${moreGlyph(false)}</div></div>`;
+  const label=inShelf?'继续阅读':'开始阅读', shelfIc=ic(inShelf?'shelfOn':'shelfAdd',18,2.2);
+  const dock=nat
+    ?`<div class="ndock"><div class="glass gpri">${ic('book',18,2.2)}${label}</div><div class="glass gshelf">${shelfIc}</div></div>`
+    :`<div class="cdock"><div class="cpri">${label}</div><div class="cshelf${inShelf?' on':''}">${shelfIc}</div></div>`;
+  return `<div class="hbg" style="height:${g.sheet+28}px">${nat&&!o.gen?`<div class="blur">${cover(pal,v)}</div><div class="veil"></div>`:''}</div>
+  ${header}
+  <div class="hcover${o.press?' pressed':''}" data-lp="1" style="top:${g.top}px;left:calc(50% - ${GEO.w/2}px);width:${GEO.w}px;height:${GEO.h}px"><div class="cvbox">${o.gen?genCover():cover(pal,v)}</div>${o.finger?'<div class="finger"></div>':''}</div>
+  <div class="paper" style="top:${g.sheet}px">
+    <div class="hgrp"><div class="htitle">诡秘之主</div><div class="hmeta">爱潜水的乌贼 · 小说 · ${o.gen?'本地藏书':'在线书籍'}</div></div>
+    <div class="dcard"><div class="drow"><span style="color:var(--green)">${ic('book',15,2)}</span><span class="nm">${o.gen?'本地文件':'松鹤阅读'}</span>${o.gen?'':`<span class="pill">${ic('swap',13,2)}换源</span>`}</div>
+      <div class="dsplit"><div><span style="color:var(--green)">${ic('folder',14)}</span><span style="flex:1">${inShelf?'默认书架':'分组'}</span><span style="color:var(--muted)">${ic('chev',12,2)}</span></div><i></i><div><span style="color:var(--green)">${ic('dl',14)}</span><span style="flex:1">${o.gen?'本地完整':'已缓存 4 章'}</span><span style="color:var(--muted)">${ic('chev',12,2)}</span></div></div></div>
+    <div class="syn"><b>简介</b><div class="synb"><i></i><p>诡秘之主动画特别篇已在腾讯视频上播出，欢迎大家前去观看！蒸汽与机械的浪潮中，谁能触及非凡？历史和黑暗的迷雾里，又是谁在耳语？我从诡秘中醒来，睁眼看见这个世界：枪械，大炮，巨舰，飞空艇，差分机；魔药，占卜，诅咒……</p></div></div>
+    <div class="dcard"><div class="dirh"><b>目录</b><span class="c">1418 章</span><span class="pill">完整目录${ic('chev',12,2)}</span></div>
+      <div style="margin:0 12px 14px;padding:11px 12px;border-radius:12px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--pborder);display:flex;flex-direction:column;gap:7px">
+        <div style="display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px"><span style="color:var(--green)">${ic('book',13,2)}</span><span style="color:var(--green);font-weight:500;flex:1">正在阅读</span><span style="color:var(--muted);font-size:11px">第 1 / 1418 章 · 0%</span></div>
+        <div style="display:flex;align-items:center;font-size:14px;line-height:20px;font-weight:700"><span style="flex:1">第一章 绯红</span><span style="color:var(--green)">${ic('chev',12,2)}</span></div>
+        <div style="height:4px;border-radius:2px;background:var(--field)"><div style="width:2%;height:100%;border-radius:2px;background:var(--green)"></div></div>
+      </div></div>
+  </div>
+  ${dock}
+  ${o.more?moreSheet(inShelf):''}
+  ${o.toast?toastHtml(o.toast,o.toastTone,TOAST_Y):''}`;
+}
+/* 封面更换相关提示统一距底 98：经典底栏顶 86 + 12；原生底栏更低，抽屉底栏区 73，同值下都不遮挡 */
+const TOAST_Y=98;
+function toastHtml(msg,tone='info',bottom=TOAST_Y){const g=tone==='success'?'check':tone==='error'?'terr':'tinfo';return `<div class="toast${tone==='error'?' error':''}" style="bottom:${bottom}px"><span class="mk">${ic(g,14,2.6)}</span><span>${msg}</span></div>`}
+function detailWide(o={}){
+  const pal=o.pal||ORIG;
+  return `<div style="position:absolute;inset:0;background:var(--paper)"></div>
+  <div class="chead" style="top:20px;left:16px;right:16px;max-width:none"><div class="ib">${ic('back',24,2)}</div><div class="t">书籍详情</div><div class="ib">${moreGlyph(MODE==='native')}</div></div>
+  <div style="position:absolute;top:84px;left:50%;transform:translateX(-50%);width:880px;max-width:calc(100% - 32px);display:flex;gap:20px;z-index:2">
+    <div style="width:228px;flex:none;box-sizing:border-box;padding:16px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;align-items:center;gap:12px">
+      <div class="hcover${o.press?' pressed':''}" data-lp="1" style="position:relative;width:88px;height:122px"><div class="cvbox">${cover(pal,0)}</div>${o.finger?'<div class="finger" style="width:36px;height:36px"></div>':''}</div>
+      <div class="hgrp"><div class="htitle">诡秘之主</div><div class="hmeta">爱潜水的乌贼 · 小说 · 在线书籍</div></div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:12px">
+      <div class="dcard"><div class="drow"><span style="color:var(--green)">${ic('book',15,2)}</span><span class="nm">松鹤阅读</span><span class="pill">${ic('swap',13,2)}换源</span></div></div>
+      <div class="syn"><b>简介</b><div class="synb"><i></i><p>蒸汽与机械的浪潮中，谁能触及非凡？历史和黑暗的迷雾里，又是谁在耳语？我从诡秘中醒来，睁眼看见这个世界……</p></div></div>
+      <div class="dcard"><div class="dirh"><b>目录</b><span class="c">1418 章</span><span class="pill">完整目录${ic('chev',12,2)}</span></div></div>
+    </div>
+  </div>
+  <div class="cdock" style="left:50%;right:auto;width:440px;transform:translateX(-50%);bottom:20px"><div class="cpri">继续阅读</div><div class="cshelf on">${ic('shelfOn',18,2.2)}</div></div>`;
+}
+const sbar='<div class="sb"><span>15:42</span><span style="letter-spacing:2px">▮▮▮ ◔</span></div>';
+const phone=(inner,o={})=>`<div class="phone hero-sb ${o.cls||''}" style="${o.w?`width:${o.w}px`:''}">${sbar}${inner}<div class="home"></div></div>`;
+const fig=(no,t,notes,html)=>`<figure class="flex flex-col gap-3"><div class="zoomed">${html}</div><figcaption class="figcap text-[13px] leading-relaxed" style="max-width:calc(390px*var(--z,.62) + 40px)"><div class="font-semibold">${no} · ${t}</div><ul class="list-disc pl-4 text-[var(--muted-foreground)]">${notes.map(n=>`<li>${n}</li>`).join('')}</ul></figcaption></figure>`;
+
+const C=(i,x={})=>({k:'ok',src:SRC[i],p:PAL[i],v:i%3,...x});
+const SK={k:'skel'};
+const doneCells=[{k:'orig'},C(0,{current:true}),C(1),C(2),C(3),{k:'fail',src:SRC[4]},C(5),C(6),C(7),C(8),C(9),C(10)];
+
+function renderEntry(){document.getElementById('entry').innerHTML=[
+  fig('E1a','经典模式：详情页保持现状',['悬浮胶囊顶栏「书籍详情」+ 横向三点「更多」','封面顶距 118、纸面起点 253；底栏为一整条胶囊（主按钮 + 书架圆钮）','对照 VM 截图 vm-verify-v3/classic-top（2026-12-12）绘制'],phone(detail({mode:'classic'}))),
+  fig('E1b','原生模式：详情页保持现状',['无标题，返回与「更多」为 36 玻璃圆钮，「更多」是 2×2 四点','封面顶距 60、纸面起点 195；质量模式下背景为封面高斯模糊','底栏为分离的玻璃主按钮 + 书架圆钮；对照 vm-verify-v3/01-native-top'],phone(detail({mode:'native'}))),
+  fig('E1c','本地书（无原封面）',['详情页封面即应用生成的封面；原生模式下无图可模糊，背景回到绿色渐变','长按与「更多」入口不变'],phone(detail({gen:true}))),
+  fig('E2','长按封面',['按下立即缩放到 0.96 并压暗，复用现有按压反馈','按住 500ms 触发：给一次轻触感反馈，直接弹出封面更换抽屉（即 B 组第 1 张），不再经过中间菜单','手指位移超过约 10vp 或页面开始滚动就取消，不影响在封面上下滑','短按封面仍不响应（留给将来可能的“查看大图”）'],phone(detail({press:true,finger:true}))),
+  fig('E3','「更多」弹窗新增「更换封面」',['位置在「更换书源」之后，二者都属于书籍来源与外观','右侧灰字「也可长按封面」是长按手势唯一的可发现性提示','点击后先收起「更多」再弹抽屉，沿用现有菜单动作的时序','左侧橙色竖条和浅绿底只用来标注“本次新增”，实际不绘制'],phone(detail({more:true}))),
+  fig('E4','未在书架：菜单项置灰',['与「编辑书籍分组」的处理方式一致：置灰，右侧写明「加入书架后可更换封面」','原因：没有书架记录，自定义封面无处保存'],phone(detail({inShelf:false,more:true}))),
+  fig('E5','未在书架：长按封面',['仍然给触感反馈和轻提示，不做静默无响应，免得用户以为手势失灵','读屏用户不依赖长按，统一走「更多」菜单入口'],phone(detail({inShelf:false,toast:'加入书架后可更换封面'}))),
+].join('');}
+
+const st=[
+  ['1','刚打开，结果为 0',['首格「原封面」立即可用，默认是当前项','其余位置放 8 张 5:7 骨架卡，不留白屏','右上操作为「停止」'],{status:S.searching(0,3,42),action:'stop',cells:[{k:'orig',current:true},SK,SK,SK,SK,SK,SK,SK,SK]}],
+  ['2','流式出图',['任何一张加载成功的封面立即可点，点了直接应用，不等搜索结束；应用后停止剩余搜索并关闭抽屉','只有加载中、解密中、加载失败的卡不能选（失败卡点按为重试）','加密封面（coverDecodeJs）显示「解密中」骨架','列表末尾保留 2 张骨架，表示还在搜索'],{status:S.searching(7,18,42),action:'stop',cells:[{k:'orig',current:true},C(0),C(1),{k:'loading',src:SRC[2],decode:true},C(3),C(4),{k:'loading',src:SRC[5]},C(6),SK,SK]}],
+  ['3','搜索完成 + 当前自定义封面',['当前项：2px 主题色描边、勾选徽章，来源名变为主题色','裂图卡：斜纹底 + 「点按重试」，不能被选为封面','此时首格「原封面」就是恢复默认的入口','个别书源超时或报错时静默跳过，界面不展示跳过数量和原因'],{status:S.done(10),action:'again',cells:doneCells}],
+  ['4','空结果',['仍保留「原封面」格，抽屉不会完全空掉','居中空态说明搜索范围，给出「重新搜索」','底栏「输入图片链接」仍可用'],{status:'<span>已搜索 42 个书源 · 未找到其他封面</span>',action:'again',cells:[{k:'orig',current:true}],empty:`<div class="divider"></div><div class="empty"><div class="ei">${ic('img',24)}</div><div class="et">其他书源没有找到这本书的封面</div><div class="es">按书名与作者精确匹配。可以重新搜索，或者直接输入图片链接</div><button class="act big" style="margin-top:10px">${ic('refresh',14,2)}重新搜索</button></div>`}],
+  ['5a','全部失败：网络不可用',['只有所有书源都失败、一张也没找到时才提示错误，和「无结果」区分开，给出「重试」','错误码来自 Core 的统一错误分类，端侧不自己猜'],{status:'<span style="color:var(--danger)">搜索失败</span>',action:'retry',cells:[{k:'orig',current:true}],empty:`<div class="divider"></div><div class="empty"><div class="ei warn">${ic('wifi',24)}</div><div class="et">网络不可用，无法搜索封面</div><div class="es">检查网络连接后重试</div><button class="act big" style="margin-top:10px">${ic('refresh',14,2)}重试</button></div>`}],
+  ['5b','没有启用的书源',['右上不显示操作按钮','引导到书源管理（复用既有路由）'],{status:'<span>没有可用于搜索的书源</span>',action:null,cells:[{k:'orig',current:true}],empty:`<div class="divider"></div><div class="empty"><div class="ei warn">${ic('src',24)}</div><div class="et">还没有启用的书源</div><div class="es">至少启用一个书源后才能搜索封面</div><button class="act big" style="margin-top:10px">去书源管理 ›</button></div>`}],
+  ['6a','正在应用',['被点的卡片显示白色转圈，其余卡片变淡且不可点','底栏提示改为「正在应用封面…」，链接入口禁用','保存是本地写入，通常瞬间完成：超过 300ms 才出现转圈，避免一闪而过','成功后直接关闭抽屉，详情页封面即时替换，不弹提示（封面变化本身就是反馈）'],{status:S.done(10),action:'again',cells:doneCells,applying:3,hint:'正在应用封面…'}],
+  ['6b','应用失败',['抽屉不关闭，候选列表和当前项保持不变','失败用错误样式轻提示（红底 + 感叹号）「封面保存失败，请重试」','轻提示由抽屉自带的提示宿主显示（ReaderBottomSheet 内置），原生系统弹层下也不会被遮住；距底 98，与未在书架信息提示同一高度'],{status:S.done(10),action:'again',cells:doneCells,toast:'封面保存失败，请重试',toastTone:'error'}],
+  ['7a','输入图片链接：预览成功（一期可选）',['弹窗沿用现有 JSON 导入弹窗（ReaderDialogSurface json-import）：宽 ≤344、内边距 19、圆角 22、标题 18 粗体 + 右上关闭，无「取消」；输入框为 form-url 规格 + 系统粘贴按钮','只接受 http(s) 链接；停止输入约 0.5 秒后自动加载预览，预览成功才能点整行主按钮「应用」','手填链接不带书源请求头（customCoverSourceId 为空）','应用成功后关闭弹窗和抽屉，不弹提示'],{status:S.done(10),action:'again',cells:doneCells,dialog:linkDialog({url:'https://img.example.com/cover/12345.jpg',st:'ok',pal:PAL[9]},false)}],
+  ['7b','输入图片链接：加载中 / 格式错误 / 无法加载',['加载中：预览位显示骨架，「应用」置灰','格式错误：输入框下方红字「仅支持 http(s) 图片链接」（与 JSON 导入一致，输入框不变红）','无法加载：下方红字 + 预览位裂图（本张展示此态）'],{status:S.done(10),action:'again',cells:doneCells,dialog:linkDialog({url:'https://img.example.com/404.jpg',st:'fail'},false)}],
+  ['9','本地书 / 无原封面：首格显示生成封面',['位置不变：仍是网格第 1 格、标签「原封面」，内容与详情页和书架上看到的生成封面完全一致（NoCoverCover）','和骨架区分：骨架是无文字的灰色闪光块，生成封面是静态纸色底 + 顶部绿条 + 格式标记 + 书名 + 首字水印','和失败卡区分：失败卡是斜纹 + 裂图图标 +「点按重试」','和其他候选区分：固定首位 + 固定标签「原封面」；候选卡标签永远是书源名','有原图地址但加载失败时，首格同样显示生成封面（与详情页回退一致）'],{status:S.searching(3,12,42),action:'stop',cells:[{k:'gen',current:true},C(0),{k:'loading',src:SRC[2],decode:true},{k:'fail',src:SRC[4]},C(3),SK],behind:{gen:true}}],
+];
+function renderStates(){const behind=detail({});document.getElementById('states').innerHTML=st.map(([n,t,notes,cfg])=>fig(n,t,notes,phone((cfg.behind?detail(cfg.behind):behind)+sheet(cfg)))).join('');
+
+  document.getElementById('adapt').innerHTML=fig('8','窄屏 320 / 字号 1.3 → 2 列',['判定：抽屉内容宽 / fontScale &lt; 300 时用 2 列','来源名始终单行截断，不撑高卡片','空间不够时底栏右侧提示先隐藏'],phone(detail({})+sheet({status:S.done(10),action:'again',cols:2,hint:'',cells:doneCells.slice(0,6)}),{w:320,cls:'fs13'}));}
+function renderWide(){
+  const W=1024,H=640, cells=doneCells.concat([C(11),C(2)]);
+  const sheetHtml=sheet({status:S.done(12),action:'again',cells,cols:6}).replace('<div class="sheet">','<div class="sheet" style="top:64px;left:calc(50% - 360px);right:auto;width:720px">');
+  document.getElementById('wide').innerHTML=
+    fig('10a','宽屏（≥600）：长按左栏小封面',['宽屏详情页无沉浸背景：左栏 228 卡片内封面 88×122（0.65 倍），长按热区就是这张小封面','长按、按压反馈、「更多」入口与手机一致'],`<div class="phone hero-sb" style="width:${W}px;height:${H}px;border-radius:24px">${detailWide({press:true,finger:true})}</div>`)+
+    fig('10b','宽屏：封面更换抽屉',['抽屉宽 720（ReaderBottomSheet 平板上限）水平居中，网格按统一公式为 6 列','640px 矮画布示意下顶部预留改为 64px（手机 844px 画布为 145px），其余结构、状态与手机一致'],`<div class="phone hero-sb" style="width:${W}px;height:${H}px;border-radius:24px">${detailWide()+sheetHtml}</div>`);
+}
+function renderStatic(){renderEntry();renderStates();renderWide();}
+renderStatic();
+
+/* ---------- interactive prototype ---------- */
+const P={phase:'detail',cur:null,cells:[],done:0,searching:false,stopped:false,timer:null,applying:-1,toast:'',tt:null,inShelf:true,press:false,lp:null,lpAt:null,swallow:false};
+function stopSearch(){clearInterval(P.timer);P.timer=null;if(P.searching){P.searching=false;P.stopped=true}}
+function startSearch(){clearInterval(P.timer);P.cells=[];P.done=0;P.searching=true;P.stopped=false;let idx=0;
+  P.timer=setInterval(()=>{P.done=Math.min(42,P.done+2+Math.floor(Math.random()*3));
+    if(idx<11&&Math.random()<.8){const i=idx++;const c={k:'loading',src:SRC[i],p:PAL[i],v:i%3,decode:i%4===2,id:i};P.cells.push(c);
+      setTimeout(()=>{if(c.k==='loading'){c.k=(i===4&&!c.retried)?'fail':'ok';render()}},500+Math.random()*800)}
+    if(P.done>=42){P.searching=false;clearInterval(P.timer);P.timer=null}render()},360)}
+function toast(t,tone='info'){P.toast=t;P.toastTone=tone;clearTimeout(P.tt);P.tt=setTimeout(()=>{P.toast='';render()},2000)}
+function protoCells(){const a=[{k:'orig',current:P.cur===null}].concat(P.cells.map(c=>({...c,current:c.k==='ok'&&P.cur===c.id})));if(P.searching)a.push(SK,SK);return a}
+function render(){
+  const pal=P.cur===null?ORIG:P.cur==='url'?P.urlPal:PAL[P.cur];
+  let inner=detail({pal,v:P.cur===null?0:P.cur%3,inShelf:P.inShelf,press:P.press,more:P.phase==='more'});
+  if(P.phase==='sheet'){const n=P.cells.filter(c=>c.k==='ok').length;
+    const status=P.searching?S.searching(n,P.done,42):P.stopped?`<span>已停止 · 找到 <b>${n}</b> 张</span>`:S.done(n);
+    inner+=sheet({status,action:P.searching?'stop':'again',cells:protoCells(),applying:P.applying,applyVisible:P.applyVisible,hint:P.applying>=0&&P.applyVisible?'正在应用封面…':undefined,dialog:P.dlg?linkDialog(P.dlg,true):''})}
+  if(P.toast)inner+=toastHtml(P.toast,P.toastTone,TOAST_Y);
+  const body=document.querySelector('#proto .body');const sc=body?body.scrollTop:0;
+  const ae=document.activeElement;const caret=ae&&ae.id==='urlIn'?ae.selectionStart:null;
+  document.getElementById('proto').innerHTML=`<div class="zoomed">${phone(inner)}</div>`;
+  const ui=document.getElementById('urlIn');if(ui&&(caret!==null||P.focusInput)){P.focusInput=false;ui.focus();const pos=caret??ui.value.length;try{ui.setSelectionRange(pos,pos)}catch(_){}}
+  const nb=document.querySelector('#proto .body');if(nb)nb.scrollTop=sc;
+}
+const protoEl=document.getElementById('proto');
+protoEl.addEventListener('contextmenu',e=>e.preventDefault());
+protoEl.addEventListener('pointerdown',e=>{
+  P.swallow=false;
+  if(P.phase!=='detail'||!e.target.closest('[data-lp]'))return;
+  P.lpAt={x:e.clientX,y:e.clientY};P.press=true;render();
+  P.lp=setTimeout(()=>{P.lp=null;P.press=false;P.swallow=true;
+    if(navigator.vibrate)navigator.vibrate(12);
+    if(P.inShelf){P.phase='sheet';startSearch()}else toast('加入书架后可更换封面');
+    render()},500);
+});
+function cancelLp(){if(P.lp){clearTimeout(P.lp);P.lp=null;P.press=false;render()}}
+window.addEventListener('pointerup',cancelLp);window.addEventListener('pointercancel',cancelLp);
+window.addEventListener('pointermove',e=>{if(P.lp&&P.lpAt&&Math.hypot(e.clientX-P.lpAt.x,e.clientY-P.lpAt.y)>10)cancelLp()});
+function hashPal(u){let h=0;for(const ch of u)h=(h*31+ch.charCodeAt(0))>>>0;return PAL[h%PAL.length]}
+let urlTimer=null;
+function validateUrl(){const d=P.dlg;if(!d)return;const u=d.url.trim();clearTimeout(urlTimer);
+  if(!u){d.st='idle'}else if(!/^https?:\/\/[^\s/]+\.[^\s]+$/i.test(u)){d.st='invalid'}
+  else{d.st='loading';const want=u;urlTimer=setTimeout(()=>{if(!P.dlg||P.dlg.url.trim()!==want)return;P.dlg.st=/404|fail|broken/i.test(want)?'fail':'ok';P.dlg.pal=hashPal(want);render()},800)}
+  render()}
+protoEl.addEventListener('input',e=>{if(e.target.id!=='urlIn'||!P.dlg)return;P.dlg.url=e.target.value;clearTimeout(urlTimer);urlTimer=setTimeout(validateUrl,500)});
+protoEl.addEventListener('keydown',e=>{if(e.target.id==='urlIn'&&e.key==='Enter'&&P.dlg&&P.dlg.st==='ok')applyUrl()});
+function applyUrl(){const d=P.dlg;if(!d||d.st!=='ok'||d.applying)return;d.applying=true;render();
+  setTimeout(()=>{P.cur='url';P.urlPal=d.pal;P.dlg=null;stopSearch();P.phase='detail';render()},250)}
+function setShelf(v){P.inShelf=v;P.dlg=null;stopSearch();P.phase='detail';P.applying=-1;
+  [['shelfIn',v],['shelfOut',!v]].forEach(([id,on])=>{const b=document.getElementById(id);b.style.background=on?'var(--primary)':'';b.style.color=on?'var(--primary-foreground)':''});render()}
+document.getElementById('shelfIn').onclick=()=>setShelf(true);
+document.getElementById('shelfOut').onclick=()=>setShelf(false);
+/* 搜索期间每 ~360ms 重绘一次，按下和抬起可能落在不同的 DOM 节点上，浏览器就不会触发 click。
+   这里按「动作 + 序号」匹配按下与抬起，保证任何已加载的封面在搜索中途也能点。 */
+const actKey=el=>el?`${el.dataset.act}:${el.dataset.i??''}:${el.dataset.u??''}`:'';
+let downAct=null;
+protoEl.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-act]');downAct=el&&el.dataset.act!=='noop'?{key:actKey(el),x:e.clientX,y:e.clientY}:null},true);
+window.addEventListener('pointerup',e=>{
+  if(!downAct)return;const d=downAct;downAct=null;
+  if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>10)return;
+  const hit=document.elementFromPoint(e.clientX,e.clientY);const el=hit&&hit.closest&&hit.closest('#proto [data-act]');
+  if(!el||actKey(el)!==d.key)return;
+  P.swallow=true;doAct(el);
+});
+protoEl.addEventListener('click',e=>{
+  if(P.swallow){P.swallow=false;return}
+  const el=e.target.closest('[data-act]');if(el)doAct(el);
+});
+function doAct(el){
+  const a=el.dataset.act;
+  if(a==='noop')return;
+  if(a==='link'&&P.phase==='sheet'&&P.applying<0&&!P.dlg){P.dlg={url:'',st:'idle'};P.focusInput=true}
+  else if(a==='dcancel'&&P.dlg&&!P.dlg.applying){clearTimeout(urlTimer);P.dlg=null}
+  else if(a==='ex'&&P.dlg&&!P.dlg.applying){P.dlg.url=el.dataset.u;validateUrl();return}
+  else if(a==='paste'&&P.dlg&&!P.dlg.applying){P.dlg.url='https://img.example.com/cover/12345.jpg';validateUrl();return}
+  else if(a==='dapply'){applyUrl();return}
+  else if(P.dlg)return;
+  else if(a==='more'&&P.phase==='detail'){P.phase='more'}
+  else if(a==='mclose'&&P.phase==='more'){P.phase='detail'}
+  else if(a==='mcover'&&P.phase==='more'){P.phase='sheet';startSearch()}
+  else if(a==='close'&&P.applying<0){stopSearch();P.phase='detail'}
+  else if(a==='stop')stopSearch();
+  else if(a==='again')startSearch();
+  else if(a==='cell'&&P.applying<0){const i=+el.dataset.i;const list=protoCells();const c=list[i];if(!c)return;
+    if(c.k==='fail'){const real=P.cells[i-1];real.k='loading';real.retried=true;setTimeout(()=>{real.k='ok';render()},700)}
+    else if(c.k==='ok'||c.k==='orig'||c.k==='gen'){P.applying=i;P.applyVisible=false;render();const sv=setTimeout(()=>{P.applyVisible=true;render()},300);setTimeout(()=>{clearTimeout(sv);const wasOrig=c.k==='orig'||c.k==='gen';P.cur=wasOrig?null:c.id;P.applying=-1;P.applyVisible=false;stopSearch();P.phase='detail';render()},250);return}
+  }
+  render();
+}
+setShelf(true);
+
+/* ---------- chrome controls ---------- */
+const root=document.getElementById('root');
+function setTheme(t){root.dataset.theme=t;document.querySelectorAll('[data-theme-btn]').forEach(b=>{const on=b.dataset.themeBtn===t;b.style.background=on?'var(--primary)':'';b.style.color=on?'var(--primary-foreground)':''})}
+document.querySelectorAll('[data-theme-btn]').forEach(b=>b.onclick=()=>setTheme(b.dataset.themeBtn));
+setTheme('day');
+function setMode(m){MODE=m;document.querySelectorAll('[data-mode-btn]').forEach(b=>{const on=b.dataset.modeBtn===m;b.style.background=on?'var(--primary)':'';b.style.color=on?'var(--primary-foreground)':''});renderStatic();render();}
+document.querySelectorAll('[data-mode-btn]').forEach(b=>b.onclick=()=>setMode(b.dataset.modeBtn));
+setMode('classic');
+const z=document.getElementById('zoom');z.oninput=()=>{root.style.setProperty('--z',z.value);document.getElementById('zv').textContent=Math.round(z.value*100)+'%'};
+root.style.setProperty('--z',z.value);
+</script>
+</body>
+</html>

@@ -68,6 +68,7 @@ jobs:
         run: |
           python3 tools/validate.py --checks contracts --rationale "$RATIONALE"
           node --test scripts/check-design-size-contract.test.mjs
+          node --test scripts/check-cover-change-contract.test.mjs
       - name: Selected manga contract sync self-tests
         if: ${{ inputs.checks == 'contracts' || inputs.checks == 'full' }}
         run: node --test tools/sync-manga-contract.test.mjs
