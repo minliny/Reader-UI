@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "designInputs": {
-    "theme/registry.json": "c54859bece331be98c734f9d3095c66b6d453d8a69a2c8c530db40a86331a333",
+    "theme/registry.json": "2e9a426d2e40ce80abd4e0333b949d65df2a62cbdca58f3dc49b3333747b9269",
     "theme/design-metrics.json": "c3d3832f3d7ce01dc365aaa796d85f11cfcdd8965a2477df11f75cfe606c5720",
     "theme/icon-registry.json": "24f1765c290b57db930f293116c983eed1aeac6e18cf5a401f11145bc546585a",
     "design/source-switch/source-switch.visual.json": "559b2691d9aa808c4423f2eedc3d21514f12703f799575106d7b92a18405c4a7",
@@ -39,8 +39,8 @@
     "reader_ebook_runtime/fixtures/generate-m1-window.py": "dad21aeb7fab6e4c83caaecbb3513a696084646319710b978a16fbe4eb631d78"
   },
   "generatedDesign": {
-    "theme/generated/android/ReaderThemeTokens.kt": "2f98db01d41f7b81f793aa61cbafd2a1d4a883e0d472e7b89415b17afdc7e3eb",
-    "theme/generated/ios/ReaderThemeTokens.swift": "3afccf0b352f960089a21ff7e4ca49ae1f818e3b188fd6ef5e6046513aa48a3e",
+    "theme/generated/android/ReaderThemeTokens.kt": "0968190b0919b5b87e8353c71e860150bed7663e8f96b318041d5c9bf326d33e",
+    "theme/generated/ios/ReaderThemeTokens.swift": "3090e2aad8603e2588afa430bf437632b1df60e2c3283be7abc68cb685176cb6",
     "theme/generated/android/ReaderDesignMetrics.kt": "2ede65255d661333f5acafefe319c74efc8c32d936f2969e7e8db86018d7dd80",
     "theme/generated/android/ReaderIconRegistry.kt": "dd916cbe5c3743dc11bedd297a71565c1bb383ec2c20d0a2fd0543ae1cc47e4f",
     "theme/generated/ios/ReaderDesignMetrics.swift": "6cca49ea5a4c0185081bca1541a990fdd9e19ccc0e51cc8a326a8c9662b347d5",
